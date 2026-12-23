@@ -20,6 +20,12 @@
       --border: rgba(255, 255, 255, 0.09);
       --danger-bg: rgba(239, 68, 68, 0.12);
       --danger-border: rgba(239, 68, 68, 0.42);
+      --ok-bg: rgba(34, 197, 94, 0.12);
+      --ok-border: rgba(34, 197, 94, 0.36);
+      --ok-ink: #86efac;
+      --warn-bg: rgba(249, 115, 22, 0.14);
+      --warn-border: rgba(249, 115, 22, 0.42);
+      --warn-ink: #fdba74;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -77,7 +83,7 @@
       font-size: 0.9rem;
     }
 
-    .nav-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .nav-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
     .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 500; }
     .nav-links a:hover { color: var(--ink); }
 
@@ -256,6 +262,59 @@
       white-space: nowrap;
     }
 
+    /* Queue Board */
+    .queue-summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .queue-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .queue-stat small { display: block; color: var(--muted); font-size: 0.8rem; }
+    .queue-stat strong { font-size: 1.35rem; color: #fb923c; }
+
+    .queue-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .queue-slot {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slot-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .slot-code { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-open { background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok-ink); }
+    .status-wip { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-ink); }
+    .status-full { background: var(--danger-bg); border: 1px solid var(--danger-border); color: #fca5a5; }
+
+    .queue-slot h3 { font-size: 1rem; font-weight: 700; }
+    .queue-slot p { font-size: 0.84rem; color: var(--muted); }
+    .queue-meta { font-size: 0.78rem; color: #d1d5db; border-top: 1px solid var(--border); padding-top: 10px; }
+
     .calc-wrap { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; align-items: start; }
     .calc-card, .calc-summary { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; }
     .calc-group { margin-bottom: 22px; }
@@ -342,6 +401,12 @@
     .step-pill { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-size: 0.92rem; font-weight: 600; }
     .step-pill .badge { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: rgba(249, 115, 22, 0.16); color: #fb923c; font-size: 0.84rem; font-weight: 700; }
 
+    /* FAQ & Rules */
+    .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .faq-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; }
+    .faq-card h3 { font-size: 0.98rem; color: #fb923c; margin-bottom: 6px; }
+    .faq-card p { font-size: 0.88rem; color: var(--muted); }
+
     .category-modal, .lightbox { position: fixed; inset: 0; background: rgba(4, 6, 10, 0.82); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 60; }
     .category-modal.open, .lightbox.open { display: flex; }
 
@@ -362,12 +427,12 @@
 
     @media (max-width: 980px) {
       .hero, .calc-wrap { grid-template-columns: 1fr; }
-      .folder-row, .workflow-row, .category-panel-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .folder-row, .queue-summary, .queue-grid, .workflow-row, .category-panel-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .nav-links { display: none; }
     }
 
     @media (max-width: 680px) {
-      .folder-row, .option-grid, .option-grid-2, .workflow-row { grid-template-columns: 1fr; }
+      .folder-row, .queue-summary, .queue-grid, .option-grid, .option-grid-2, .workflow-row, .faq-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -381,8 +446,10 @@
       <nav class="nav-links">
         <a href="#top">Home</a>
         <a href="#portfolio">Portfolio</a>
+        <a href="#queue">คิวงาน</a>
         <a href="#calculator">คำนวณราคา</a>
         <a href="#workflow">Process</a>
+        <a href="#faq">FAQ</a>
       </nav>
       <a class="btn btn-primary" href="https://www.facebook.com/JETCustom3D/" target="_blank" rel="noopener">Order via Facebook</a>
     </div>
@@ -399,7 +466,7 @@
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#calculator">คำนวณราคาเบื้องต้น</a>
-          <a class="btn btn-ghost" href="#portfolio">ดูหมวดผลงาน</a>
+          <a class="btn btn-ghost" href="#queue">เช็กคิวงาน</a>
         </div>
         <div class="chips">
           <span class="chip">4 หมวดหลัก</span>
@@ -433,6 +500,16 @@
         <small>กดที่การ์ดเพื่อเปิดดูงานทั้งหมดในหมวดนั้น</small>
       </div>
       <div class="folder-row" id="folder-row"></div>
+    </section>
+
+    <section id="queue">
+      <div class="section-title">
+        <span>ตารางคิวงาน (Queue Board)</span>
+        <small>อัปเดตสถานะแบบไม่ระบุข้อมูลส่วนตัวลูกค้า • แก้ไขข้อมูลในตัวแปร queueSlots ได้ทันที</small>
+      </div>
+
+      <div class="queue-summary" id="queue-summary"></div>
+      <div class="queue-grid" id="queue-grid"></div>
     </section>
 
     <section id="calculator">
@@ -535,6 +612,31 @@
         <div class="step-pill"><span class="badge">4</span><span>ทำสี &amp; ส่งมอบ</span></div>
       </div>
     </section>
+
+    <section id="faq">
+      <div class="section-title">
+        <span>กติกาและคำถามที่พบบ่อย (FAQ)</span>
+        <small>ลดคำถามซ้ำก่อนทักเพจ</small>
+      </div>
+      <div class="faq-grid">
+        <article class="faq-card">
+          <h3>งานดิบเรซิ่นต่างจากงานลงสีแอร์บรัชอย่างไร?</h3>
+          <p>งานดิบเหมาะกับผู้ที่นำไปขัด/ทำสีเองหรือทำ DIY Kit ส่วนงานลงสีแอร์บรัชจะเก็บผิว ไล่เฉด และเคลือบใสให้พร้อมตั้งโชว์</p>
+        </article>
+        <article class="faq-card">
+          <h3>ต้องมัดจำและแก้แบบได้กี่ครั้ง?</h3>
+          <p>เริ่มล็อกคิวหลังยืนยันบรีฟและมัดจำตามตกลง สามารถตรวจและปรับสัดส่วนช่วงร่าง 3D ก่อนเข้าสู่ขั้นตอนปริ้นเรซิ่น</p>
+        </article>
+        <article class="faq-card">
+          <h3>งานมีพร็อพเยอะหรือขนาดใหญ่คิดเพิ่มไหม?</h3>
+          <p>ตัวเลขในหน้าคำนวณเป็นฐานเบื้องต้น หากมีชุดซับซ้อน อาวุธ/พร็อพแยกชิ้น หรือฐานพิเศษ ทีมงานจะแจ้งยอดจริงก่อนเริ่มงาน</p>
+        </article>
+        <article class="faq-card">
+          <h3>การแพ็กส่งและการดูแลงานเรซิ่น?</h3>
+          <p>แพ็กโฟม/บับเบิลกันกระแทกส่งทั่วไทยจากร้อยเอ็ด หลีกเลี่ยงการตกกระแทกและแสงแดดจัดต่อเนื่องเพื่อรักษาเนื้อสี</p>
+        </article>
+      </div>
+    </section>
   </main>
 
   <div class="category-modal" id="category-modal" aria-hidden="true">
@@ -577,6 +679,14 @@
         { key: "human", prefix: "Human", label: "Human Custom", subtitle: "Human1 – Human2 (2 ชิ้น)", cover: "Human1", count: 2 },
         { key: "neko", prefix: "neko", label: "Neko Collection", subtitle: "neko1 – neko2 (2 ชิ้น)", cover: "neko1", count: 2 },
         { key: "soyju", prefix: "soyju", label: "Soyju Art Toy", subtitle: "soyju1 – soyju8 (8 ชิ้น)", cover: "soyju1", count: 8 }
+      ];
+
+      // แก้ไขสถานะคิวงานได้ที่นี่โดยตรง
+      var queueSlots = [
+        { slot: "Q-01", state: "wip", stateLabel: "กำลังปั้น 3D", title: "งานคัสตอมตัวละคร (เดี่ยว)", note: "ตรวจสัดส่วนร่างก่อนแยกชิ้น", eta: "รอบนี้" },
+        { slot: "Q-02", state: "wip", stateLabel: "ปริ้นเรซิ่น", title: "งานดิบ + เซตพร็อพ", note: "ล้างทำความสะอาดและบ่ม UV", eta: "3–5 วัน" },
+        { slot: "Q-03", state: "open", stateLabel: "ว่างรับคิว", title: "เปิดรับคิวใหม่", note: "รับทั้งงานดิบเรซิ่นและลงสีแอร์บรัช", eta: "จองคิวได้" },
+        { slot: "Q-04", state: "open", stateLabel: "ว่างรับคิว", title: "เปิดรับคิวใหม่", note: "เหมาะกับงาน Art Toy / คู่ตัวละคร", eta: "จองคิวได้" }
       ];
 
       function bindFallbackImage(img, base) {
@@ -634,6 +744,46 @@
         card.addEventListener("click", function () { openCategoryModal(cat); });
         folderRow.appendChild(card);
       });
+
+      function renderQueueBoard() {
+        var sumWrap = document.getElementById("queue-summary");
+        var gridWrap = document.getElementById("queue-grid");
+        var total = queueSlots.length;
+        var openCount = queueSlots.filter(function (s) { return s.state === "open"; }).length;
+        var wipCount = queueSlots.filter(function (s) { return s.state === "wip"; }).length;
+
+        var stats = [
+          { label: "คิวทั้งหมดในรอบ", value: total + " คิว" },
+          { label: "ว่างรับคิว", value: openCount + " คิว" },
+          { label: "กำลังดำเนินการ", value: wipCount + " คิว" },
+          { label: "ระยะเวลาเฉลี่ย", value: "3–5 วัน" }
+        ];
+
+        sumWrap.innerHTML = "";
+        stats.forEach(function (st) {
+          sumWrap.appendChild(el("div", { className: "queue-stat" }, [
+            el("small", { textContent: st.label }),
+            el("strong", { textContent: st.value })
+          ]));
+        });
+
+        gridWrap.innerHTML = "";
+        queueSlots.forEach(function (item) {
+          var badgeClass = "status-pill status-" + (item.state === "open" ? "open" : item.state === "full" ? "full" : "wip");
+          var card = el("article", { className: "queue-slot" }, [
+            el("div", { className: "slot-head" }, [
+              el("span", { className: "slot-code", textContent: item.slot }),
+              el("span", { className: badgeClass, textContent: item.stateLabel })
+            ]),
+            el("h3", { textContent: item.title }),
+            el("p", { textContent: item.note }),
+            el("div", { className: "queue-meta", textContent: "กำหนดการ: " + item.eta })
+          ]);
+          gridWrap.appendChild(card);
+        });
+      }
+
+      renderQueueBoard();
 
       var catModal = document.getElementById("category-modal");
       var panelTitle = document.getElementById("panel-title");
@@ -785,7 +935,8 @@
           "การลงสี: " + document.getElementById("sum-paint").textContent,
           "จำนวน: " + document.getElementById("sum-qty").textContent,
           "ราคาประเมินเบื้องต้น: " + document.getElementById("sum-total").textContent
-        ].join("\n");
+        ].join("
+");
         var fb = document.getElementById("copy-feedback");
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () {
