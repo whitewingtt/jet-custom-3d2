@@ -18,6 +18,9 @@
       --accent-dark: #ea580c;
       --accent-glow: rgba(249, 115, 22, 0.24);
       --border: rgba(255, 255, 255, 0.09);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-border: rgba(239, 68, 68, 0.42);
       --radius: 20px;
     }
 
@@ -81,13 +84,14 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
+      flex-wrap: wrap;
     }
 
     .nav-links a {
       text-decoration: none;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
       transition: color 0.15s ease;
     }
@@ -340,6 +344,177 @@
       white-space: nowrap;
     }
 
+    /* Price Calculator */
+    .calc-wrap {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .calc-card, .calc-summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .calc-group {
+      margin-bottom: 20px;
+    }
+
+    .calc-group:last-child { margin-bottom: 0; }
+
+    .calc-label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .option-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .check-tile {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      user-select: none;
+    }
+
+    .check-tile:hover { border-color: rgba(249, 115, 22, 0.45); }
+
+    .check-tile input {
+      accent-color: var(--accent);
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-tile.is-checked {
+      background: rgba(249, 115, 22, 0.11);
+      border-color: rgba(249, 115, 22, 0.65);
+    }
+
+    .check-tile strong {
+      display: block;
+      font-size: 0.9rem;
+      line-height: 1.3;
+    }
+
+    .check-tile small {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .check-tile.is-disabled {
+      opacity: 0.55;
+    }
+
+    .size-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .size-select {
+      flex: 1;
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .size-note {
+      font-size: 0.84rem;
+      color: #fb923c;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .summary-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .summary-line strong { color: var(--ink); }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 12px;
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .summary-total span { font-size: 0.95rem; font-weight: 600; }
+    .summary-total strong {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #fb923c;
+    }
+
+    .warning-red {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #fca5a5;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .warning-red strong {
+      color: #f87171;
+      font-weight: 700;
+    }
+
+    .copy-feedback {
+      font-size: 0.82rem;
+      color: #4ade80;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
     /* Workflow Section */
     .workflow-row {
       display: grid;
@@ -371,23 +546,6 @@
       font-weight: 700;
       flex-shrink: 0;
     }
-
-    /* Info grids for Pricing & About */
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-    }
-
-    .info-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
-    .info-card p { font-size: 0.88rem; color: var(--muted); }
 
     /* Category Modal */
     .category-modal {
@@ -528,6 +686,7 @@
 
     @media (max-width: 980px) {
       .hero { grid-template-columns: 1fr; padding-top: 32px; }
+      .calc-wrap { grid-template-columns: 1fr; }
       .folder-row {
         display: flex;
         overflow-x: auto;
@@ -536,12 +695,13 @@
       }
       .folder-card { min-width: 245px; flex: 0 0 auto; scroll-snap-align: start; }
       .workflow-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .info-grid { grid-template-columns: 1fr; }
       .category-panel-body { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .nav-links { display: none; }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 680px) {
+      .option-grid { grid-template-columns: 1fr; }
+      .option-grid-2 { grid-template-columns: 1fr; }
       .workflow-row { grid-template-columns: 1fr; }
       .category-panel-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -557,9 +717,8 @@
       <nav class="nav-links">
         <a href="#">Home</a>
         <a href="#portfolio">Portfolio</a>
+        <a href="#calculator">คำนวณราคา</a>
         <a href="#workflow">Process</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#about">About</a>
       </nav>
       <a class="btn btn-primary" href="https://www.facebook.com/JETCustom3D/" target="_blank" rel="noopener">Order via Facebook</a>
     </div>
@@ -575,8 +734,8 @@
           แยกโซนผลงานชัดเจนทั้ง FiveM, Human, Neko และ Soyju
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#portfolio">ดูหมวดผลงาน</a>
-          <a class="btn btn-ghost" href="https://www.facebook.com/JETCustom3D/" target="_blank" rel="noopener">ทัก Facebook Page</a>
+          <a class="btn btn-primary" href="#calculator">คำนวณราคาเบื้องต้น</a>
+          <a class="btn btn-ghost" href="#portfolio">ดูหมวดผลงาน</a>
         </div>
         <div class="chips">
           <span class="chip">4 หมวดหลัก</span>
@@ -608,6 +767,134 @@
       <div class="folder-row" id="folder-row"></div>
     </section>
 
+    <!-- Price Calculator Section -->
+    <section id="calculator">
+      <div class="section-title">
+        <span>หน้าคำนวณราคาเบื้องต้น</span>
+        <small>ติ๊กเลือกประเภทงาน ขนาด 8–25 cm การลงสี และจำนวนตัว</small>
+      </div>
+
+      <div class="calc-wrap">
+        <div class="calc-card">
+          <div class="calc-group">
+            <span class="calc-label">1. เลือกประเภทงาน (ติ๊กได้หลายรายการ)</span>
+            <div class="option-grid">
+              <label class="check-tile is-checked" id="tile-arttoy">
+                <input type="checkbox" name="workType" value="arttoy" checked />
+                <div>
+                  <strong>Art Toy</strong>
+                  <small>เริ่ม 490฿ (8 cm)</small>
+                </div>
+              </label>
+
+              <label class="check-tile" id="tile-realistic">
+                <input type="checkbox" name="workType" value="realistic" />
+                <div>
+                  <strong>โมเดลเสมือนจริง</strong>
+                  <small>เริ่ม 490฿ (8 cm)</small>
+                </div>
+              </label>
+
+              <label class="check-tile is-disabled" id="tile-clicker">
+                <input type="checkbox" name="workType" value="clicker" disabled />
+                <div>
+                  <strong>คลิกเกอร์</strong>
+                  <small>ยังไม่เปิดคำนวณในหน้านี้</small>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="calc-group">
+            <label class="calc-label" for="size-select">2. ขนาดความสูง (8 – 25 cm)</label>
+            <div class="size-row">
+              <select id="size-select" class="size-select"></select>
+              <span class="size-note" id="size-extra-label">+0 บาท (ฐาน 8 cm)</span>
+            </div>
+          </div>
+
+          <div class="calc-group">
+            <span class="calc-label">3. แบบลงสี</span>
+            <div class="option-grid-2">
+              <label class="check-tile" id="tile-paint">
+                <input type="checkbox" id="paint-toggle" />
+                <div>
+                  <strong>ลงสีแอร์บรัช</strong>
+                  <small>ไม่ติ๊ก = งานดิบปริ้น / ติ๊ก = เริ่มต้น +700฿</small>
+                </div>
+              </label>
+
+              <label class="check-tile is-checked" id="tile-raw-info">
+                <input type="checkbox" id="raw-display" checked disabled />
+                <div>
+                  <strong>งานดิบปริ้นเรซิ่น</strong>
+                  <small>ฐาน 490฿ ที่ 8 cm (+100฿/cm)</small>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="calc-group">
+            <span class="calc-label">4. แบบเดี่ยวหรือคู่</span>
+            <div class="option-grid-2">
+              <label class="check-tile is-checked" id="tile-single">
+                <input type="radio" name="pairMode" value="single" checked />
+                <div>
+                  <strong>แบบเดี่ยว (1 ตัว)</strong>
+                  <small>ราคาปกติ (x1)</small>
+                </div>
+              </label>
+
+              <label class="check-tile" id="tile-pair">
+                <input type="radio" name="pairMode" value="pair" />
+                <div>
+                  <strong>แบบคู่ (2 ตัว)</strong>
+                  <small>คูณ 2 จากราคาต่อชิ้น</small>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <aside class="calc-summary">
+          <h3 style="font-size:1.1rem;margin-bottom:12px;">สรุปราคาประเมิน</h3>
+          <div class="summary-box">
+            <div class="summary-line">
+              <span>ประเภทที่เลือก</span>
+              <strong id="sum-types">Art Toy</strong>
+            </div>
+            <div class="summary-line">
+              <span>ขนาด</span>
+              <strong id="sum-size">8 cm</strong>
+            </div>
+            <div class="summary-line">
+              <span>งานดิบปริ้น (ต่อชิ้น)</span>
+              <strong id="sum-raw">490 บาท</strong>
+            </div>
+            <div class="summary-line">
+              <span>การทำสี (ต่อชิ้น)</span>
+              <strong id="sum-paint">0 บาท (งานดิบ)</strong>
+            </div>
+            <div class="summary-line">
+              <span>จำนวน (เดี่ยว/คู่)</span>
+              <strong id="sum-qty">1 ตัว (เดี่ยว)</strong>
+            </div>
+            <div class="summary-total">
+              <span>รวมประเมิน</span>
+              <strong id="sum-total">490 บาท</strong>
+            </div>
+          </div>
+
+          <div class="warning-red">
+            <strong>หมายเหตุสำคัญ:</strong> ราคาที่คำนวณเป็นราคาประเมินเบื้องต้นเท่านั้น <strong>ราคาจริงขึ้นอยู่กับดีเทลงาน</strong> ความซับซ้อนของชุด/พร็อพ ฐานตั้งโชว์ และคิวงานจริง
+          </div>
+
+          <button class="btn btn-primary" type="button" id="copy-quote" style="width:100%;">คัดลอกสรุปส่งให้เพจ</button>
+          <div class="copy-feedback" id="copy-feedback"></div>
+        </aside>
+      </div>
+    </section>
+
     <section id="workflow">
       <div class="section-title">
         <span>Workflow Section</span>
@@ -618,41 +905,6 @@
         <div class="step-pill"><span class="badge">2</span><span>ตรวจแบบร่าง 3D</span></div>
         <div class="step-pill"><span class="badge">3</span><span>ปริ้นเรซิ่น 8K</span></div>
         <div class="step-pill"><span class="badge">4</span><span>ทำสี &amp; ส่งมอบ</span></div>
-      </div>
-    </section>
-
-    <section id="pricing">
-      <div class="section-title">
-        <span>Commission Scope</span>
-        <small>ประเมินราคาตามขนาดและดีเทล</small>
-      </div>
-      <div class="info-grid">
-        <div class="info-card">
-          <h3>Digital Sculpt / 3D File</h3>
-          <p>ปั้นโมเดลตามบรีฟตัวละคร ตรวจมุมมองก่อนผลิตจริง</p>
-        </div>
-        <div class="info-card">
-          <h3>Raw Resin Print</h3>
-          <p>ปริ้นเรซิ่นความละเอียดสูง ล้างและเก็บซัพพอร์ตเรียบร้อย</p>
-        </div>
-        <div class="info-card">
-          <h3>Full Painted Art Toy</h3>
-          <p>งานประกอบ ขัดผิว พ่นสีแอร์บรัช และเคลือบพร้อมตั้งโชว์</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="section-title">
-        <span>About Studio</span>
-        <small>ร้อยเอ็ด • 45000</small>
-      </div>
-      <div class="info-card">
-        <h3>JET Custom 3D</h3>
-        <p>
-          สตูดิโอรับปั้นและผลิตโมเดลตามสั่ง สำหรับสาย FiveM, ของขวัญคนพิเศษ, งานปั้นสัตว์เลี้ยง/คาแรกเตอร์
-          และอาร์ตทอยคอลเลกชัน ติดต่อสอบถามคิวงานได้ที่เพจ Facebook โดยตรง
-        </p>
       </div>
     </section>
   </main>
@@ -753,6 +1005,7 @@
       };
     }
 
+    // Lightbox & Category Modal
     const lightbox = document.getElementById("lightbox");
     const lbImg = document.getElementById("lightbox-img");
     const lbTitle = document.getElementById("lightbox-title");
@@ -819,22 +1072,16 @@
       img.alt = cat.label;
       applyImg(img, cat.cover);
       cover.appendChild(img);
-
       const body = document.createElement("div");
       body.className = "folder-body";
-      body.innerHTML = `
-        <div>
-          <h3>${cat.label}</h3>
-          <p>${cat.subtitle}</p>
-        </div>
-        <span class="open-pill">เปิดดู →</span>
-      `;
+      body.innerHTML = `<div><h3>${cat.label}</h3><p>${cat.subtitle}</p></div><span class="open-pill">เปิดดู →</span>`;
       card.appendChild(cover);
       card.appendChild(body);
       card.addEventListener("click", () => openCategoryModal(cat));
       folderRow.appendChild(card);
     });
 
+    // Slideshow
     const slides = [
       { base: "fivem1", title: "FiveM #1", category: "FiveM" },
       { base: "Human1", title: "Human #1", category: "Human" },
@@ -877,6 +1124,96 @@
 
     renderSlide();
     startTimer();
+
+    // Price Calculator Logic
+    const sizeSelect = document.getElementById("size-select");
+    for (let cm = 8; cm <= 25; cm++) {
+      const opt = document.createElement("option");
+      opt.value = String(cm);
+      const extra = (cm - 8) * 100;
+      opt.textContent = `${cm} cm (${extra === 0 ? "ราคาฐาน 8 cm" : "+" + extra.toLocaleString("th-TH") + " บาท"})`;
+      sizeSelect.appendChild(opt);
+    }
+
+    const workCheckboxes = Array.from(document.querySelectorAll('input[name="workType"]:not(:disabled)'));
+    const paintToggle = document.getElementById("paint-toggle");
+    const pairRadios = Array.from(document.querySelectorAll('input[name="pairMode"]'));
+
+    const typeLabels = {
+      arttoy: "Art Toy",
+      realistic: "โมเดลเสมือนจริง"
+    };
+
+    function formatTHB(n) {
+      return `${Number(n).toLocaleString("th-TH")} บาท`;
+    }
+
+    function updateCalculator() {
+      const selectedTypes = workCheckboxes.filter(cb => cb.checked).map(cb => cb.value);
+      const typeCount = Math.max(selectedTypes.length, 1);
+      const cm = Number(sizeSelect.value || 8);
+      const extraCm = (cm - 8) * 100;
+      const rawPerPiece = 490 + extraCm;
+      const isPainted = paintToggle.checked;
+      const paintPerPiece = isPainted ? 700 : 0;
+      const mode = pairRadios.find(r => r.checked)?.value || "single";
+      const qty = mode === "pair" ? 2 : 1;
+
+      // Tile active classes
+      document.getElementById("tile-arttoy").classList.toggle("is-checked", document.querySelector('input[value="arttoy"]').checked);
+      document.getElementById("tile-realistic").classList.toggle("is-checked", document.querySelector('input[value="realistic"]').checked);
+      document.getElementById("tile-paint").classList.toggle("is-checked", isPainted);
+      document.getElementById("tile-single").classList.toggle("is-checked", mode === "single");
+      document.getElementById("tile-pair").classList.toggle("is-checked", mode === "pair");
+
+      const unitTotal = (rawPerPiece + paintPerPiece) * typeCount;
+      const grandTotal = unitTotal * qty;
+
+      document.getElementById("size-extra-label").textContent =
+        extraCm === 0 ? "+0 บาท (ฐาน 8 cm)" : `+${extraCm.toLocaleString("th-TH")} บาท`;
+
+      document.getElementById("sum-types").textContent =
+        selectedTypes.length > 0
+          ? selectedTypes.map(k => typeLabels[k]).join(" + ")
+          : "ยังไม่ได้ติ๊ก (อ้างอิง 1 แบบ)";
+      document.getElementById("sum-size").textContent = `${cm} cm`;
+      document.getElementById("sum-raw").textContent = `${formatTHB(rawPerPiece * typeCount)}`;
+      document.getElementById("sum-paint").textContent = isPainted ? `${formatTHB(paintPerPiece * typeCount)} (เริ่ม 700฿)` : "0 บาท (งานดิบ)";
+      document.getElementById("sum-qty").textContent = mode === "pair" ? "2 ตัว (คู่)" : "1 ตัว (เดี่ยว)";
+      document.getElementById("sum-total").textContent = formatTHB(grandTotal);
+    }
+
+    workCheckboxes.forEach(cb => cb.addEventListener("change", updateCalculator));
+    sizeSelect.addEventListener("change", updateCalculator);
+    paintToggle.addEventListener("change", updateCalculator);
+    pairRadios.forEach(r => r.addEventListener("change", updateCalculator));
+
+    document.getElementById("copy-quote").addEventListener("click", async () => {
+      const selectedTypes = workCheckboxes.filter(cb => cb.checked).map(cb => typeLabels[cb.value]);
+      const cm = sizeSelect.value;
+      const isPainted = paintToggle.checked ? "ลงสีแอร์บรัช (เริ่ม 700฿)" : "งานดิบปริ้น";
+      const mode = pairRadios.find(r => r.checked)?.value === "pair" ? "แบบคู่ (2 ตัว)" : "แบบเดี่ยว (1 ตัว)";
+      const total = document.getElementById("sum-total").textContent;
+      const text = [
+        "สอบถามคิว JET Custom 3D",
+        `ประเภท: ${selectedTypes.length ? selectedTypes.join(" + ") : "Art Toy / โมเดลเสมือนจริง"}`,
+        `ขนาด: ${cm} cm`,
+        `การลงสี: ${isPainted}`,
+        `จำนวน: ${mode}`,
+        `ราคาประเมินเบื้องต้น: ${total} (ขึ้นอยู่กับดีเทลงานจริง)`
+      ].join("
+");
+
+      const fb = document.getElementById("copy-feedback");
+      try {
+        await navigator.clipboard.writeText(text);
+        fb.textContent = "คัดลอกสรุปราคาเรียบร้อยแล้ว นำไปวางในแชทเพจได้เลย";
+      } catch {
+        fb.textContent = text;
+      }
+    });
+
+    updateCalculator();
   </script>
 </body>
 </html>
