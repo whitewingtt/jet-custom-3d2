@@ -18,10 +18,8 @@
       --accent-dark: #ea580c;
       --accent-glow: rgba(249, 115, 22, 0.24);
       --border: rgba(255, 255, 255, 0.09);
-      --danger: #ef4444;
       --danger-bg: rgba(239, 68, 68, 0.12);
       --danger-border: rgba(239, 68, 68, 0.42);
-      --radius: 20px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,7 +41,6 @@
       padding: 0 22px;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -93,7 +90,6 @@
       color: var(--muted);
       font-size: 0.9rem;
       font-weight: 500;
-      transition: color 0.15s ease;
     }
 
     .nav-links a:hover { color: var(--ink); }
@@ -111,10 +107,7 @@
       font-weight: 600;
       font-size: 0.92rem;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
-
-    .btn:active { transform: scale(0.98); }
 
     .btn-primary {
       background: var(--accent);
@@ -124,30 +117,19 @@
     }
 
     .btn-primary:hover { background: var(--accent-dark); }
+    .btn-ghost { background: var(--surface); color: var(--ink); }
+    .btn-ghost:hover { background: var(--surface-2); }
 
-    .btn-ghost {
-      background: var(--surface);
-      color: var(--ink);
-    }
-
-    .btn-ghost:hover {
-      background: var(--surface-2);
-      border-color: rgba(255, 255, 255, 0.18);
-    }
-
-    /* Hero */
     .hero {
-      padding: 56px 0 42px;
+      padding: 48px 0 36px;
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
-      gap: 34px;
+      gap: 32px;
       align-items: center;
     }
 
     .eyebrow {
       display: inline-flex;
-      align-items: center;
-      gap: 8px;
       background: rgba(249, 115, 22, 0.12);
       color: #fb923c;
       border: 1px solid rgba(249, 115, 22, 0.35);
@@ -157,84 +139,49 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
       margin-bottom: 16px;
     }
 
-    .hero p {
-      color: var(--muted);
-      font-size: 0.98rem;
-      margin-bottom: 24px;
-      max-width: 54ch;
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 14px;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 26px;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .hero p { color: var(--muted); margin-bottom: 22px; max-width: 54ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
       background: var(--surface);
       border: 1px solid var(--border);
       color: #d1d5db;
       padding: 7px 13px;
       border-radius: 10px;
       font-size: 0.84rem;
-      font-weight: 500;
     }
 
-    /* Hero Stage */
     .stage-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 48px rgba(249, 115, 22, 0.12);
     }
 
-    .stage {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      background: #090b0f;
-      overflow: hidden;
-    }
-
-    .stage img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .stage { aspect-ratio: 16 / 10; background: #090b0f; overflow: hidden; }
+    .stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .stage-bar {
       padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
       border-top: 1px solid var(--border);
       background: var(--surface-2);
     }
 
-    .stage-bar strong { font-size: 0.95rem; display: block; }
+    .stage-bar strong { display: block; font-size: 0.95rem; }
     .stage-bar span { font-size: 0.8rem; color: var(--muted); }
 
     .dots {
@@ -253,17 +200,14 @@
       cursor: pointer;
     }
 
-    .dot.active {
-      width: 24px;
-      background: var(--accent);
-    }
+    .dot.active { width: 24px; background: var(--accent); }
 
-    section { padding: 38px 0; }
+    section { padding: 34px 0; }
 
     .section-title {
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       font-weight: 700;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -271,13 +215,9 @@
       flex-wrap: wrap;
     }
 
-    .section-title small {
-      font-size: 0.88rem;
-      font-weight: 400;
-      color: var(--muted);
-    }
+    .section-title small { font-size: 0.88rem; font-weight: 400; color: var(--muted); }
 
-    /* Portfolio Categories (1 row) */
+    /* Portfolio Categories */
     .folder-row {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -293,22 +233,24 @@
       text-align: left;
       color: var(--ink);
       font-family: inherit;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
       display: flex;
       flex-direction: column;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
     .folder-card:hover {
       transform: translateY(-4px);
       border-color: rgba(249, 115, 22, 0.55);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
     }
 
     .folder-cover {
       aspect-ratio: 4 / 3;
-      background: #0d1016;
+      background: #141822;
       position: relative;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .folder-cover img {
@@ -316,10 +258,28 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      position: relative;
+      z-index: 2;
     }
 
+    .folder-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: linear-gradient(145deg, #1b2230, #10141c);
+      color: #fb923c;
+      font-weight: 700;
+      z-index: 1;
+    }
+
+    .folder-fallback small { color: var(--muted); font-weight: 500; }
+
     .folder-body {
-      padding: 15px 16px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -327,13 +287,10 @@
       border-top: 1px solid var(--border);
     }
 
-    .folder-body h3 { font-size: 1rem; font-weight: 700; }
-    .folder-body p { font-size: 0.8rem; color: var(--muted); }
+    .folder-body h3 { font-size: 0.98rem; font-weight: 700; }
+    .folder-body p { font-size: 0.78rem; color: var(--muted); }
 
     .open-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
       padding: 6px 11px;
       border-radius: 999px;
       background: rgba(249, 115, 22, 0.14);
@@ -344,7 +301,7 @@
       white-space: nowrap;
     }
 
-    /* Price Calculator */
+    /* Calculator */
     .calc-wrap {
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
@@ -359,37 +316,20 @@
       padding: 22px;
     }
 
-    .calc-group {
-      margin-bottom: 22px;
-    }
-
+    .calc-group { margin-bottom: 22px; }
     .calc-group:last-child { margin-bottom: 0; }
 
     .calc-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      display: block;
       font-size: 0.92rem;
       font-weight: 700;
       margin-bottom: 10px;
-      color: var(--ink);
     }
 
-    .option-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .option-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
+    .option-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .option-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 
     .choice-tile {
-      position: relative;
       display: flex;
       align-items: flex-start;
       gap: 10px;
@@ -398,11 +338,7 @@
       border-radius: 14px;
       padding: 13px 14px;
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-      user-select: none;
     }
-
-    .choice-tile:hover { border-color: rgba(249, 115, 22, 0.45); }
 
     .choice-tile input {
       accent-color: var(--accent);
@@ -414,29 +350,14 @@
     }
 
     .choice-tile.is-active {
-      background: rgba(249, 115, 22, 0.12);
-      border-color: rgba(249, 115, 22, 0.68);
+      background: rgba(249, 115, 22, 0.14);
+      border-color: rgba(249, 115, 22, 0.75);
     }
 
-    .choice-tile strong {
-      display: block;
-      font-size: 0.9rem;
-      line-height: 1.3;
-    }
+    .choice-tile strong { display: block; font-size: 0.9rem; }
+    .choice-tile small { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .choice-tile.is-disabled { opacity: 0.5; cursor: not-allowed; }
 
-    .choice-tile small {
-      display: block;
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .choice-tile.is-disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    /* Range Slider */
     .slider-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -446,23 +367,13 @@
 
     .slider-top {
       display: flex;
-      align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      align-items: baseline;
       margin-bottom: 12px;
     }
 
-    .size-readout {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: #fb923c;
-    }
-
-    .size-extra {
-      font-size: 0.86rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .size-readout { font-size: 1.35rem; font-weight: 800; color: #fb923c; }
+    .size-extra { font-size: 0.86rem; color: var(--muted); font-weight: 600; }
 
     input[type="range"].range-slider {
       width: 100%;
@@ -477,23 +388,11 @@
 
     input[type="range"].range-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
-      appearance: none;
       width: 22px;
       height: 22px;
       border-radius: 50%;
       background: var(--accent);
       border: 3px solid #fff;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-      cursor: pointer;
-    }
-
-    input[type="range"].range-slider::-moz-range-thumb {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 3px solid #fff;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
       cursor: pointer;
     }
 
@@ -533,12 +432,7 @@
       border-top: 1px solid var(--border);
     }
 
-    .summary-total span { font-size: 0.95rem; font-weight: 600; }
-    .summary-total strong {
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: #fb923c;
-    }
+    .summary-total strong { font-size: 1.75rem; font-weight: 800; color: #fb923c; }
 
     .warning-red {
       background: var(--danger-bg);
@@ -550,24 +444,11 @@
       margin-bottom: 14px;
     }
 
-    .warning-red strong {
-      color: #f87171;
-      font-weight: 700;
-    }
+    .warning-red strong { color: #f87171; }
 
-    .copy-feedback {
-      font-size: 0.82rem;
-      color: #4ade80;
-      margin-top: 8px;
-      min-height: 20px;
-    }
+    .copy-feedback { font-size: 0.82rem; color: #4ade80; margin-top: 8px; min-height: 20px; }
 
-    /* Workflow Section */
-    .workflow-row {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
+    .workflow-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 
     .step-pill {
       background: var(--surface);
@@ -591,15 +472,12 @@
       color: #fb923c;
       font-size: 0.84rem;
       font-weight: 700;
-      flex-shrink: 0;
     }
 
-    /* Category Modal */
-    .category-modal {
+    .category-modal, .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(4, 6, 10, 0.78);
-      backdrop-filter: blur(8px);
+      background: rgba(4, 6, 10, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
@@ -607,7 +485,7 @@
       z-index: 60;
     }
 
-    .category-modal.open { display: flex; }
+    .category-modal.open, .lightbox.open { display: flex; }
 
     .category-panel {
       width: 100%;
@@ -628,10 +506,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
     }
-
-    .category-panel-head p { font-size: 0.86rem; color: var(--muted); }
 
     .category-panel-body {
       padding: 20px 22px;
@@ -647,45 +522,10 @@
       border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .work-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(249, 115, 22, 0.5);
-    }
-
-    .work-card img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      display: block;
-      background: #0d1016;
-    }
-
-    .work-meta {
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.84rem;
-    }
-
-    .work-meta span { color: var(--muted); font-size: 0.76rem; }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 6, 10, 0.9);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 80;
-    }
-
-    .lightbox.open { display: flex; }
+    .work-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+    .work-meta { padding: 10px 12px; display: flex; justify-content: space-between; font-size: 0.84rem; }
 
     .lightbox-box {
       max-width: 740px;
@@ -696,61 +536,23 @@
       overflow: hidden;
     }
 
-    .lightbox-box img {
-      width: 100%;
-      max-height: 76vh;
-      object-fit: contain;
-      background: #07090d;
-      display: block;
-    }
+    .lightbox-box img { width: 100%; max-height: 76vh; object-fit: contain; background: #07090d; display: block; }
+    .lightbox-bar { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
 
-    .lightbox-bar {
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    footer {
-      margin-top: 40px;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 26px 0;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
+    footer { margin-top: 40px; border-top: 1px solid var(--border); background: var(--surface); padding: 26px 0; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; color: var(--muted); font-size: 0.88rem; }
     .footer-inner a { color: #fb923c; text-decoration: none; }
 
     @media (max-width: 980px) {
-      .hero { grid-template-columns: 1fr; padding-top: 32px; }
-      .calc-wrap { grid-template-columns: 1fr; }
-      .folder-row {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        padding-bottom: 8px;
-      }
-      .folder-card { min-width: 245px; flex: 0 0 auto; scroll-snap-align: start; }
+      .hero, .calc-wrap { grid-template-columns: 1fr; }
+      .folder-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .workflow-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .category-panel-body { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .category-panel-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .nav-links { display: none; }
     }
 
     @media (max-width: 680px) {
-      .option-grid { grid-template-columns: 1fr; }
-      .option-grid-2 { grid-template-columns: 1fr; }
-      .workflow-row { grid-template-columns: 1fr; }
-      .category-panel-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .folder-row, .option-grid, .option-grid-2, .workflow-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -791,7 +593,7 @@
         </div>
       </div>
 
-      <div class="stage-card" id="slideshow-card">
+      <div class="stage-card">
         <div class="stage">
           <img id="slide-img" src="images/fivem1.jpg" alt="JET Custom 3D Showcase" />
         </div>
@@ -814,7 +616,6 @@
       <div class="folder-row" id="folder-row"></div>
     </section>
 
-    <!-- Price Calculator Section -->
     <section id="calculator">
       <div class="section-title">
         <span>หน้าคำนวณราคาเบื้องต้น</span>
@@ -828,26 +629,15 @@
             <div class="option-grid">
               <label class="choice-tile is-active" id="tile-arttoy">
                 <input type="radio" name="workType" value="arttoy" checked />
-                <div>
-                  <strong>Art Toy</strong>
-                  <small>เริ่ม 490฿ (8 cm)</small>
-                </div>
+                <div><strong>Art Toy</strong><small>เริ่ม 490฿ (8 cm)</small></div>
               </label>
-
               <label class="choice-tile" id="tile-realistic">
                 <input type="radio" name="workType" value="realistic" />
-                <div>
-                  <strong>โมเดลเสมือนจริง</strong>
-                  <small>เริ่ม 490฿ (8 cm)</small>
-                </div>
+                <div><strong>โมเดลเสมือนจริง</strong><small>เริ่ม 490฿ (8 cm)</small></div>
               </label>
-
               <label class="choice-tile is-disabled" id="tile-clicker">
                 <input type="radio" name="workType" value="clicker" disabled />
-                <div>
-                  <strong>คลิกเกอร์</strong>
-                  <small>ยังไม่เปิดคำนวณ</small>
-                </div>
+                <div><strong>คลิกเกอร์</strong><small>ยังไม่เปิดคำนวณ</small></div>
               </label>
             </div>
           </div>
@@ -861,11 +651,7 @@
               </div>
               <input type="range" id="size-range" class="range-slider" min="8" max="25" step="1" value="8" />
               <div class="slider-scale">
-                <span>8 cm</span>
-                <span>12 cm</span>
-                <span>16 cm</span>
-                <span>20 cm</span>
-                <span>25 cm</span>
+                <span>8 cm</span><span>12 cm</span><span>16 cm</span><span>20 cm</span><span>25 cm</span>
               </div>
             </div>
           </div>
@@ -875,18 +661,11 @@
             <div class="option-grid-2">
               <label class="choice-tile is-active" id="tile-raw">
                 <input type="radio" name="paintMode" value="raw" checked />
-                <div>
-                  <strong>งานดิบปริ้นเรซิ่น</strong>
-                  <small>ฐาน 490฿ ที่ 8 cm (+100฿/cm)</small>
-                </div>
+                <div><strong>งานดิบปริ้นเรซิ่น</strong><small>ฐาน 490฿ ที่ 8 cm (+100฿/cm)</small></div>
               </label>
-
               <label class="choice-tile" id="tile-painted">
                 <input type="radio" name="paintMode" value="painted" />
-                <div>
-                  <strong>ลงสีแอร์บรัช</strong>
-                  <small>บวกค่าทำสีเริ่มต้น +700฿</small>
-                </div>
+                <div><strong>ลงสีแอร์บรัช</strong><small>บวกค่าทำสีเริ่มต้น +700฿</small></div>
               </label>
             </div>
           </div>
@@ -896,18 +675,11 @@
             <div class="option-grid-2">
               <label class="choice-tile is-active" id="tile-single">
                 <input type="radio" name="pairMode" value="single" checked />
-                <div>
-                  <strong>แบบเดี่ยว (1 ตัว)</strong>
-                  <small>ราคาปกติ (x1)</small>
-                </div>
+                <div><strong>แบบเดี่ยว (1 ตัว)</strong><small>ราคาปกติ (x1)</small></div>
               </label>
-
               <label class="choice-tile" id="tile-pair">
                 <input type="radio" name="pairMode" value="pair" />
-                <div>
-                  <strong>แบบคู่ (2 ตัว)</strong>
-                  <small>คูณ 2 จากราคาต่อชิ้น</small>
-                </div>
+                <div><strong>แบบคู่ (2 ตัว)</strong><small>คูณ 2 จากราคาต่อชิ้น</small></div>
               </label>
             </div>
           </div>
@@ -916,36 +688,16 @@
         <aside class="calc-summary">
           <h3 style="font-size:1.1rem;margin-bottom:12px;">สรุปราคาประเมิน (เรียลไทม์)</h3>
           <div class="summary-box">
-            <div class="summary-line">
-              <span>ประเภทงาน</span>
-              <strong id="sum-type">Art Toy</strong>
-            </div>
-            <div class="summary-line">
-              <span>ขนาด</span>
-              <strong id="sum-size">8 cm</strong>
-            </div>
-            <div class="summary-line">
-              <span>งานดิบปริ้น (ต่อชิ้น)</span>
-              <strong id="sum-raw">490 บาท</strong>
-            </div>
-            <div class="summary-line">
-              <span>การทำสี (ต่อชิ้น)</span>
-              <strong id="sum-paint">0 บาท (งานดิบ)</strong>
-            </div>
-            <div class="summary-line">
-              <span>จำนวน (เดี่ยว/คู่)</span>
-              <strong id="sum-qty">1 ตัว (เดี่ยว)</strong>
-            </div>
-            <div class="summary-total">
-              <span>รวมประเมิน</span>
-              <strong id="sum-total">490 บาท</strong>
-            </div>
+            <div class="summary-line"><span>ประเภทงาน</span><strong id="sum-type">Art Toy</strong></div>
+            <div class="summary-line"><span>ขนาด</span><strong id="sum-size">8 cm</strong></div>
+            <div class="summary-line"><span>งานดิบปริ้น (ต่อชิ้น)</span><strong id="sum-raw">490 บาท</strong></div>
+            <div class="summary-line"><span>การทำสี (ต่อชิ้น)</span><strong id="sum-paint">0 บาท (งานดิบ)</strong></div>
+            <div class="summary-line"><span>จำนวน (เดี่ยว/คู่)</span><strong id="sum-qty">1 ตัว (เดี่ยว)</strong></div>
+            <div class="summary-total"><span>รวมประเมิน</span><strong id="sum-total">490 บาท</strong></div>
           </div>
-
           <div class="warning-red">
             <strong>หมายเหตุสำคัญ:</strong> ราคาที่คำนวณเป็นราคาประเมินเบื้องต้นเท่านั้น <strong>ราคาจริงขึ้นอยู่กับดีเทลงาน</strong> ความซับซ้อนของชุด/พร็อพ ฐานตั้งโชว์ และคิวงานจริง
           </div>
-
           <button class="btn btn-primary" type="button" id="copy-quote" style="width:100%;">คัดลอกสรุปส่งให้เพจ</button>
           <div class="copy-feedback" id="copy-feedback"></div>
         </aside>
@@ -966,13 +718,12 @@
     </section>
   </main>
 
-  <!-- Category Modal -->
   <div class="category-modal" id="category-modal" aria-hidden="true">
     <div class="category-panel" role="dialog" aria-modal="true">
       <div class="category-panel-head">
         <div>
           <h3 id="panel-title">หมวดผลงาน</h3>
-          <p id="panel-subtitle"></p>
+          <p id="panel-subtitle" style="font-size:0.86rem;color:var(--muted);"></p>
         </div>
         <button class="btn btn-ghost" type="button" id="close-panel">ปิด</button>
       </div>
@@ -980,7 +731,6 @@
     </div>
   </div>
 
-  <!-- Lightbox -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <div class="lightbox-box">
       <img id="lightbox-img" src="" alt="" />
@@ -1002,275 +752,217 @@
   </footer>
 
   <script>
-    const EXT = ".jpg";
+    (function () {
+      const categories = [
+        { key: "fivem", label: "FiveM Characters", subtitle: "fivem1 – fivem10 (10 ชิ้น)", cover: "fivem1", count: 10 },
+        { key: "human", label: "Human Custom", subtitle: "Human1 – Human2 (2 ชิ้น)", cover: "Human1", count: 2 },
+        { key: "neko", label: "Neko Collection", subtitle: "neko1 – neko2 (2 ชิ้น)", cover: "neko1", count: 2 },
+        { key: "soyju", label: "Soyju Art Toy", subtitle: "soyju1 – soyju8 (8 ชิ้น)", cover: "soyju1", count: 8 }
+      ];
 
-    const categories = [
-      {
-        key: "fivem",
-        label: "FiveM Characters",
-        subtitle: "fivem1 – fivem10 (10 ชิ้น)",
-        cover: "fivem1",
-        items: Array.from({ length: 10 }, (_, i) => ({
-          base: `fivem${i + 1}`,
-          title: `FiveM #${i + 1}`,
-          category: "FiveM"
-        }))
-      },
-      {
-        key: "human",
-        label: "Human Custom",
-        subtitle: "Human1 – Human2 (2 ชิ้น)",
-        cover: "Human1",
-        items: Array.from({ length: 2 }, (_, i) => ({
-          base: `Human${i + 1}`,
-          title: `Human #${i + 1}`,
-          category: "Human"
-        }))
-      },
-      {
-        key: "neko",
-        label: "Neko Collection",
-        subtitle: "neko1 – neko2 (2 ชิ้น)",
-        cover: "neko1",
-        items: Array.from({ length: 2 }, (_, i) => ({
-          base: `neko${i + 1}`,
-          title: `Neko #${i + 1}`,
-          category: "Neko"
-        }))
-      },
-      {
-        key: "soyju",
-        label: "Soyju Art Toy",
-        subtitle: "soyju1 – soyju8 (8 ชิ้น)",
-        cover: "soyju1",
-        items: Array.from({ length: 8 }, (_, i) => ({
-          base: `soyju${i + 1}`,
-          title: `Soyju #${i + 1}`,
-          category: "Soyju"
-        }))
+      function bindFallbackImage(img, base, label) {
+        const candidates = [`images/${base}.jpg`, `images/${base}.png`, `images/${base}.webp`];
+        let attempt = 0;
+        img.src = candidates[0];
+        img.onerror = function () {
+          attempt += 1;
+          if (attempt < candidates.length) {
+            img.src = candidates[attempt];
+          } else {
+            img.style.display = "none";
+          }
+        };
       }
-    ];
 
-    function applyImg(el, base) {
-      el.dataset.triedFallback = "";
-      el.src = `images/${base}${EXT}`;
-      el.onerror = function () {
-        if (!this.dataset.triedFallback) {
-          this.dataset.triedFallback = "1";
-          this.src = `images/${base}.png`;
-        }
-      };
-    }
+      // Render 4 Portfolio Folder Cards (always visible even if local image files are missing)
+      const folderRow = document.getElementById("folder-row");
+      categories.forEach(cat => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "folder-card";
 
-    // Lightbox & Category Modal
-    const lightbox = document.getElementById("lightbox");
-    const lbImg = document.getElementById("lightbox-img");
-    const lbTitle = document.getElementById("lightbox-title");
-    const lbSub = document.getElementById("lightbox-sub");
+        const cover = document.createElement("div");
+        cover.className = "folder-cover";
 
-    function openLightbox(item, actualSrc) {
-      lbImg.src = actualSrc || `images/${item.base}${EXT}`;
-      lbImg.alt = item.title;
-      lbTitle.textContent = item.title;
-      lbSub.textContent = `${item.category} • ${item.base}`;
-      lightbox.classList.add("open");
-    }
+        const fallback = document.createElement("div");
+        fallback.className = "folder-fallback";
+        fallback.innerHTML = `<span>${cat.label}</span><small>${cat.subtitle}</small>`;
+        cover.appendChild(fallback);
 
-    function closeLightbox() { lightbox.classList.remove("open"); }
-    document.getElementById("close-lightbox").addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
-
-    const catModal = document.getElementById("category-modal");
-    const panelTitle = document.getElementById("panel-title");
-    const panelSubtitle = document.getElementById("panel-subtitle");
-    const panelGrid = document.getElementById("panel-grid");
-
-    function openCategoryModal(cat) {
-      panelTitle.textContent = cat.label;
-      panelSubtitle.textContent = `${cat.subtitle} — คลิกที่รูปเพื่อขยาย`;
-      panelGrid.innerHTML = "";
-      cat.items.forEach(item => {
-        const card = document.createElement("article");
-        card.className = "work-card";
         const img = document.createElement("img");
-        img.alt = item.title;
-        img.loading = "lazy";
-        applyImg(img, item.base);
-        const meta = document.createElement("div");
-        meta.className = "work-meta";
-        meta.innerHTML = `<strong>${item.title}</strong><span>${item.category}</span>`;
-        card.appendChild(img);
-        card.appendChild(meta);
-        card.addEventListener("click", () => openLightbox(item, img.currentSrc));
-        panelGrid.appendChild(card);
+        img.alt = cat.label;
+        bindFallbackImage(img, cat.cover, cat.label);
+        cover.appendChild(img);
+
+        const body = document.createElement("div");
+        body.className = "folder-body";
+        body.innerHTML = `<div><h3>${cat.label}</h3><p>${cat.subtitle}</p></div><span class="open-pill">เปิดดู →</span>`;
+
+        card.appendChild(cover);
+        card.appendChild(body);
+        card.addEventListener("click", () => openCategoryModal(cat));
+        folderRow.appendChild(card);
       });
-      catModal.classList.add("open");
-    }
 
-    function closeCategoryModal() { catModal.classList.remove("open"); }
-    document.getElementById("close-panel").addEventListener("click", closeCategoryModal);
-    catModal.addEventListener("click", (e) => { if (e.target === catModal) closeCategoryModal(); });
+      // Modal & Lightbox
+      const catModal = document.getElementById("category-modal");
+      const panelTitle = document.getElementById("panel-title");
+      const panelSubtitle = document.getElementById("panel-subtitle");
+      const panelGrid = document.getElementById("panel-grid");
+      const lightbox = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightbox-img");
+      const lbTitle = document.getElementById("lightbox-title");
+      const lbSub = document.getElementById("lightbox-sub");
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        if (lightbox.classList.contains("open")) closeLightbox();
-        else if (catModal.classList.contains("open")) closeCategoryModal();
+      function openLightbox(title, sub, src) {
+        lbImg.src = src;
+        lbTitle.textContent = title;
+        lbSub.textContent = sub;
+        lightbox.classList.add("open");
       }
-    });
 
-    const folderRow = document.getElementById("folder-row");
-    categories.forEach(cat => {
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "folder-card";
-      const cover = document.createElement("div");
-      cover.className = "folder-cover";
-      const img = document.createElement("img");
-      img.alt = cat.label;
-      applyImg(img, cat.cover);
-      cover.appendChild(img);
-      const body = document.createElement("div");
-      body.className = "folder-body";
-      body.innerHTML = `<div><h3>${cat.label}</h3><p>${cat.subtitle}</p></div><span class="open-pill">เปิดดู →</span>`;
-      card.appendChild(cover);
-      card.appendChild(body);
-      card.addEventListener("click", () => openCategoryModal(cat));
-      folderRow.appendChild(card);
-    });
+      function openCategoryModal(cat) {
+        panelTitle.textContent = cat.label;
+        panelSubtitle.textContent = `${cat.subtitle} — คลิกที่รูปเพื่อขยาย`;
+        panelGrid.innerHTML = "";
+        for (let i = 1; i <= cat.count; i += 1) {
+          const base = `${cat.key === "human" ? "Human" : cat.key}${i}`;
+          const title = `${cat.label.split(" ")[0]} #${i}`;
+          const work = document.createElement("article");
+          work.className = "work-card";
+          const img = document.createElement("img");
+          img.alt = title;
+          bindFallbackImage(img, base, title);
+          const meta = document.createElement("div");
+          meta.className = "work-meta";
+          meta.innerHTML = `<strong>${title}</strong><span style="color:var(--muted);">${base}</span>`;
+          work.appendChild(img);
+          work.appendChild(meta);
+          work.addEventListener("click", () => openLightbox(title, `${cat.label} • ${base}`, img.src));
+          panelGrid.appendChild(work);
+        }
+        catModal.classList.add("open");
+      }
 
-    // Slideshow
-    const slides = [
-      { base: "fivem1", title: "FiveM #1", category: "FiveM" },
-      { base: "Human1", title: "Human #1", category: "Human" },
-      { base: "neko1", title: "Neko #1", category: "Neko" },
-      { base: "soyju1", title: "Soyju #1", category: "Soyju" }
-    ];
-    let idx = 0, auto = true, timer = null;
-    const slideImg = document.getElementById("slide-img");
-    const slideTitle = document.getElementById("slide-title");
-    const slideDesc = document.getElementById("slide-desc");
-    const dotsEl = document.getElementById("slide-dots");
-    const toggleBtn = document.getElementById("toggle-auto");
+      document.getElementById("close-panel").addEventListener("click", () => catModal.classList.remove("open"));
+      catModal.addEventListener("click", (e) => { if (e.target === catModal) catModal.classList.remove("open"); });
+      document.getElementById("close-lightbox").addEventListener("click", () => lightbox.classList.remove("open"));
+      lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
 
-    function renderSlide() {
-      const cur = slides[idx];
-      applyImg(slideImg, cur.base);
-      slideImg.alt = cur.title;
-      slideTitle.textContent = cur.title;
-      slideDesc.textContent = `หมวด ${cur.category} • Resin Print & Airbrush`;
-      dotsEl.innerHTML = slides.map((_, i) =>
-        `<button type="button" class="dot ${i === idx ? 'active' : ''}" data-i="${i}"></button>`
-      ).join("");
-      dotsEl.querySelectorAll(".dot").forEach(d => d.addEventListener("click", () => {
-        idx = Number(d.dataset.i);
-        renderSlide();
+      // Slideshow
+      const slides = [
+        { base: "fivem1", title: "FiveM #1", category: "FiveM" },
+        { base: "Human1", title: "Human #1", category: "Human" },
+        { base: "neko1", title: "Neko #1", category: "Neko" },
+        { base: "soyju1", title: "Soyju #1", category: "Soyju" }
+      ];
+      let idx = 0, auto = true, timer = null;
+      const slideImg = document.getElementById("slide-img");
+      const slideTitle = document.getElementById("slide-title");
+      const slideDesc = document.getElementById("slide-desc");
+      const dotsEl = document.getElementById("slide-dots");
+      const toggleBtn = document.getElementById("toggle-auto");
+
+      function renderSlide() {
+        const cur = slides[idx];
+        bindFallbackImage(slideImg, cur.base, cur.title);
+        slideTitle.textContent = cur.title;
+        slideDesc.textContent = `หมวด ${cur.category} • Resin Print & Airbrush`;
+        dotsEl.innerHTML = slides.map((_, i) =>
+          `<button type="button" class="dot ${i === idx ? 'active' : ''}" data-i="${i}"></button>`
+        ).join("");
+        dotsEl.querySelectorAll(".dot").forEach(d => d.addEventListener("click", () => {
+          idx = Number(d.dataset.i);
+          renderSlide();
+          startTimer();
+        }));
+      }
+
+      function startTimer() {
+        if (timer) clearInterval(timer);
+        if (auto) timer = setInterval(() => { idx = (idx + 1) % slides.length; renderSlide(); }, 3500);
+      }
+
+      toggleBtn.addEventListener("click", () => {
+        auto = !auto;
+        toggleBtn.textContent = auto ? "หยุดชั่วคราว" : "เล่นต่อ";
         startTimer();
-      }));
-    }
+      });
 
-    function startTimer() {
-      if (timer) clearInterval(timer);
-      if (auto) timer = setInterval(() => { idx = (idx + 1) % slides.length; renderSlide(); }, 3500);
-    }
-
-    toggleBtn.addEventListener("click", () => {
-      auto = !auto;
-      toggleBtn.textContent = auto ? "หยุดชั่วคราว" : "เล่นต่อ";
+      renderSlide();
       startTimer();
-    });
 
-    renderSlide();
-    startTimer();
+      // Real-time Calculator (explicitly updates on click, input, and change)
+      const sizeRange = document.getElementById("size-range");
+      const typeLabels = { arttoy: "Art Toy", realistic: "โมเดลเสมือนจริง" };
+      const fmt = (n) => `${Number(n).toLocaleString("th-TH")} บาท`;
 
-    // Real-time Price Calculator
-    const sizeRange = document.getElementById("size-range");
-    const workRadios = Array.from(document.querySelectorAll('input[name="workType"]:not(:disabled)'));
-    const paintRadios = Array.from(document.querySelectorAll('input[name="paintMode"]'));
-    const pairRadios = Array.from(document.querySelectorAll('input[name="pairMode"]'));
+      function recalc() {
+        const checkedWork = document.querySelector('input[name="workType"]:checked');
+        const checkedPaint = document.querySelector('input[name="paintMode"]:checked');
+        const checkedPair = document.querySelector('input[name="pairMode"]:checked');
 
-    const typeLabels = {
-      arttoy: "Art Toy",
-      realistic: "โมเดลเสมือนจริง"
-    };
+        const workType = checkedWork ? checkedWork.value : "arttoy";
+        const paintMode = checkedPaint ? checkedPaint.value : "raw";
+        const pairMode = checkedPair ? checkedPair.value : "single";
 
-    function formatTHB(n) {
-      return `${Number(n).toLocaleString("th-TH")} บาท`;
-    }
+        const cm = Math.min(25, Math.max(8, Number(sizeRange.value) || 8));
+        const extraCm = (cm - 8) * 100;
+        const rawPerPiece = 490 + extraCm;
+        const paintPerPiece = paintMode === "painted" ? 700 : 0;
+        const qty = pairMode === "pair" ? 2 : 1;
+        const total = (rawPerPiece + paintPerPiece) * qty;
 
-    function updateSliderFill() {
-      const min = Number(sizeRange.min);
-      const max = Number(sizeRange.max);
-      const val = Number(sizeRange.value);
-      const pct = ((val - min) / (max - min)) * 100;
-      sizeRange.style.background = `linear-gradient(to right, #f97316 0%, #f97316 ${pct}%, #2b3242 ${pct}%, #2b3242 100%)`;
-    }
+        const pct = ((cm - 8) / (25 - 8)) * 100;
+        sizeRange.style.background = `linear-gradient(to right, #f97316 0%, #f97316 ${pct}%, #2b3242 ${pct}%, #2b3242 100%)`;
 
-    function updateCalculator() {
-      const workType = workRadios.find(r => r.checked)?.value || "arttoy";
-      const cm = Number(sizeRange.value || 8);
-      const extraCm = (cm - 8) * 100;
-      const rawPerPiece = 490 + extraCm;
-      const paintMode = paintRadios.find(r => r.checked)?.value || "raw";
-      const paintPerPiece = paintMode === "painted" ? 700 : 0;
-      const pairMode = pairRadios.find(r => r.checked)?.value || "single";
-      const qty = pairMode === "pair" ? 2 : 1;
+        document.getElementById("tile-arttoy").classList.toggle("is-active", workType === "arttoy");
+        document.getElementById("tile-realistic").classList.toggle("is-active", workType === "realistic");
+        document.getElementById("tile-raw").classList.toggle("is-active", paintMode === "raw");
+        document.getElementById("tile-painted").classList.toggle("is-active", paintMode === "painted");
+        document.getElementById("tile-single").classList.toggle("is-active", pairMode === "single");
+        document.getElementById("tile-pair").classList.toggle("is-active", pairMode === "pair");
 
-      // Active states (radio groups: 1 choice each)
-      document.getElementById("tile-arttoy").classList.toggle("is-active", workType === "arttoy");
-      document.getElementById("tile-realistic").classList.toggle("is-active", workType === "realistic");
-      document.getElementById("tile-raw").classList.toggle("is-active", paintMode === "raw");
-      document.getElementById("tile-painted").classList.toggle("is-active", paintMode === "painted");
-      document.getElementById("tile-single").classList.toggle("is-active", pairMode === "single");
-      document.getElementById("tile-pair").classList.toggle("is-active", pairMode === "pair");
+        document.getElementById("size-readout").textContent = `${cm} cm`;
+        document.getElementById("size-extra-label").textContent =
+          extraCm === 0 ? "+0 บาท (ฐาน 8 cm)" : `+${extraCm.toLocaleString("th-TH")} บาท`;
 
-      const total = (rawPerPiece + paintPerPiece) * qty;
-
-      updateSliderFill();
-      document.getElementById("size-readout").textContent = `${cm} cm`;
-      document.getElementById("size-extra-label").textContent =
-        extraCm === 0 ? "+0 บาท (ฐาน 8 cm)" : `+${extraCm.toLocaleString("th-TH")} บาท`;
-
-      document.getElementById("sum-type").textContent = typeLabels[workType];
-      document.getElementById("sum-size").textContent = `${cm} cm`;
-      document.getElementById("sum-raw").textContent = formatTHB(rawPerPiece);
-      document.getElementById("sum-paint").textContent =
-        paintMode === "painted" ? `${formatTHB(paintPerPiece)} (เริ่ม 700฿)` : "0 บาท (งานดิบ)";
-      document.getElementById("sum-qty").textContent = pairMode === "pair" ? "2 ตัว (คู่)" : "1 ตัว (เดี่ยว)";
-      document.getElementById("sum-total").textContent = formatTHB(total);
-    }
-
-    workRadios.forEach(r => r.addEventListener("change", updateCalculator));
-    sizeRange.addEventListener("input", updateCalculator);
-    sizeRange.addEventListener("change", updateCalculator);
-    paintRadios.forEach(r => r.addEventListener("change", updateCalculator));
-    pairRadios.forEach(r => r.addEventListener("change", updateCalculator));
-
-    document.getElementById("copy-quote").addEventListener("click", async () => {
-      const workType = workRadios.find(r => r.checked)?.value || "arttoy";
-      const cm = sizeRange.value;
-      const paintMode = paintRadios.find(r => r.checked)?.value === "painted" ? "ลงสีแอร์บรัช (เริ่ม 700฿)" : "งานดิบปริ้น";
-      const pairMode = pairRadios.find(r => r.checked)?.value === "pair" ? "แบบคู่ (2 ตัว)" : "แบบเดี่ยว (1 ตัว)";
-      const total = document.getElementById("sum-total").textContent;
-      const text = [
-        "สอบถามคิว JET Custom 3D",
-        `ประเภท: ${typeLabels[workType]}`,
-        `ขนาด: ${cm} cm`,
-        `การลงสี: ${paintMode}`,
-        `จำนวน: ${pairMode}`,
-        `ราคาประเมินเบื้องต้น: ${total} (ขึ้นอยู่กับดีเทลงานจริง)`
-      ].join("
-");
-
-      const fb = document.getElementById("copy-feedback");
-      try {
-        await navigator.clipboard.writeText(text);
-        fb.textContent = "คัดลอกสรุปราคาเรียบร้อยแล้ว นำไปวางในแชทเพจได้เลย";
-      } catch {
-        fb.textContent = text;
+        document.getElementById("sum-type").textContent = typeLabels[workType] || "Art Toy";
+        document.getElementById("sum-size").textContent = `${cm} cm`;
+        document.getElementById("sum-raw").textContent = fmt(rawPerPiece);
+        document.getElementById("sum-paint").textContent =
+          paintMode === "painted" ? `${fmt(paintPerPiece)} (เริ่ม 700฿)` : "0 บาท (งานดิบ)";
+        document.getElementById("sum-qty").textContent = qty === 2 ? "2 ตัว (คู่)" : "1 ตัว (เดี่ยว)";
+        document.getElementById("sum-total").textContent = fmt(total);
       }
-    });
 
-    updateCalculator();
+      document.querySelectorAll('input[name="workType"], input[name="paintMode"], input[name="pairMode"]').forEach(el => {
+        el.addEventListener("change", recalc);
+        el.addEventListener("click", recalc);
+      });
+      ["input", "change", "pointermove"].forEach(ev => sizeRange.addEventListener(ev, recalc));
+
+      document.getElementById("copy-quote").addEventListener("click", async () => {
+        const text = [
+          "สอบถามคิว JET Custom 3D",
+          `ประเภท: ${document.getElementById("sum-type").textContent}`,
+          `ขนาด: ${document.getElementById("sum-size").textContent}`,
+          `การลงสี: ${document.getElementById("sum-paint").textContent}`,
+          `จำนวน: ${document.getElementById("sum-qty").textContent}`,
+          `ราคาประเมินเบื้องต้น: ${document.getElementById("sum-total").textContent}`
+        ].join("
+");
+        const fb = document.getElementById("copy-feedback");
+        try {
+          await navigator.clipboard.writeText(text);
+          fb.textContent = "คัดลอกสรุปราคาเรียบร้อยแล้ว นำไปวางในแชทเพจได้เลย";
+        } catch {
+          fb.textContent = text;
+        }
+      });
+
+      recalc();
+    })();
   </script>
 </body>
 </html>
