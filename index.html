@@ -3,45 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JET Custom 3D — Portfolio</title>
+  <title>JET Custom 3D — 3D Custom Modeling &amp; Resin Art Toy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8f7f4;
-      --surface: #ffffff;
-      --ink: #1f2328;
-      --muted: #57606a;
+      --bg: #0c0e13;
+      --surface: #141820;
+      --surface-2: #1b202b;
+      --ink: #f3f4f6;
+      --muted: #9ca3af;
       --accent: #f97316;
       --accent-dark: #ea580c;
-      --border: #e5e7eb;
+      --accent-glow: rgba(249, 115, 22, 0.24);
+      --border: rgba(255, 255, 255, 0.09);
       --radius: 20px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Prompt', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(ellipse 75% 45% at 50% -10%, rgba(249, 115, 22, 0.16), transparent 65%),
+        var(--bg);
       color: var(--ink);
       line-height: 1.65;
+      min-height: 100vh;
     }
 
     .container {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 22px;
     }
 
+    /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(248, 247, 244, 0.92);
-      backdrop-filter: blur(12px);
+      z-index: 30;
+      background: rgba(12, 14, 19, 0.85);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -49,50 +54,42 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 72px;
+      height: 74px;
       gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       text-decoration: none;
       color: var(--ink);
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
     }
 
     .brand img {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       object-fit: contain;
       border-radius: 10px;
-      background: #fff;
+      background: var(--surface-2);
       border: 1px solid var(--border);
       padding: 4px;
-    }
-
-    .brand small {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--muted);
-      letter-spacing: 0.04em;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
+      gap: 24px;
     }
 
     .nav-links a {
       text-decoration: none;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 500;
+      transition: color 0.15s ease;
     }
 
     .nav-links a:hover { color: var(--ink); }
@@ -102,10 +99,11 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 18px;
-      border-radius: 999px;
+      padding: 11px 20px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       text-decoration: none;
+      font-family: inherit;
       font-weight: 600;
       font-size: 0.92rem;
       cursor: pointer;
@@ -118,94 +116,100 @@
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
+      box-shadow: 0 8px 24px var(--accent-glow);
     }
 
     .btn-primary:hover { background: var(--accent-dark); }
 
-    .btn-secondary {
+    .btn-ghost {
       background: var(--surface);
       color: var(--ink);
     }
 
+    .btn-ghost:hover {
+      background: var(--surface-2);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Hero */
     .hero {
-      padding: 48px 0 28px;
+      padding: 56px 0 42px;
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 28px;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 34px;
       align-items: center;
     }
 
-    .pill {
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #fff7ed;
-      color: var(--accent-dark);
-      border: 1px solid #fed7aa;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 16px;
+      background: rgba(249, 115, 22, 0.12);
+      color: #fb923c;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      padding: 5px 13px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
     }
 
     h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.18;
+      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.12;
       letter-spacing: -0.02em;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .hero p {
       color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 22px;
-      max-width: 58ch;
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+      max-width: 54ch;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .stat-card {
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
+      color: #d1d5db;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 500;
     }
 
-    .stat-card strong {
-      display: block;
-      font-size: 1.2rem;
-      color: var(--ink);
-    }
-
-    .stat-card span {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .slideshow-card {
+    /* Hero Stage */
+    .stage-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 48px rgba(249, 115, 22, 0.12);
     }
 
     .stage {
       position: relative;
-      aspect-ratio: 4 / 3;
-      background: #111827;
+      aspect-ratio: 16 / 10;
+      background: #090b0f;
       overflow: hidden;
     }
 
@@ -216,104 +220,217 @@
       display: block;
     }
 
-    .stage-caption {
-      padding: 16px 18px;
+    .stage-bar {
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       border-top: 1px solid var(--border);
+      background: var(--surface-2);
     }
 
-    .stage-caption h2 { font-size: 1rem; }
-    .stage-caption p { font-size: 0.84rem; color: var(--muted); }
+    .stage-bar strong { font-size: 0.95rem; display: block; }
+    .stage-bar span { font-size: 0.8rem; color: var(--muted); }
 
     .dots {
       display: flex;
-      gap: 8px;
-      padding: 0 18px 16px;
-      flex-wrap: wrap;
+      gap: 7px;
+      padding: 0 18px 14px;
+      background: var(--surface-2);
     }
 
     .dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 999px;
       border: none;
-      background: #cbd5e1;
+      background: #374151;
       cursor: pointer;
     }
 
     .dot.active {
-      width: 26px;
+      width: 24px;
       background: var(--accent);
     }
 
-    section { padding: 34px 0; }
+    section { padding: 38px 0; }
 
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
       margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-
-    .section-head h2 { font-size: 1.5rem; }
-    .section-head p { color: var(--muted); font-size: 0.94rem; }
-
-    .category-bar {
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-      position: sticky;
-      top: 82px;
-      z-index: 10;
-      background: rgba(248, 247, 244, 0.94);
-      backdrop-filter: blur(8px);
-      padding: 10px 0;
-    }
-
-    .tab-btn {
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .cat-block {
-      margin-bottom: 36px;
-    }
-
-    .cat-title-row {
-      display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
     }
 
-    .cat-title-row h3 { font-size: 1.25rem; }
-    .cat-title-row span { font-size: 0.88rem; color: var(--muted); }
+    .section-title small {
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
 
-    .gallery-grid {
+    /* Portfolio Categories (1 row) */
+    .folder-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .folder-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      color: var(--ink);
+      font-family: inherit;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .folder-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(249, 115, 22, 0.55);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .folder-cover {
+      aspect-ratio: 4 / 3;
+      background: #0d1016;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .folder-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .folder-body {
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .folder-body h3 { font-size: 1rem; font-weight: 700; }
+    .folder-body p { font-size: 0.8rem; color: var(--muted); }
+
+    .open-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.14);
+      color: #fb923c;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Workflow Section */
+    .workflow-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .step-pill .badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: rgba(249, 115, 22, 0.16);
+      color: #fb923c;
+      font-size: 0.84rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Info grids for Pricing & About */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .info-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .info-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Category Modal */
+    .category-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 10, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .category-modal.open { display: flex; }
+
+    .category-panel {
+      width: 100%;
+      max-width: 1000px;
+      max-height: 88vh;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .category-panel-head {
+      background: var(--surface);
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .category-panel-head p { font-size: 0.86rem; color: var(--muted); }
+
+    .category-panel-body {
+      padding: 20px 22px;
+      overflow-y: auto;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
@@ -322,15 +439,15 @@
     .work-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
     .work-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      border-color: rgba(249, 115, 22, 0.5);
     }
 
     .work-card img {
@@ -338,7 +455,7 @@
       aspect-ratio: 4 / 5;
       object-fit: cover;
       display: block;
-      background: #f1f5f9;
+      background: #0d1016;
     }
 
     .work-meta {
@@ -346,65 +463,39 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
     }
 
-    .work-meta strong { font-weight: 600; }
-    .work-meta span { color: var(--muted); font-size: 0.78rem; }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .step {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .step .num {
-      display: inline-grid;
-      place-items: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      background: #fff7ed;
-      color: var(--accent-dark);
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
+    .work-meta span { color: var(--muted); font-size: 0.76rem; }
 
     /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(4, 6, 10, 0.9);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 60;
+      z-index: 80;
     }
 
     .lightbox.open { display: flex; }
 
     .lightbox-box {
-      max-width: 720px;
+      max-width: 740px;
       width: 100%;
       background: var(--surface);
-      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      border-radius: 20px;
       overflow: hidden;
     }
 
     .lightbox-box img {
       width: 100%;
-      max-height: 75vh;
+      max-height: 76vh;
       object-fit: contain;
-      background: #0f172a;
+      background: #07090d;
       display: block;
     }
 
@@ -417,35 +508,42 @@
     }
 
     footer {
-      margin-top: 36px;
+      margin-top: 40px;
       border-top: 1px solid var(--border);
       background: var(--surface);
-      padding: 28px 0;
+      padding: 26px 0;
     }
 
     .footer-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
       flex-wrap: wrap;
+      gap: 14px;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    @media (max-width: 1024px) {
-      .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
+    .footer-inner a { color: #fb923c; text-decoration: none; }
 
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; padding-top: 28px; }
-      .steps { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; padding-top: 32px; }
+      .folder-row {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 8px;
+      }
+      .folder-card { min-width: 245px; flex: 0 0 auto; scroll-snap-align: start; }
+      .workflow-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .info-grid { grid-template-columns: 1fr; }
+      .category-panel-body { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .nav-links { display: none; }
     }
 
     @media (max-width: 600px) {
-      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .steps { grid-template-columns: 1fr; }
+      .workflow-row { grid-template-columns: 1fr; }
+      .category-panel-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -454,153 +552,135 @@
     <div class="container nav">
       <a class="brand" href="#">
         <img src="images/logo.png" alt="JET Custom 3D Logo" onerror="this.style.display='none'" />
-        <div>
-          JET Custom 3D
-          <small>CUSTOM RESIN • BRIEF COMMISSION</small>
-        </div>
+        <span>JET Custom 3D</span>
       </a>
       <nav class="nav-links">
-        <a href="#categories">หมวดผลงาน</a>
-        <a href="#workflow">ขั้นตอนสั่งทำ</a>
-        <a class="btn btn-primary" href="https://www.facebook.com/JETCustom3D/" target="_blank" rel="noopener">สั่งทำผ่าน Facebook</a>
+        <a href="#">Home</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#workflow">Process</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
       </nav>
+      <a class="btn btn-primary" href="https://www.facebook.com/JETCustom3D/" target="_blank" rel="noopener">Order via Facebook</a>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
       <div>
-        <div class="pill">รับปั้นโมเดล 3D &amp; งานสั่งทำตามบรีฟลูกค้า</div>
-        <h1>เลือกดูผลงานตามหมวดที่ต้องการได้เลย</h1>
+        <div class="eyebrow">Brief Commission Studio</div>
+        <h1>3D Custom Modeling<br />&amp; Resin Art Toy</h1>
         <p>
-          สตูดิโอปั้นโมเดล 3D และปริ้นเรซิ่นความละเอียดสูงพร้อมทำสีแอร์บรัชครบชุด
-          แยกโซนผลงานชัดเจนทั้งตัวละคร FiveM, งาน Human, โมเดล Neko และคอลเลกชัน Soyju
+          รับปั้นโมเดล 3D &amp; งานสั่งทำตามบรีฟลูกค้า ความละเอียดสูงพร้อมทำสีแอร์บรัช
+          แยกโซนผลงานชัดเจนทั้ง FiveM, Human, Neko และ Soyju
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#categories">เลือกดูตามหมวด</a>
-          <a class="btn btn-secondary" href="https://www.facebook.com/JETCustom3D/" target="_blank" rel="noopener">ทักเพจ Facebook</a>
+          <a class="btn btn-primary" href="#portfolio">ดูหมวดผลงาน</a>
+          <a class="btn btn-ghost" href="https://www.facebook.com/JETCustom3D/" target="_blank" rel="noopener">ทัก Facebook Page</a>
         </div>
-        <div class="stats">
-          <div class="stat-card">
-            <strong>22 ชิ้น</strong>
-            <span>ผลงานที่จัดหมวดแล้ว</span>
-          </div>
-          <div class="stat-card">
-            <strong>3–5 วัน</strong>
-            <span>ระยะเวลาผลิต (ตามคิว)</span>
-          </div>
-          <div class="stat-card">
-            <strong>ร้อยเอ็ด</strong>
-            <span>Thailand • 45000</span>
-          </div>
+        <div class="chips">
+          <span class="chip">4 หมวดหลัก</span>
+          <span class="chip">22+ ผลงานล่าสุด</span>
+          <span class="chip">จัดส่งทั่วไทย (ร้อยเอ็ด)</span>
         </div>
       </div>
 
-      <div class="slideshow-card" id="slideshow-card">
+      <div class="stage-card" id="slideshow-card">
         <div class="stage">
-          <img id="slide-img" src="images/fivem1.jpg" alt="ผลงาน FiveM 1" />
+          <img id="slide-img" src="images/fivem1.jpg" alt="JET Custom 3D Showcase" />
         </div>
-        <div class="stage-caption">
+        <div class="stage-bar">
           <div>
-            <h2 id="slide-title">FiveM #1</h2>
-            <p id="slide-desc">หมวด FiveM • ปริ้นเรซิ่นและทำสีแอร์บรัช</p>
+            <strong id="slide-title">FiveM #1</strong>
+            <span id="slide-desc">หมวด FiveM • Resin Print &amp; Airbrush</span>
           </div>
-          <button class="btn btn-secondary" id="toggle-auto" type="button">หยุดชั่วคราว</button>
+          <button class="btn btn-ghost" id="toggle-auto" type="button" style="padding:7px 14px;font-size:0.82rem;">หยุดชั่วคราว</button>
         </div>
-        <div class="dots" id="slide-dots" aria-label="ตัวเลือกสไลด์"></div>
+        <div class="dots" id="slide-dots"></div>
       </div>
     </section>
 
-    <section id="categories">
-      <div class="section-head">
-        <div>
-          <h2>ผลงานแยกตามหมวดหมู่</h2>
-          <p>กดแท็บเพื่อกรองดูเฉพาะหมวด หรือเลื่อนดูทีละโซน คลิกที่รูปเพื่อขยายดูรายละเอียด</p>
-        </div>
+    <section id="portfolio">
+      <div class="section-title">
+        <span>Portfolio Categories</span>
+        <small>กดที่การ์ดเพื่อเปิดดูงานทั้งหมดในหมวดนั้น</small>
       </div>
-
-      <div class="category-bar" role="tablist" aria-label="หมวดหมู่ผลงาน">
-        <button class="tab-btn active" type="button" data-filter="all">ทั้งหมด (22)</button>
-        <button class="tab-btn" type="button" data-filter="fivem">FiveM (10)</button>
-        <button class="tab-btn" type="button" data-filter="human">Human (2)</button>
-        <button class="tab-btn" type="button" data-filter="neko">Neko (2)</button>
-        <button class="tab-btn" type="button" data-filter="soyju">Soyju (8)</button>
-      </div>
-
-      <div class="cat-block" data-category="fivem">
-        <div class="cat-title-row">
-          <h3>FiveM Character Models</h3>
-          <span>fivem1 – fivem10 (10 ชิ้น)</span>
-        </div>
-        <div class="gallery-grid" id="grid-fivem"></div>
-      </div>
-
-      <div class="cat-block" data-category="human">
-        <div class="cat-title-row">
-          <h3>Human Custom Figures</h3>
-          <span>Human1 – Human2 (2 ชิ้น)</span>
-        </div>
-        <div class="gallery-grid" id="grid-human"></div>
-      </div>
-
-      <div class="cat-block" data-category="neko">
-        <div class="cat-title-row">
-          <h3>Neko Sculpt Collection</h3>
-          <span>neko1 – neko2 (2 ชิ้น)</span>
-        </div>
-        <div class="gallery-grid" id="grid-neko"></div>
-      </div>
-
-      <div class="cat-block" data-category="soyju">
-        <div class="cat-title-row">
-          <h3>Soyju Art Toy Series</h3>
-          <span>soyju1 – soyju8 (8 ชิ้น)</span>
-        </div>
-        <div class="gallery-grid" id="grid-soyju"></div>
-      </div>
+      <div class="folder-row" id="folder-row"></div>
     </section>
 
     <section id="workflow">
-      <div class="section-head">
-        <div>
-          <h2>ขั้นตอนการสั่งทำ</h2>
-          <p>ผลิตตามคิว ระยะเวลาประมาณ 3–5 วัน</p>
+      <div class="section-title">
+        <span>Workflow Section</span>
+        <small>ผลิตตามคิว ประมาณ 3–5 วัน</small>
+      </div>
+      <div class="workflow-row">
+        <div class="step-pill"><span class="badge">1</span><span>ส่งรูป &amp; บรีฟ</span></div>
+        <div class="step-pill"><span class="badge">2</span><span>ตรวจแบบร่าง 3D</span></div>
+        <div class="step-pill"><span class="badge">3</span><span>ปริ้นเรซิ่น 8K</span></div>
+        <div class="step-pill"><span class="badge">4</span><span>ทำสี &amp; ส่งมอบ</span></div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="section-title">
+        <span>Commission Scope</span>
+        <small>ประเมินราคาตามขนาดและดีเทล</small>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Digital Sculpt / 3D File</h3>
+          <p>ปั้นโมเดลตามบรีฟตัวละคร ตรวจมุมมองก่อนผลิตจริง</p>
+        </div>
+        <div class="info-card">
+          <h3>Raw Resin Print</h3>
+          <p>ปริ้นเรซิ่นความละเอียดสูง ล้างและเก็บซัพพอร์ตเรียบร้อย</p>
+        </div>
+        <div class="info-card">
+          <h3>Full Painted Art Toy</h3>
+          <p>งานประกอบ ขัดผิว พ่นสีแอร์บรัช และเคลือบพร้อมตั้งโชว์</p>
         </div>
       </div>
-      <div class="steps">
-        <div class="step">
-          <div class="num">1</div>
-          <h3>ส่งรูปและบรีฟ</h3>
-          <p>แจ้งแนวงาน ขนาด โทนสี และรูปอ้างอิงที่ต้องการ</p>
-        </div>
-        <div class="step">
-          <div class="num">2</div>
-          <h3>ตรวจแบบร่าง</h3>
-          <p>ปรับรายละเอียดโมเดลให้ตรงใจก่อนเข้าสู่คิวผลิต</p>
-        </div>
-        <div class="step">
-          <div class="num">3</div>
-          <h3>ปริ้นเรซิ่น</h3>
-          <p>ขึ้นงานความละเอียดสูง เก็บซัพพอร์ตและผิวงาน</p>
-        </div>
-        <div class="step">
-          <div class="num">4</div>
-          <h3>ทำสีและจัดส่ง</h3>
-          <p>พ่นสีแอร์บรัช เคลือบผิว และแพ็กส่งจากร้อยเอ็ด</p>
-        </div>
+    </section>
+
+    <section id="about">
+      <div class="section-title">
+        <span>About Studio</span>
+        <small>ร้อยเอ็ด • 45000</small>
+      </div>
+      <div class="info-card">
+        <h3>JET Custom 3D</h3>
+        <p>
+          สตูดิโอรับปั้นและผลิตโมเดลตามสั่ง สำหรับสาย FiveM, ของขวัญคนพิเศษ, งานปั้นสัตว์เลี้ยง/คาแรกเตอร์
+          และอาร์ตทอยคอลเลกชัน ติดต่อสอบถามคิวงานได้ที่เพจ Facebook โดยตรง
+        </p>
       </div>
     </section>
   </main>
 
+  <!-- Category Modal -->
+  <div class="category-modal" id="category-modal" aria-hidden="true">
+    <div class="category-panel" role="dialog" aria-modal="true">
+      <div class="category-panel-head">
+        <div>
+          <h3 id="panel-title">หมวดผลงาน</h3>
+          <p id="panel-subtitle"></p>
+        </div>
+        <button class="btn btn-ghost" type="button" id="close-panel">ปิด</button>
+      </div>
+      <div class="category-panel-body" id="panel-grid"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <div class="lightbox-box">
       <img id="lightbox-img" src="" alt="" />
       <div class="lightbox-bar">
         <div>
           <strong id="lightbox-title"></strong>
-          <div id="lightbox-sub" style="font-size:0.84rem;color:var(--muted);"></div>
+          <div id="lightbox-sub" style="font-size:0.82rem;color:var(--muted);"></div>
         </div>
-        <button class="btn btn-secondary" type="button" id="close-lightbox">ปิด</button>
+        <button class="btn btn-ghost" type="button" id="close-lightbox">ปิด</button>
       </div>
     </div>
   </div>
@@ -613,13 +693,14 @@
   </footer>
 
   <script>
-    const EXT = ".jpg"; // เปลี่ยนเป็น ".png" ได้ถ้าไฟล์จริงเป็น PNG ทั้งหมด
+    const EXT = ".jpg";
 
     const categories = [
       {
         key: "fivem",
-        label: "FiveM",
-        gridId: "grid-fivem",
+        label: "FiveM Characters",
+        subtitle: "fivem1 – fivem10 (10 ชิ้น)",
+        cover: "fivem1",
         items: Array.from({ length: 10 }, (_, i) => ({
           base: `fivem${i + 1}`,
           title: `FiveM #${i + 1}`,
@@ -628,8 +709,9 @@
       },
       {
         key: "human",
-        label: "Human",
-        gridId: "grid-human",
+        label: "Human Custom",
+        subtitle: "Human1 – Human2 (2 ชิ้น)",
+        cover: "Human1",
         items: Array.from({ length: 2 }, (_, i) => ({
           base: `Human${i + 1}`,
           title: `Human #${i + 1}`,
@@ -638,8 +720,9 @@
       },
       {
         key: "neko",
-        label: "Neko",
-        gridId: "grid-neko",
+        label: "Neko Collection",
+        subtitle: "neko1 – neko2 (2 ชิ้น)",
+        cover: "neko1",
         items: Array.from({ length: 2 }, (_, i) => ({
           base: `neko${i + 1}`,
           title: `Neko #${i + 1}`,
@@ -648,8 +731,9 @@
       },
       {
         key: "soyju",
-        label: "Soyju",
-        gridId: "grid-soyju",
+        label: "Soyju Art Toy",
+        subtitle: "soyju1 – soyju8 (8 ชิ้น)",
+        cover: "soyju1",
         items: Array.from({ length: 8 }, (_, i) => ({
           base: `soyju${i + 1}`,
           title: `Soyju #${i + 1}`,
@@ -658,157 +742,138 @@
       }
     ];
 
-    const allItems = categories.flatMap(cat =>
-      cat.items.map(item => ({
-        ...item,
-        src: `images/${item.base}${EXT}`,
-        fallbackSrc: `images/${item.base}.png`
-      }))
-    );
+    function applyImg(el, base) {
+      el.dataset.triedFallback = "";
+      el.src = `images/${base}${EXT}`;
+      el.onerror = function () {
+        if (!this.dataset.triedFallback) {
+          this.dataset.triedFallback = "1";
+          this.src = `images/${base}.png`;
+        }
+      };
+    }
 
-    // Lightbox
     const lightbox = document.getElementById("lightbox");
     const lbImg = document.getElementById("lightbox-img");
     const lbTitle = document.getElementById("lightbox-title");
     const lbSub = document.getElementById("lightbox-sub");
-    const closeLbBtn = document.getElementById("close-lightbox");
 
     function openLightbox(item, actualSrc) {
-      lbImg.src = actualSrc || item.src;
+      lbImg.src = actualSrc || `images/${item.base}${EXT}`;
       lbImg.alt = item.title;
       lbTitle.textContent = item.title;
-      lbSub.textContent = `หมวด ${item.category} • ไฟล์ ${item.base}`;
+      lbSub.textContent = `${item.category} • ${item.base}`;
       lightbox.classList.add("open");
-      lightbox.setAttribute("aria-hidden", "false");
     }
 
-    function closeLightbox() {
-      lightbox.classList.remove("open");
-      lightbox.setAttribute("aria-hidden", "true");
-    }
+    function closeLightbox() { lightbox.classList.remove("open"); }
+    document.getElementById("close-lightbox").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
 
-    closeLbBtn.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
+    const catModal = document.getElementById("category-modal");
+    const panelTitle = document.getElementById("panel-title");
+    const panelSubtitle = document.getElementById("panel-subtitle");
+    const panelGrid = document.getElementById("panel-grid");
 
-    // Render grids
-    categories.forEach(cat => {
-      const grid = document.getElementById(cat.gridId);
+    function openCategoryModal(cat) {
+      panelTitle.textContent = cat.label;
+      panelSubtitle.textContent = `${cat.subtitle} — คลิกที่รูปเพื่อขยาย`;
+      panelGrid.innerHTML = "";
       cat.items.forEach(item => {
-        const src = `images/${item.base}${EXT}`;
-        const fallback = `images/${item.base}.png`;
         const card = document.createElement("article");
         card.className = "work-card";
-
         const img = document.createElement("img");
-        img.src = src;
         img.alt = item.title;
         img.loading = "lazy";
-        img.onerror = function () {
-          if (!this.dataset.triedFallback) {
-            this.dataset.triedFallback = "1";
-            this.src = fallback;
-          }
-        };
-
+        applyImg(img, item.base);
         const meta = document.createElement("div");
         meta.className = "work-meta";
         meta.innerHTML = `<strong>${item.title}</strong><span>${item.category}</span>`;
-
         card.appendChild(img);
         card.appendChild(meta);
-        card.addEventListener("click", () => openLightbox(item, img.currentSrc || src));
-        grid.appendChild(card);
+        card.addEventListener("click", () => openLightbox(item, img.currentSrc));
+        panelGrid.appendChild(card);
       });
+      catModal.classList.add("open");
+    }
+
+    function closeCategoryModal() { catModal.classList.remove("open"); }
+    document.getElementById("close-panel").addEventListener("click", closeCategoryModal);
+    catModal.addEventListener("click", (e) => { if (e.target === catModal) closeCategoryModal(); });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (lightbox.classList.contains("open")) closeLightbox();
+        else if (catModal.classList.contains("open")) closeCategoryModal();
+      }
     });
 
-    // Category filter tabs
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const catBlocks = document.querySelectorAll(".cat-block");
+    const folderRow = document.getElementById("folder-row");
+    categories.forEach(cat => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "folder-card";
+      const cover = document.createElement("div");
+      cover.className = "folder-cover";
+      const img = document.createElement("img");
+      img.alt = cat.label;
+      applyImg(img, cat.cover);
+      cover.appendChild(img);
 
-    tabBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        const filter = btn.dataset.filter;
-        tabBtns.forEach(b => b.classList.toggle("active", b === btn));
-        catBlocks.forEach(block => {
-          const match = filter === "all" || block.dataset.category === filter;
-          block.style.display = match ? "" : "none";
-        });
-      });
+      const body = document.createElement("div");
+      body.className = "folder-body";
+      body.innerHTML = `
+        <div>
+          <h3>${cat.label}</h3>
+          <p>${cat.subtitle}</p>
+        </div>
+        <span class="open-pill">เปิดดู →</span>
+      `;
+      card.appendChild(cover);
+      card.appendChild(body);
+      card.addEventListener("click", () => openCategoryModal(cat));
+      folderRow.appendChild(card);
     });
 
-    // Slideshow (featured from each category)
     const slides = [
-      allItems.find(x => x.base === "fivem1"),
-      allItems.find(x => x.base === "Human1"),
-      allItems.find(x => x.base === "neko1"),
-      allItems.find(x => x.base === "soyju1"),
-      allItems.find(x => x.base === "fivem5"),
-      allItems.find(x => x.base === "soyju7")
-    ].filter(Boolean);
-
-    let slideIdx = 0;
-    let isAuto = true;
-    let timer = null;
-
+      { base: "fivem1", title: "FiveM #1", category: "FiveM" },
+      { base: "Human1", title: "Human #1", category: "Human" },
+      { base: "neko1", title: "Neko #1", category: "Neko" },
+      { base: "soyju1", title: "Soyju #1", category: "Soyju" }
+    ];
+    let idx = 0, auto = true, timer = null;
     const slideImg = document.getElementById("slide-img");
     const slideTitle = document.getElementById("slide-title");
     const slideDesc = document.getElementById("slide-desc");
     const dotsEl = document.getElementById("slide-dots");
     const toggleBtn = document.getElementById("toggle-auto");
-    const cardEl = document.getElementById("slideshow-card");
-
-    function renderDots() {
-      dotsEl.innerHTML = "";
-      slides.forEach((_, i) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "dot" + (i === slideIdx ? " active" : "");
-        btn.setAttribute("aria-label", `สไลด์ที่ ${i + 1}`);
-        btn.addEventListener("click", () => {
-          slideIdx = i;
-          renderSlide();
-          startTimer();
-        });
-        dotsEl.appendChild(btn);
-      });
-    }
 
     function renderSlide() {
-      const cur = slides[slideIdx];
-      slideImg.dataset.triedFallback = "";
-      slideImg.src = cur.src;
+      const cur = slides[idx];
+      applyImg(slideImg, cur.base);
       slideImg.alt = cur.title;
-      slideImg.onerror = function () {
-        if (!this.dataset.triedFallback) {
-          this.dataset.triedFallback = "1";
-          this.src = cur.fallbackSrc;
-        }
-      };
       slideTitle.textContent = cur.title;
-      slideDesc.textContent = `หมวด ${cur.category} • ปริ้นเรซิ่นและทำสีแอร์บรัช`;
-      renderDots();
+      slideDesc.textContent = `หมวด ${cur.category} • Resin Print & Airbrush`;
+      dotsEl.innerHTML = slides.map((_, i) =>
+        `<button type="button" class="dot ${i === idx ? 'active' : ''}" data-i="${i}"></button>`
+      ).join("");
+      dotsEl.querySelectorAll(".dot").forEach(d => d.addEventListener("click", () => {
+        idx = Number(d.dataset.i);
+        renderSlide();
+        startTimer();
+      }));
     }
 
     function startTimer() {
       if (timer) clearInterval(timer);
-      if (isAuto) {
-        timer = setInterval(() => {
-          slideIdx = (slideIdx + 1) % slides.length;
-          renderSlide();
-        }, 3500);
-      }
+      if (auto) timer = setInterval(() => { idx = (idx + 1) % slides.length; renderSlide(); }, 3500);
     }
 
     toggleBtn.addEventListener("click", () => {
-      isAuto = !isAuto;
-      toggleBtn.textContent = isAuto ? "หยุดชั่วคราว" : "เล่นต่อ";
+      auto = !auto;
+      toggleBtn.textContent = auto ? "หยุดชั่วคราว" : "เล่นต่อ";
       startTimer();
     });
-
-    cardEl.addEventListener("mouseenter", () => { if (timer) clearInterval(timer); });
-    cardEl.addEventListener("mouseleave", startTimer);
 
     renderSlide();
     startTimer();
