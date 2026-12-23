@@ -21,6 +21,8 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: 'Prompt', system-ui, -apple-system, sans-serif;
       background: var(--bg);
@@ -29,7 +31,7 @@
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -38,7 +40,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(248, 247, 244, 0.9);
+      background: rgba(248, 247, 244, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -82,13 +84,14 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
+      flex-wrap: wrap;
     }
 
     .nav-links a {
       text-decoration: none;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
     }
 
@@ -99,14 +102,14 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 999px;
       border: 1px solid var(--border);
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
     .btn:active { transform: scale(0.98); }
@@ -125,9 +128,9 @@
     }
 
     .hero {
-      padding: 56px 0 36px;
+      padding: 48px 0 28px;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.12fr 0.88fr;
       gap: 28px;
       align-items: center;
     }
@@ -147,16 +150,16 @@
     }
 
     h1 {
-      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-size: clamp(2rem, 4vw, 3rem);
       line-height: 1.18;
       letter-spacing: -0.02em;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero p {
       color: var(--muted);
-      font-size: 1.02rem;
-      margin-bottom: 24px;
+      font-size: 1rem;
+      margin-bottom: 22px;
       max-width: 58ch;
     }
 
@@ -164,7 +167,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .stats {
@@ -182,7 +185,7 @@
 
     .stat-card strong {
       display: block;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: var(--ink);
     }
 
@@ -223,7 +226,7 @@
     }
 
     .stage-caption h2 { font-size: 1rem; }
-    .stage-caption p { font-size: 0.85rem; color: var(--muted); }
+    .stage-caption p { font-size: 0.84rem; color: var(--muted); }
 
     .dots {
       display: flex;
@@ -246,44 +249,109 @@
       background: var(--accent);
     }
 
-    section { padding: 36px 0; }
+    section { padding: 34px 0; }
 
     .section-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: flex-end;
       gap: 16px;
       margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
     .section-head h2 { font-size: 1.5rem; }
-    .section-head p { color: var(--muted); font-size: 0.95rem; }
+    .section-head p { color: var(--muted); font-size: 0.94rem; }
 
-    .bento {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+    .category-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      position: sticky;
+      top: 82px;
+      z-index: 10;
+      background: rgba(248, 247, 244, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 10px 0;
     }
 
-    .card {
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .cat-block {
+      margin-bottom: 36px;
+    }
+
+    .cat-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .cat-title-row h3 { font-size: 1.25rem; }
+    .cat-title-row span { font-size: 0.88rem; color: var(--muted); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .work-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 16px;
       overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .card img {
+    .work-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .work-card img {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 4 / 5;
       object-fit: cover;
       display: block;
       background: #f1f5f9;
     }
 
-    .card-body { padding: 16px 18px; }
-    .card-body h3 { font-size: 1.05rem; margin-bottom: 6px; }
-    .card-body p { font-size: 0.9rem; color: var(--muted); }
+    .work-meta {
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+
+    .work-meta strong { font-weight: 600; }
+    .work-meta span { color: var(--muted); font-size: 0.78rem; }
 
     .steps {
       display: grid;
@@ -310,6 +378,44 @@
       margin-bottom: 10px;
     }
 
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-box {
+      max-width: 720px;
+      width: 100%;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .lightbox-box img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      background: #0f172a;
+      display: block;
+    }
+
+    .lightbox-bar {
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
     footer {
       margin-top: 36px;
       border-top: 1px solid var(--border);
@@ -327,11 +433,19 @@
       font-size: 0.9rem;
     }
 
+    @media (max-width: 1024px) {
+      .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; padding-top: 28px; }
-      .bento { grid-template-columns: 1fr; }
       .steps { grid-template-columns: 1fr 1fr; }
       .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -346,7 +460,7 @@
         </div>
       </a>
       <nav class="nav-links">
-        <a href="#showcase">ผลงาน</a>
+        <a href="#categories">หมวดผลงาน</a>
         <a href="#workflow">ขั้นตอนสั่งทำ</a>
         <a class="btn btn-primary" href="https://www.facebook.com/JETCustom3D/" target="_blank" rel="noopener">สั่งทำผ่าน Facebook</a>
       </nav>
@@ -357,19 +471,19 @@
     <section class="hero">
       <div>
         <div class="pill">รับปั้นโมเดล 3D &amp; งานสั่งทำตามบรีฟลูกค้า</div>
-        <h1>โมเดลการ์ตูนเหมือนจริง สั่งทำตามบรีฟคุณ</h1>
+        <h1>เลือกดูผลงานตามหมวดที่ต้องการได้เลย</h1>
         <p>
           สตูดิโอปั้นโมเดล 3D และปริ้นเรซิ่นความละเอียดสูงพร้อมทำสีแอร์บรัชครบชุด
-          ทำตามบรีฟลูกค้าโดยไม่จำกัดเฉพาะแนวใด ทั้ง Art Toy จิบิ คีย์แคปเรซิ่น และเหยื่อปลอมสั่งทำพิเศษ
+          แยกโซนผลงานชัดเจนทั้งตัวละคร FiveM, งาน Human, โมเดล Neko และคอลเลกชัน Soyju
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#showcase">ดูผลงานเด่น</a>
+          <a class="btn btn-primary" href="#categories">เลือกดูตามหมวด</a>
           <a class="btn btn-secondary" href="https://www.facebook.com/JETCustom3D/" target="_blank" rel="noopener">ทักเพจ Facebook</a>
         </div>
         <div class="stats">
           <div class="stat-card">
-            <strong>811 คน</strong>
-            <span>ผู้ติดตามเพจ Facebook</span>
+            <strong>22 ชิ้น</strong>
+            <span>ผลงานที่จัดหมวดแล้ว</span>
           </div>
           <div class="stat-card">
             <strong>3–5 วัน</strong>
@@ -384,12 +498,12 @@
 
       <div class="slideshow-card" id="slideshow-card">
         <div class="stage">
-          <img id="slide-img" src="images/arttoy-1.jpg" alt="ผลงาน Art Toy soyju_arttoy" />
+          <img id="slide-img" src="images/fivem1.jpg" alt="ผลงาน FiveM 1" />
         </div>
         <div class="stage-caption">
           <div>
-            <h2 id="slide-title">Art Toy (soyju_arttoy) — มุมเต็มตัว</h2>
-            <p id="slide-desc">งานปริ้นเรซิ่นและทำสีแอร์บรัชไล่เฉดสีน้ำเงิน-แดง</p>
+            <h2 id="slide-title">FiveM #1</h2>
+            <p id="slide-desc">หมวด FiveM • ปริ้นเรซิ่นและทำสีแอร์บรัช</p>
           </div>
           <button class="btn btn-secondary" id="toggle-auto" type="button">หยุดชั่วคราว</button>
         </div>
@@ -397,35 +511,52 @@
       </div>
     </section>
 
-    <section id="showcase">
+    <section id="categories">
       <div class="section-head">
         <div>
-          <h2>หมวดหมู่ผลงาน</h2>
-          <p>วางไฟล์รูปจริงไว้ในโฟลเดอร์ <code>images/</code> ข้างไฟล์นี้เพื่อให้แสดงผลถาวรบนโฮสต์</p>
+          <h2>ผลงานแยกตามหมวดหมู่</h2>
+          <p>กดแท็บเพื่อกรองดูเฉพาะหมวด หรือเลื่อนดูทีละโซน คลิกที่รูปเพื่อขยายดูรายละเอียด</p>
         </div>
       </div>
-      <div class="bento">
-        <article class="card">
-          <img src="images/arttoy-1.jpg" alt="Art Toy soyju_arttoy" />
-          <div class="card-body">
-            <h3>Art Toy &amp; โมเดลสั่งทำ</h3>
-            <p>ออกแบบจากรูปถ่ายหรือบรีฟเฉพาะบุคคล ปริ้นเรซิ่นและทำสีแอร์บรัชเก็บรายละเอียด</p>
-          </div>
-        </article>
-        <article class="card">
-          <img src="images/keycap.jpg" alt="คีย์แคปเรซิ่นสั่งทำ" />
-          <div class="card-body">
-            <h3>คีย์แคปเรซิ่น (Artisan Keycaps)</h3>
-            <p>งานหล่อ/ปริ้นเรซิ่นดีเทลคมชัด ปรับโทนสีและผิวสัมผัสตามคีย์บอร์ดของลูกค้า</p>
-          </div>
-        </article>
-        <article class="card">
-          <img src="images/lure.jpg" alt="เหยื่อปลอมสั่งทำพิเศษ" />
-          <div class="card-body">
-            <h3>เหยื่อปลอมสั่งทำพิเศษ</h3>
-            <p>ขึ้นรูปและลงสีตามบรีฟ เคลือบเงาพร้อมใช้งานจริง</p>
-          </div>
-        </article>
+
+      <div class="category-bar" role="tablist" aria-label="หมวดหมู่ผลงาน">
+        <button class="tab-btn active" type="button" data-filter="all">ทั้งหมด (22)</button>
+        <button class="tab-btn" type="button" data-filter="fivem">FiveM (10)</button>
+        <button class="tab-btn" type="button" data-filter="human">Human (2)</button>
+        <button class="tab-btn" type="button" data-filter="neko">Neko (2)</button>
+        <button class="tab-btn" type="button" data-filter="soyju">Soyju (8)</button>
+      </div>
+
+      <div class="cat-block" data-category="fivem">
+        <div class="cat-title-row">
+          <h3>FiveM Character Models</h3>
+          <span>fivem1 – fivem10 (10 ชิ้น)</span>
+        </div>
+        <div class="gallery-grid" id="grid-fivem"></div>
+      </div>
+
+      <div class="cat-block" data-category="human">
+        <div class="cat-title-row">
+          <h3>Human Custom Figures</h3>
+          <span>Human1 – Human2 (2 ชิ้น)</span>
+        </div>
+        <div class="gallery-grid" id="grid-human"></div>
+      </div>
+
+      <div class="cat-block" data-category="neko">
+        <div class="cat-title-row">
+          <h3>Neko Sculpt Collection</h3>
+          <span>neko1 – neko2 (2 ชิ้น)</span>
+        </div>
+        <div class="gallery-grid" id="grid-neko"></div>
+      </div>
+
+      <div class="cat-block" data-category="soyju">
+        <div class="cat-title-row">
+          <h3>Soyju Art Toy Series</h3>
+          <span>soyju1 – soyju8 (8 ชิ้น)</span>
+        </div>
+        <div class="gallery-grid" id="grid-soyju"></div>
       </div>
     </section>
 
@@ -461,6 +592,19 @@
     </section>
   </main>
 
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-box">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-bar">
+        <div>
+          <strong id="lightbox-title"></strong>
+          <div id="lightbox-sub" style="font-size:0.84rem;color:var(--muted);"></div>
+        </div>
+        <button class="btn btn-secondary" type="button" id="close-lightbox">ปิด</button>
+      </div>
+    </div>
+  </div>
+
   <footer>
     <div class="container footer-inner">
       <div><strong>JET Custom 3D</strong> • ร้อยเอ็ด 45000</div>
@@ -469,46 +613,148 @@
   </footer>
 
   <script>
-    const slides = [
+    const EXT = ".jpg"; // เปลี่ยนเป็น ".png" ได้ถ้าไฟล์จริงเป็น PNG ทั้งหมด
+
+    const categories = [
       {
-        src: "images/arttoy-1.jpg",
-        title: "Art Toy (soyju_arttoy) — มุมเต็มตัว",
-        desc: "งานปริ้นเรซิ่นและทำสีแอร์บรัชไล่เฉดสีน้ำเงิน-แดง"
+        key: "fivem",
+        label: "FiveM",
+        gridId: "grid-fivem",
+        items: Array.from({ length: 10 }, (_, i) => ({
+          base: `fivem${i + 1}`,
+          title: `FiveM #${i + 1}`,
+          category: "FiveM"
+        }))
       },
       {
-        src: "images/arttoy-2.jpg",
-        title: "Art Toy (soyju_arttoy) — ระยะใกล้",
-        desc: "รายละเอียดใบหน้า หูฟัง และงานตัดเส้น"
+        key: "human",
+        label: "Human",
+        gridId: "grid-human",
+        items: Array.from({ length: 2 }, (_, i) => ({
+          base: `Human${i + 1}`,
+          title: `Human #${i + 1}`,
+          category: "Human"
+        }))
       },
       {
-        src: "images/arttoy-3.jpg",
-        title: "Art Toy (soyju_arttoy) — ด้านหลัง",
-        desc: "เก็บงานสีรอบตัวและผิวสัมผัสเรซิ่น"
+        key: "neko",
+        label: "Neko",
+        gridId: "grid-neko",
+        items: Array.from({ length: 2 }, (_, i) => ({
+          base: `neko${i + 1}`,
+          title: `Neko #${i + 1}`,
+          category: "Neko"
+        }))
       },
       {
-        src: "images/arttoy-4.jpg",
-        title: "Art Toy (soyju_arttoy) — ด้านข้าง",
-        desc: "สัดส่วนรองเท้าและงานไล่โทนด้านข้าง"
-      },
-      {
-        src: "images/keycap.jpg",
-        title: "คีย์แคปเรซิ่นสั่งทำ",
-        desc: "งานเรซิ่นโปร่งแสงผสมดีเทลโลหะ"
-      },
-      {
-        src: "images/lure.jpg",
-        title: "เหยื่อปลอมสั่งทำพิเศษ",
-        desc: "งานลงสีและเคลือบเงาตามบรีฟ"
+        key: "soyju",
+        label: "Soyju",
+        gridId: "grid-soyju",
+        items: Array.from({ length: 8 }, (_, i) => ({
+          base: `soyju${i + 1}`,
+          title: `Soyju #${i + 1}`,
+          category: "Soyju"
+        }))
       }
     ];
 
-    let index = 0;
+    const allItems = categories.flatMap(cat =>
+      cat.items.map(item => ({
+        ...item,
+        src: `images/${item.base}${EXT}`,
+        fallbackSrc: `images/${item.base}.png`
+      }))
+    );
+
+    // Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbTitle = document.getElementById("lightbox-title");
+    const lbSub = document.getElementById("lightbox-sub");
+    const closeLbBtn = document.getElementById("close-lightbox");
+
+    function openLightbox(item, actualSrc) {
+      lbImg.src = actualSrc || item.src;
+      lbImg.alt = item.title;
+      lbTitle.textContent = item.title;
+      lbSub.textContent = `หมวด ${item.category} • ไฟล์ ${item.base}`;
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+    }
+
+    closeLbBtn.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // Render grids
+    categories.forEach(cat => {
+      const grid = document.getElementById(cat.gridId);
+      cat.items.forEach(item => {
+        const src = `images/${item.base}${EXT}`;
+        const fallback = `images/${item.base}.png`;
+        const card = document.createElement("article");
+        card.className = "work-card";
+
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = item.title;
+        img.loading = "lazy";
+        img.onerror = function () {
+          if (!this.dataset.triedFallback) {
+            this.dataset.triedFallback = "1";
+            this.src = fallback;
+          }
+        };
+
+        const meta = document.createElement("div");
+        meta.className = "work-meta";
+        meta.innerHTML = `<strong>${item.title}</strong><span>${item.category}</span>`;
+
+        card.appendChild(img);
+        card.appendChild(meta);
+        card.addEventListener("click", () => openLightbox(item, img.currentSrc || src));
+        grid.appendChild(card);
+      });
+    });
+
+    // Category filter tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const catBlocks = document.querySelectorAll(".cat-block");
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        tabBtns.forEach(b => b.classList.toggle("active", b === btn));
+        catBlocks.forEach(block => {
+          const match = filter === "all" || block.dataset.category === filter;
+          block.style.display = match ? "" : "none";
+        });
+      });
+    });
+
+    // Slideshow (featured from each category)
+    const slides = [
+      allItems.find(x => x.base === "fivem1"),
+      allItems.find(x => x.base === "Human1"),
+      allItems.find(x => x.base === "neko1"),
+      allItems.find(x => x.base === "soyju1"),
+      allItems.find(x => x.base === "fivem5"),
+      allItems.find(x => x.base === "soyju7")
+    ].filter(Boolean);
+
+    let slideIdx = 0;
     let isAuto = true;
     let timer = null;
 
-    const imgEl = document.getElementById("slide-img");
-    const titleEl = document.getElementById("slide-title");
-    const descEl = document.getElementById("slide-desc");
+    const slideImg = document.getElementById("slide-img");
+    const slideTitle = document.getElementById("slide-title");
+    const slideDesc = document.getElementById("slide-desc");
     const dotsEl = document.getElementById("slide-dots");
     const toggleBtn = document.getElementById("toggle-auto");
     const cardEl = document.getElementById("slideshow-card");
@@ -518,47 +764,41 @@
       slides.forEach((_, i) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "dot" + (i === index ? " active" : "");
-        btn.setAttribute("aria-label", "สไลด์ที่ " + (i + 1));
+        btn.className = "dot" + (i === slideIdx ? " active" : "");
+        btn.setAttribute("aria-label", `สไลด์ที่ ${i + 1}`);
         btn.addEventListener("click", () => {
-          index = i;
+          slideIdx = i;
           renderSlide();
-          restartTimer();
+          startTimer();
         });
         dotsEl.appendChild(btn);
       });
     }
 
     function renderSlide() {
-      const current = slides[index];
-      imgEl.src = current.src;
-      imgEl.alt = current.title;
-      titleEl.textContent = current.title;
-      descEl.textContent = current.desc;
+      const cur = slides[slideIdx];
+      slideImg.dataset.triedFallback = "";
+      slideImg.src = cur.src;
+      slideImg.alt = cur.title;
+      slideImg.onerror = function () {
+        if (!this.dataset.triedFallback) {
+          this.dataset.triedFallback = "1";
+          this.src = cur.fallbackSrc;
+        }
+      };
+      slideTitle.textContent = cur.title;
+      slideDesc.textContent = `หมวด ${cur.category} • ปริ้นเรซิ่นและทำสีแอร์บรัช`;
       renderDots();
     }
 
-    function nextSlide() {
-      index = (index + 1) % slides.length;
-      renderSlide();
-    }
-
     function startTimer() {
-      stopTimer();
+      if (timer) clearInterval(timer);
       if (isAuto) {
-        timer = setInterval(nextSlide, 3500);
+        timer = setInterval(() => {
+          slideIdx = (slideIdx + 1) % slides.length;
+          renderSlide();
+        }, 3500);
       }
-    }
-
-    function stopTimer() {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
-    }
-
-    function restartTimer() {
-      startTimer();
     }
 
     toggleBtn.addEventListener("click", () => {
@@ -567,7 +807,7 @@
       startTimer();
     });
 
-    cardEl.addEventListener("mouseenter", stopTimer);
+    cardEl.addEventListener("mouseenter", () => { if (timer) clearInterval(timer); });
     cardEl.addEventListener("mouseleave", startTimer);
 
     renderSlide();
