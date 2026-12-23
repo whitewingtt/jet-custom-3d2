@@ -23,7 +23,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
     body {
       font-family: 'Prompt', system-ui, -apple-system, sans-serif;
@@ -35,17 +35,13 @@
       min-height: 100vh;
     }
 
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 22px;
-    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
 
     header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(12, 14, 19, 0.85);
+      background: rgba(12, 14, 19, 0.88);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -68,30 +64,21 @@
       font-size: 1.06rem;
     }
 
-    .brand img {
-      width: 40px;
-      height: 40px;
-      object-fit: contain;
+    .brand-badge {
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 4px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
+      display: grid;
+      place-items: center;
+      background: rgba(249, 115, 22, 0.16);
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      color: #fb923c;
+      font-weight: 800;
       font-size: 0.9rem;
-      font-weight: 500;
     }
 
+    .nav-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 500; }
     .nav-links a:hover { color: var(--ink); }
 
     .btn {
@@ -121,7 +108,7 @@
     .btn-ghost:hover { background: var(--surface-2); }
 
     .hero {
-      padding: 48px 0 36px;
+      padding: 44px 0 32px;
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       gap: 32px;
@@ -142,13 +129,7 @@
       margin-bottom: 16px;
     }
 
-    h1 {
-      font-size: clamp(2rem, 4vw, 3.1rem);
-      font-weight: 800;
-      line-height: 1.12;
-      margin-bottom: 14px;
-    }
-
+    h1 { font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 800; line-height: 1.12; margin-bottom: 14px; }
     .hero p { color: var(--muted); margin-bottom: 22px; max-width: 54ch; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
     .chips { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -162,15 +143,21 @@
       font-size: 0.84rem;
     }
 
-    .stage-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
+    .stage-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; }
+    .stage { aspect-ratio: 16 / 10; background: #0d1017; position: relative; overflow: hidden; }
+    .stage img { width: 100%; height: 100%; object-fit: cover; display: block; position: relative; z-index: 2; }
+    .stage-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #1a2130, #0e121a);
+      color: #fb923c;
+      font-weight: 700;
+      z-index: 1;
     }
-
-    .stage { aspect-ratio: 16 / 10; background: #090b0f; overflow: hidden; }
-    .stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .stage-bar {
       padding: 14px 18px;
@@ -183,26 +170,11 @@
 
     .stage-bar strong { display: block; font-size: 0.95rem; }
     .stage-bar span { font-size: 0.8rem; color: var(--muted); }
-
-    .dots {
-      display: flex;
-      gap: 7px;
-      padding: 0 18px 14px;
-      background: var(--surface-2);
-    }
-
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      border: none;
-      background: #374151;
-      cursor: pointer;
-    }
-
+    .dots { display: flex; gap: 7px; padding: 0 18px 14px; background: var(--surface-2); }
+    .dot { width: 9px; height: 9px; border-radius: 999px; border: none; background: #374151; cursor: pointer; }
     .dot.active { width: 24px; background: var(--accent); }
 
-    section { padding: 34px 0; }
+    section { padding: 34px 0; scroll-margin-top: 90px; }
 
     .section-title {
       font-size: 1.38rem;
@@ -217,12 +189,7 @@
 
     .section-title small { font-size: 0.88rem; font-weight: 400; color: var(--muted); }
 
-    /* Portfolio Categories */
-    .folder-row {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-    }
+    .folder-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 
     .folder-card {
       background: var(--surface);
@@ -238,10 +205,7 @@
       transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
-    .folder-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(249, 115, 22, 0.55);
-    }
+    .folder-card:hover { transform: translateY(-4px); border-color: rgba(249, 115, 22, 0.55); }
 
     .folder-cover {
       aspect-ratio: 4 / 3;
@@ -253,15 +217,7 @@
       justify-content: center;
     }
 
-    .folder-cover img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      position: relative;
-      z-index: 2;
-    }
-
+    .folder-cover img { width: 100%; height: 100%; object-fit: cover; display: block; position: relative; z-index: 2; }
     .folder-fallback {
       position: absolute;
       inset: 0;
@@ -275,7 +231,6 @@
       font-weight: 700;
       z-index: 1;
     }
-
     .folder-fallback small { color: var(--muted); font-weight: 500; }
 
     .folder-body {
@@ -301,30 +256,11 @@
       white-space: nowrap;
     }
 
-    /* Calculator */
-    .calc-wrap {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    .calc-card, .calc-summary {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-    }
-
+    .calc-wrap { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; align-items: start; }
+    .calc-card, .calc-summary { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; }
     .calc-group { margin-bottom: 22px; }
     .calc-group:last-child { margin-bottom: 0; }
-
-    .calc-label {
-      display: block;
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
+    .calc-label { display: block; font-size: 0.92rem; font-weight: 700; margin-bottom: 10px; }
 
     .option-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .option-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -340,38 +276,14 @@
       cursor: pointer;
     }
 
-    .choice-tile input {
-      accent-color: var(--accent);
-      width: 17px;
-      height: 17px;
-      margin-top: 2px;
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-
-    .choice-tile.is-active {
-      background: rgba(249, 115, 22, 0.14);
-      border-color: rgba(249, 115, 22, 0.75);
-    }
-
+    .choice-tile input { accent-color: var(--accent); width: 17px; height: 17px; margin-top: 2px; flex-shrink: 0; cursor: pointer; }
+    .choice-tile.is-active { background: rgba(249, 115, 22, 0.14); border-color: rgba(249, 115, 22, 0.75); }
     .choice-tile strong { display: block; font-size: 0.9rem; }
     .choice-tile small { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
     .choice-tile.is-disabled { opacity: 0.5; cursor: not-allowed; }
 
-    .slider-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 18px;
-    }
-
-    .slider-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 12px;
-    }
-
+    .slider-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; }
+    .slider-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
     .size-readout { font-size: 1.35rem; font-weight: 800; color: #fb923c; }
     .size-extra { font-size: 0.86rem; color: var(--muted); font-weight: 600; }
 
@@ -381,7 +293,7 @@
       border-radius: 999px;
       appearance: none;
       -webkit-appearance: none;
-      background: #2b3242;
+      background: linear-gradient(to right, #f97316 0%, #f97316 0%, #2b3242 0%, #2b3242 100%);
       outline: none;
       cursor: pointer;
     }
@@ -396,31 +308,10 @@
       cursor: pointer;
     }
 
-    .slider-scale {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 8px;
-    }
+    .slider-scale { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
 
-    .summary-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .summary-line {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
+    .summary-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    .summary-line { display: flex; justify-content: space-between; gap: 12px; font-size: 0.88rem; color: var(--muted); margin-bottom: 8px; }
     .summary-line strong { color: var(--ink); }
 
     .summary-total {
@@ -445,97 +336,23 @@
     }
 
     .warning-red strong { color: #f87171; }
-
-    .copy-feedback { font-size: 0.82rem; color: #4ade80; margin-top: 8px; min-height: 20px; }
+    .copy-feedback { font-size: 0.82rem; color: #4ade80; margin-top: 8px; min-height: 20px; white-space: pre-line; }
 
     .workflow-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .step-pill { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-size: 0.92rem; font-weight: 600; }
+    .step-pill .badge { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: rgba(249, 115, 22, 0.16); color: #fb923c; font-size: 0.84rem; font-weight: 700; }
 
-    .step-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    .step-pill .badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      background: rgba(249, 115, 22, 0.16);
-      color: #fb923c;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
-    .category-modal, .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 6, 10, 0.82);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 60;
-    }
-
+    .category-modal, .lightbox { position: fixed; inset: 0; background: rgba(4, 6, 10, 0.82); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 60; }
     .category-modal.open, .lightbox.open { display: flex; }
 
-    .category-panel {
-      width: 100%;
-      max-width: 1000px;
-      max-height: 88vh;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .category-panel-head {
-      background: var(--surface);
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .category-panel-body {
-      padding: 20px 22px;
-      overflow-y: auto;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .work-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
+    .category-panel { width: 100%; max-width: 1000px; max-height: 88vh; background: var(--bg); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
+    .category-panel-head { background: var(--surface); padding: 18px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .category-panel-body { padding: 20px 22px; overflow-y: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .work-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: pointer; }
     .work-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
     .work-meta { padding: 10px 12px; display: flex; justify-content: space-between; font-size: 0.84rem; }
 
-    .lightbox-box {
-      max-width: 740px;
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-    }
-
+    .lightbox-box { max-width: 740px; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
     .lightbox-box img { width: 100%; max-height: 76vh; object-fit: contain; background: #07090d; display: block; }
     .lightbox-bar { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
 
@@ -545,9 +362,7 @@
 
     @media (max-width: 980px) {
       .hero, .calc-wrap { grid-template-columns: 1fr; }
-      .folder-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .workflow-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .category-panel-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .folder-row, .workflow-row, .category-panel-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .nav-links { display: none; }
     }
 
@@ -559,12 +374,12 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="#">
-        <img src="images/logo.png" alt="JET Custom 3D Logo" onerror="this.style.display='none'" />
+      <a class="brand" href="#top">
+        <span class="brand-badge">J3D</span>
         <span>JET Custom 3D</span>
       </a>
       <nav class="nav-links">
-        <a href="#">Home</a>
+        <a href="#top">Home</a>
         <a href="#portfolio">Portfolio</a>
         <a href="#calculator">คำนวณราคา</a>
         <a href="#workflow">Process</a>
@@ -573,7 +388,7 @@
     </div>
   </header>
 
-  <main class="container">
+  <main class="container" id="top">
     <section class="hero">
       <div>
         <div class="eyebrow">Brief Commission Studio</div>
@@ -595,7 +410,11 @@
 
       <div class="stage-card">
         <div class="stage">
-          <img id="slide-img" src="images/fivem1.jpg" alt="JET Custom 3D Showcase" />
+          <div class="stage-fallback">
+            <span id="stage-fallback-title">FiveM #1</span>
+            <small style="color:var(--muted);">Resin Print &amp; Airbrush</small>
+          </div>
+          <img id="slide-img" alt="JET Custom 3D Showcase" />
         </div>
         <div class="stage-bar">
           <div>
@@ -753,16 +572,17 @@
 
   <script>
     (function () {
-      const categories = [
-        { key: "fivem", label: "FiveM Characters", subtitle: "fivem1 – fivem10 (10 ชิ้น)", cover: "fivem1", count: 10 },
-        { key: "human", label: "Human Custom", subtitle: "Human1 – Human2 (2 ชิ้น)", cover: "Human1", count: 2 },
-        { key: "neko", label: "Neko Collection", subtitle: "neko1 – neko2 (2 ชิ้น)", cover: "neko1", count: 2 },
-        { key: "soyju", label: "Soyju Art Toy", subtitle: "soyju1 – soyju8 (8 ชิ้น)", cover: "soyju1", count: 8 }
+      var categories = [
+        { key: "fivem", prefix: "fivem", label: "FiveM Characters", subtitle: "fivem1 – fivem10 (10 ชิ้น)", cover: "fivem1", count: 10 },
+        { key: "human", prefix: "Human", label: "Human Custom", subtitle: "Human1 – Human2 (2 ชิ้น)", cover: "Human1", count: 2 },
+        { key: "neko", prefix: "neko", label: "Neko Collection", subtitle: "neko1 – neko2 (2 ชิ้น)", cover: "neko1", count: 2 },
+        { key: "soyju", prefix: "soyju", label: "Soyju Art Toy", subtitle: "soyju1 – soyju8 (8 ชิ้น)", cover: "soyju1", count: 8 }
       ];
 
-      function bindFallbackImage(img, base, label) {
-        const candidates = [`images/${base}.jpg`, `images/${base}.png`, `images/${base}.webp`];
-        let attempt = 0;
+      function bindFallbackImage(img, base) {
+        var candidates = ["images/" + base + ".jpg", "images/" + base + ".png", "images/" + base + ".webp"];
+        var attempt = 0;
+        img.style.display = "block";
         img.src = candidates[0];
         img.onerror = function () {
           attempt += 1;
@@ -774,48 +594,46 @@
         };
       }
 
-      // Render 4 Portfolio Folder Cards (always visible even if local image files are missing)
-      const folderRow = document.getElementById("folder-row");
-      categories.forEach(cat => {
-        const card = document.createElement("button");
+      var folderRow = document.getElementById("folder-row");
+      categories.forEach(function (cat) {
+        var card = document.createElement("button");
         card.type = "button";
         card.className = "folder-card";
 
-        const cover = document.createElement("div");
+        var cover = document.createElement("div");
         cover.className = "folder-cover";
 
-        const fallback = document.createElement("div");
+        var fallback = document.createElement("div");
         fallback.className = "folder-fallback";
-        fallback.innerHTML = `<span>${cat.label}</span><small>${cat.subtitle}</small>`;
+        fallback.innerHTML = "<span>" + cat.label + "</span><small>" + cat.subtitle + "</small>";
         cover.appendChild(fallback);
 
-        const img = document.createElement("img");
+        var img = document.createElement("img");
         img.alt = cat.label;
-        bindFallbackImage(img, cat.cover, cat.label);
+        bindFallbackImage(img, cat.cover);
         cover.appendChild(img);
 
-        const body = document.createElement("div");
+        var body = document.createElement("div");
         body.className = "folder-body";
-        body.innerHTML = `<div><h3>${cat.label}</h3><p>${cat.subtitle}</p></div><span class="open-pill">เปิดดู →</span>`;
+        body.innerHTML = "<div><h3>" + cat.label + "</h3><p>" + cat.subtitle + "</p></div><span class="open-pill">เปิดดู →</span>";
 
         card.appendChild(cover);
         card.appendChild(body);
-        card.addEventListener("click", () => openCategoryModal(cat));
+        card.addEventListener("click", function () { openCategoryModal(cat); });
         folderRow.appendChild(card);
       });
 
-      // Modal & Lightbox
-      const catModal = document.getElementById("category-modal");
-      const panelTitle = document.getElementById("panel-title");
-      const panelSubtitle = document.getElementById("panel-subtitle");
-      const panelGrid = document.getElementById("panel-grid");
-      const lightbox = document.getElementById("lightbox");
-      const lbImg = document.getElementById("lightbox-img");
-      const lbTitle = document.getElementById("lightbox-title");
-      const lbSub = document.getElementById("lightbox-sub");
+      var catModal = document.getElementById("category-modal");
+      var panelTitle = document.getElementById("panel-title");
+      var panelSubtitle = document.getElementById("panel-subtitle");
+      var panelGrid = document.getElementById("panel-grid");
+      var lightbox = document.getElementById("lightbox");
+      var lbImg = document.getElementById("lightbox-img");
+      var lbTitle = document.getElementById("lightbox-title");
+      var lbSub = document.getElementById("lightbox-sub");
 
       function openLightbox(title, sub, src) {
-        lbImg.src = src;
+        lbImg.src = src || "";
         lbTitle.textContent = title;
         lbSub.textContent = sub;
         lightbox.classList.add("open");
@@ -823,67 +641,72 @@
 
       function openCategoryModal(cat) {
         panelTitle.textContent = cat.label;
-        panelSubtitle.textContent = `${cat.subtitle} — คลิกที่รูปเพื่อขยาย`;
+        panelSubtitle.textContent = cat.subtitle + " — คลิกที่รูปเพื่อขยาย";
         panelGrid.innerHTML = "";
-        for (let i = 1; i <= cat.count; i += 1) {
-          const base = `${cat.key === "human" ? "Human" : cat.key}${i}`;
-          const title = `${cat.label.split(" ")[0]} #${i}`;
-          const work = document.createElement("article");
-          work.className = "work-card";
-          const img = document.createElement("img");
-          img.alt = title;
-          bindFallbackImage(img, base, title);
-          const meta = document.createElement("div");
-          meta.className = "work-meta";
-          meta.innerHTML = `<strong>${title}</strong><span style="color:var(--muted);">${base}</span>`;
-          work.appendChild(img);
-          work.appendChild(meta);
-          work.addEventListener("click", () => openLightbox(title, `${cat.label} • ${base}`, img.src));
-          panelGrid.appendChild(work);
+        for (var i = 1; i <= cat.count; i += 1) {
+          (function (idxNum) {
+            var base = cat.prefix + idxNum;
+            var title = cat.prefix + " #" + idxNum;
+            var work = document.createElement("article");
+            work.className = "work-card";
+            var img = document.createElement("img");
+            img.alt = title;
+            bindFallbackImage(img, base);
+            var meta = document.createElement("div");
+            meta.className = "work-meta";
+            meta.innerHTML = "<strong>" + title + "</strong><span style="color:var(--muted);">" + base + "</span>";
+            work.appendChild(img);
+            work.appendChild(meta);
+            work.addEventListener("click", function () { openLightbox(title, cat.label + " • " + base, img.currentSrc || img.src); });
+            panelGrid.appendChild(work);
+          })(i);
         }
         catModal.classList.add("open");
       }
 
-      document.getElementById("close-panel").addEventListener("click", () => catModal.classList.remove("open"));
-      catModal.addEventListener("click", (e) => { if (e.target === catModal) catModal.classList.remove("open"); });
-      document.getElementById("close-lightbox").addEventListener("click", () => lightbox.classList.remove("open"));
-      lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+      document.getElementById("close-panel").addEventListener("click", function () { catModal.classList.remove("open"); });
+      catModal.addEventListener("click", function (e) { if (e.target === catModal) catModal.classList.remove("open"); });
+      document.getElementById("close-lightbox").addEventListener("click", function () { lightbox.classList.remove("open"); });
+      lightbox.addEventListener("click", function (e) { if (e.target === lightbox) lightbox.classList.remove("open"); });
 
-      // Slideshow
-      const slides = [
+      var slides = [
         { base: "fivem1", title: "FiveM #1", category: "FiveM" },
         { base: "Human1", title: "Human #1", category: "Human" },
         { base: "neko1", title: "Neko #1", category: "Neko" },
         { base: "soyju1", title: "Soyju #1", category: "Soyju" }
       ];
-      let idx = 0, auto = true, timer = null;
-      const slideImg = document.getElementById("slide-img");
-      const slideTitle = document.getElementById("slide-title");
-      const slideDesc = document.getElementById("slide-desc");
-      const dotsEl = document.getElementById("slide-dots");
-      const toggleBtn = document.getElementById("toggle-auto");
+      var sIdx = 0, auto = true, timer = null;
+      var slideImg = document.getElementById("slide-img");
+      var slideTitle = document.getElementById("slide-title");
+      var slideFallbackTitle = document.getElementById("stage-fallback-title");
+      var slideDesc = document.getElementById("slide-desc");
+      var dotsEl = document.getElementById("slide-dots");
+      var toggleBtn = document.getElementById("toggle-auto");
 
       function renderSlide() {
-        const cur = slides[idx];
-        bindFallbackImage(slideImg, cur.base, cur.title);
+        var cur = slides[sIdx];
+        bindFallbackImage(slideImg, cur.base);
         slideTitle.textContent = cur.title;
-        slideDesc.textContent = `หมวด ${cur.category} • Resin Print & Airbrush`;
-        dotsEl.innerHTML = slides.map((_, i) =>
-          `<button type="button" class="dot ${i === idx ? 'active' : ''}" data-i="${i}"></button>`
-        ).join("");
-        dotsEl.querySelectorAll(".dot").forEach(d => d.addEventListener("click", () => {
-          idx = Number(d.dataset.i);
-          renderSlide();
-          startTimer();
-        }));
+        slideFallbackTitle.textContent = cur.title;
+        slideDesc.textContent = "หมวด " + cur.category + " • Resin Print & Airbrush";
+        dotsEl.innerHTML = slides.map(function (_, i) {
+          return "<button type="button" class="dot " + (i === sIdx ? "active" : "") + "" data-i="" + i + ""></button>";
+        }).join("");
+        dotsEl.querySelectorAll(".dot").forEach(function (d) {
+          d.addEventListener("click", function () {
+            sIdx = Number(d.dataset.i);
+            renderSlide();
+            startTimer();
+          });
+        });
       }
 
       function startTimer() {
         if (timer) clearInterval(timer);
-        if (auto) timer = setInterval(() => { idx = (idx + 1) % slides.length; renderSlide(); }, 3500);
+        if (auto) timer = setInterval(function () { sIdx = (sIdx + 1) % slides.length; renderSlide(); }, 3500);
       }
 
-      toggleBtn.addEventListener("click", () => {
+      toggleBtn.addEventListener("click", function () {
         auto = !auto;
         toggleBtn.textContent = auto ? "หยุดชั่วคราว" : "เล่นต่อ";
         startTimer();
@@ -892,29 +715,28 @@
       renderSlide();
       startTimer();
 
-      // Real-time Calculator (explicitly updates on click, input, and change)
-      const sizeRange = document.getElementById("size-range");
-      const typeLabels = { arttoy: "Art Toy", realistic: "โมเดลเสมือนจริง" };
-      const fmt = (n) => `${Number(n).toLocaleString("th-TH")} บาท`;
+      var sizeRange = document.getElementById("size-range");
+      var typeLabels = { arttoy: "Art Toy", realistic: "โมเดลเสมือนจริง" };
+      function fmt(n) { return Number(n).toLocaleString("th-TH") + " บาท"; }
 
       function recalc() {
-        const checkedWork = document.querySelector('input[name="workType"]:checked');
-        const checkedPaint = document.querySelector('input[name="paintMode"]:checked');
-        const checkedPair = document.querySelector('input[name="pairMode"]:checked');
+        var checkedWork = document.querySelector('input[name="workType"]:checked');
+        var checkedPaint = document.querySelector('input[name="paintMode"]:checked');
+        var checkedPair = document.querySelector('input[name="pairMode"]:checked');
 
-        const workType = checkedWork ? checkedWork.value : "arttoy";
-        const paintMode = checkedPaint ? checkedPaint.value : "raw";
-        const pairMode = checkedPair ? checkedPair.value : "single";
+        var workType = checkedWork ? checkedWork.value : "arttoy";
+        var paintMode = checkedPaint ? checkedPaint.value : "raw";
+        var pairMode = checkedPair ? checkedPair.value : "single";
 
-        const cm = Math.min(25, Math.max(8, Number(sizeRange.value) || 8));
-        const extraCm = (cm - 8) * 100;
-        const rawPerPiece = 490 + extraCm;
-        const paintPerPiece = paintMode === "painted" ? 700 : 0;
-        const qty = pairMode === "pair" ? 2 : 1;
-        const total = (rawPerPiece + paintPerPiece) * qty;
+        var cm = Math.min(25, Math.max(8, Number(sizeRange.value) || 8));
+        var extraCm = (cm - 8) * 100;
+        var rawPerPiece = 490 + extraCm;
+        var paintPerPiece = paintMode === "painted" ? 700 : 0;
+        var qty = pairMode === "pair" ? 2 : 1;
+        var total = (rawPerPiece + paintPerPiece) * qty;
 
-        const pct = ((cm - 8) / (25 - 8)) * 100;
-        sizeRange.style.background = `linear-gradient(to right, #f97316 0%, #f97316 ${pct}%, #2b3242 ${pct}%, #2b3242 100%)`;
+        var pct = ((cm - 8) / (25 - 8)) * 100;
+        sizeRange.style.background = "linear-gradient(to right, #f97316 0%, #f97316 " + pct + "%, #2b3242 " + pct + "%, #2b3242 100%)";
 
         document.getElementById("tile-arttoy").classList.toggle("is-active", workType === "arttoy");
         document.getElementById("tile-realistic").classList.toggle("is-active", workType === "realistic");
@@ -923,40 +745,42 @@
         document.getElementById("tile-single").classList.toggle("is-active", pairMode === "single");
         document.getElementById("tile-pair").classList.toggle("is-active", pairMode === "pair");
 
-        document.getElementById("size-readout").textContent = `${cm} cm`;
+        document.getElementById("size-readout").textContent = cm + " cm";
         document.getElementById("size-extra-label").textContent =
-          extraCm === 0 ? "+0 บาท (ฐาน 8 cm)" : `+${extraCm.toLocaleString("th-TH")} บาท`;
+          extraCm === 0 ? "+0 บาท (ฐาน 8 cm)" : "+" + extraCm.toLocaleString("th-TH") + " บาท";
 
         document.getElementById("sum-type").textContent = typeLabels[workType] || "Art Toy";
-        document.getElementById("sum-size").textContent = `${cm} cm`;
+        document.getElementById("sum-size").textContent = cm + " cm";
         document.getElementById("sum-raw").textContent = fmt(rawPerPiece);
         document.getElementById("sum-paint").textContent =
-          paintMode === "painted" ? `${fmt(paintPerPiece)} (เริ่ม 700฿)` : "0 บาท (งานดิบ)";
+          paintMode === "painted" ? fmt(paintPerPiece) + " (เริ่ม 700฿)" : "0 บาท (งานดิบ)";
         document.getElementById("sum-qty").textContent = qty === 2 ? "2 ตัว (คู่)" : "1 ตัว (เดี่ยว)";
         document.getElementById("sum-total").textContent = fmt(total);
       }
 
-      document.querySelectorAll('input[name="workType"], input[name="paintMode"], input[name="pairMode"]').forEach(el => {
+      document.querySelectorAll('input[name="workType"], input[name="paintMode"], input[name="pairMode"]').forEach(function (el) {
         el.addEventListener("change", recalc);
         el.addEventListener("click", recalc);
       });
-      ["input", "change", "pointermove"].forEach(ev => sizeRange.addEventListener(ev, recalc));
+      ["input", "change"].forEach(function (ev) { sizeRange.addEventListener(ev, recalc); });
 
-      document.getElementById("copy-quote").addEventListener("click", async () => {
-        const text = [
+      document.getElementById("copy-quote").addEventListener("click", function () {
+        var text = [
           "สอบถามคิว JET Custom 3D",
-          `ประเภท: ${document.getElementById("sum-type").textContent}`,
-          `ขนาด: ${document.getElementById("sum-size").textContent}`,
-          `การลงสี: ${document.getElementById("sum-paint").textContent}`,
-          `จำนวน: ${document.getElementById("sum-qty").textContent}`,
-          `ราคาประเมินเบื้องต้น: ${document.getElementById("sum-total").textContent}`
-        ].join("
-");
-        const fb = document.getElementById("copy-feedback");
-        try {
-          await navigator.clipboard.writeText(text);
-          fb.textContent = "คัดลอกสรุปราคาเรียบร้อยแล้ว นำไปวางในแชทเพจได้เลย";
-        } catch {
+          "ประเภท: " + document.getElementById("sum-type").textContent,
+          "ขนาด: " + document.getElementById("sum-size").textContent,
+          "การลงสี: " + document.getElementById("sum-paint").textContent,
+          "จำนวน: " + document.getElementById("sum-qty").textContent,
+          "ราคาประเมินเบื้องต้น: " + document.getElementById("sum-total").textContent
+        ].join("\n");
+        var fb = document.getElementById("copy-feedback");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            fb.textContent = "คัดลอกสรุปราคาเรียบร้อยแล้ว นำไปวางในแชทเพจได้เลย";
+          }).catch(function () {
+            fb.textContent = text;
+          });
+        } else {
           fb.textContent = text;
         }
       });
