@@ -654,7 +654,7 @@
             bindFallbackImage(img, base);
             var meta = document.createElement("div");
             meta.className = "work-meta";
-            meta.innerHTML = "<strong>" + title + "</strong><span style="color:var(--muted);">" + base + "</span>";
+            meta.innerHTML = "<strong>" + title + "</strong><span style='color:var(--muted);'>" + base + "</span>";
             work.appendChild(img);
             work.appendChild(meta);
             work.addEventListener("click", function () { openLightbox(title, cat.label + " • " + base, img.currentSrc || img.src); });
@@ -690,7 +690,7 @@
         slideFallbackTitle.textContent = cur.title;
         slideDesc.textContent = "หมวด " + cur.category + " • Resin Print & Airbrush";
         dotsEl.innerHTML = slides.map(function (_, i) {
-          return "<button type="button" class="dot " + (i === sIdx ? "active" : "") + "" data-i="" + i + ""></button>";
+          return "<button type='button' class='dot " + (i === sIdx ? "active" : "") + "' data-i='" + i + "'></button>";
         }).join("");
         dotsEl.querySelectorAll(".dot").forEach(function (d) {
           d.addEventListener("click", function () {
@@ -772,8 +772,7 @@
           "การลงสี: " + document.getElementById("sum-paint").textContent,
           "จำนวน: " + document.getElementById("sum-qty").textContent,
           "ราคาประเมินเบื้องต้น: " + document.getElementById("sum-total").textContent
-        ].join("
-");
+        ].join("\n");
         var fb = document.getElementById("copy-feedback");
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () {
