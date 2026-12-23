@@ -594,28 +594,40 @@
         };
       }
 
+      function el(tag, attrs, children) {
+        var node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            if (k === "className") node.className = attrs[k];
+            else if (k === "textContent") node.textContent = attrs[k];
+            else node.setAttribute(k, attrs[k]);
+          });
+        }
+        if (children) {
+          children.forEach(function (c) { node.appendChild(c); });
+        }
+        return node;
+      }
+
       var folderRow = document.getElementById("folder-row");
       categories.forEach(function (cat) {
-        var card = document.createElement("button");
-        card.type = "button";
-        card.className = "folder-card";
-
-        var cover = document.createElement("div");
-        cover.className = "folder-cover";
-
-        var fallback = document.createElement("div");
-        fallback.className = "folder-fallback";
-        fallback.innerHTML = "<span>" + cat.label + "</span><small>" + cat.subtitle + "</small>";
-        cover.appendChild(fallback);
-
-        var img = document.createElement("img");
-        img.alt = cat.label;
+        var card = el("button", { type: "button", className: "folder-card" });
+        var cover = el("div", { className: "folder-cover" });
+        var fallback = el("div", { className: "folder-fallback" }, [
+          el("span", { textContent: cat.label }),
+          el("small", { textContent: cat.subtitle })
+        ]);
+        var img = el("img", { alt: cat.label });
         bindFallbackImage(img, cat.cover);
+        cover.appendChild(fallback);
         cover.appendChild(img);
 
-        var body = document.createElement("div");
-        body.className = "folder-body";
-        body.innerHTML = "<div><h3>" + cat.label + "</h3><p>" + cat.subtitle + "</p></div><span class="open-pill">เปิดดู →</span>";
+        var textWrap = el("div", {}, [
+          el("h3", { textContent: cat.label }),
+          el("p", { textContent: cat.subtitle })
+        ]);
+        var pill = el("span", { className: "open-pill", textContent: "เปิดดู →" });
+        var body = el("div", { className: "folder-body" }, [textWrap, pill]);
 
         card.appendChild(cover);
         card.appendChild(body);
@@ -647,17 +659,18 @@
           (function (idxNum) {
             var base = cat.prefix + idxNum;
             var title = cat.prefix + " #" + idxNum;
-            var work = document.createElement("article");
-            work.className = "work-card";
-            var img = document.createElement("img");
-            img.alt = title;
+            var work = el("article", { className: "work-card" });
+            var img = el("img", { alt: title });
             bindFallbackImage(img, base);
-            var meta = document.createElement("div");
-            meta.className = "work-meta";
-            meta.innerHTML = "<strong>" + title + "</strong><span style='color:var(--muted);'>" + base + "</span>";
+            var meta = el("div", { className: "work-meta" }, [
+              el("strong", { textContent: title }),
+              el("span", { style: "color:var(--muted);", textContent: base })
+            ]);
             work.appendChild(img);
             work.appendChild(meta);
-            work.addEventListener("click", function () { openLightbox(title, cat.label + " • " + base, img.currentSrc || img.src); });
+            work.addEventListener("click", function () {
+              openLightbox(title, cat.label + " • " + base, img.currentSrc || img.src);
+            });
             panelGrid.appendChild(work);
           })(i);
         }
@@ -689,15 +702,15 @@
         slideTitle.textContent = cur.title;
         slideFallbackTitle.textContent = cur.title;
         slideDesc.textContent = "หมวด " + cur.category + " • Resin Print & Airbrush";
-        dotsEl.innerHTML = slides.map(function (_, i) {
-          return "<button type='button' class='dot " + (i === sIdx ? "active" : "") + "' data-i='" + i + "'></button>";
-        }).join("");
-        dotsEl.querySelectorAll(".dot").forEach(function (d) {
-          d.addEventListener("click", function () {
-            sIdx = Number(d.dataset.i);
+        dotsEl.innerHTML = "";
+        slides.forEach(function (_, i) {
+          var btn = el("button", { type: "button", className: "dot" + (i === sIdx ? " active" : "") });
+          btn.addEventListener("click", function () {
+            sIdx = i;
             renderSlide();
             startTimer();
           });
+          dotsEl.appendChild(btn);
         });
       }
 
