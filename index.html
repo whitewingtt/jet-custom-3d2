@@ -719,6 +719,12 @@
         return node;
       }
 
+      function clearNode(node) {
+        while (node.firstChild) {
+          node.removeChild(node.firstChild);
+        }
+      }
+
       var folderRow = document.getElementById("folder-row");
       categories.forEach(function (cat) {
         var card = el("button", { type: "button", className: "folder-card" });
@@ -759,7 +765,7 @@
           { label: "ระยะเวลาเฉลี่ย", value: "3–5 วัน" }
         ];
 
-        sumWrap.innerHTML = "";
+        clearNode(sumWrap);
         stats.forEach(function (st) {
           sumWrap.appendChild(el("div", { className: "queue-stat" }, [
             el("small", { textContent: st.label }),
@@ -767,7 +773,7 @@
           ]));
         });
 
-        gridWrap.innerHTML = "";
+        clearNode(gridWrap);
         queueSlots.forEach(function (item) {
           var badgeClass = "status-pill status-" + (item.state === "open" ? "open" : item.state === "full" ? "full" : "wip");
           var card = el("article", { className: "queue-slot" }, [
@@ -804,7 +810,7 @@
       function openCategoryModal(cat) {
         panelTitle.textContent = cat.label;
         panelSubtitle.textContent = cat.subtitle + " — คลิกที่รูปเพื่อขยาย";
-        panelGrid.innerHTML = "";
+        clearNode(panelGrid);
         for (var i = 1; i <= cat.count; i += 1) {
           (function (idxNum) {
             var base = cat.prefix + idxNum;
@@ -852,7 +858,7 @@
         slideTitle.textContent = cur.title;
         slideFallbackTitle.textContent = cur.title;
         slideDesc.textContent = "หมวด " + cur.category + " • Resin Print & Airbrush";
-        dotsEl.innerHTML = "";
+        clearNode(dotsEl);
         slides.forEach(function (_, i) {
           var btn = el("button", { type: "button", className: "dot" + (i === sIdx ? " active" : "") });
           btn.addEventListener("click", function () {
@@ -935,8 +941,7 @@
           "การลงสี: " + document.getElementById("sum-paint").textContent,
           "จำนวน: " + document.getElementById("sum-qty").textContent,
           "ราคาประเมินเบื้องต้น: " + document.getElementById("sum-total").textContent
-        ].join("
-");
+        ].join("\n");
         var fb = document.getElementById("copy-feedback");
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () {
