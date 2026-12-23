@@ -772,7 +772,8 @@
           "การลงสี: " + document.getElementById("sum-paint").textContent,
           "จำนวน: " + document.getElementById("sum-qty").textContent,
           "ราคาประเมินเบื้องต้น: " + document.getElementById("sum-total").textContent
-        ].join("\n");
+        ].join("
+");
         var fb = document.getElementById("copy-feedback");
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () {
