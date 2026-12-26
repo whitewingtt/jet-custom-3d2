@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JET Custom 3D — 3D Name Keychain Builder (Real 3D)</title>
+  <title>JET Custom 3D — 3D Name Keychain Builder (Real 3D + STL Text)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -25,7 +25,7 @@
       color: var(--ink);
       min-height: 100vh;
     }
-    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
     header {
       border-bottom: 1px solid var(--border);
       background: rgba(12, 14, 19, 0.9);
@@ -45,7 +45,7 @@
     .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn-primary:hover { background: var(--accent-dark); }
     .btn-ghost { background: var(--surface); color: var(--ink); }
-    .layout { display: grid; grid-template-columns: 370px 1fr; gap: 20px; padding: 26px 0 44px; align-items: start; }
+    .layout { display: grid; grid-template-columns: 390px 1fr; gap: 20px; padding: 26px 0 44px; align-items: start; }
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; }
     .panel h1 { font-size: 1.4rem; line-height: 1.2; margin-bottom: 6px; }
     .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 16px; }
@@ -59,17 +59,23 @@
     .pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .pill-btn {
       padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 0.83rem; cursor: pointer;
+      background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 0.82rem; cursor: pointer;
     }
     .pill-btn.active { border-color: var(--accent); background: rgba(249,115,22,0.16); color: #fdba74; font-weight: 700; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .swatch-btn {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 0.8rem; cursor: pointer; text-align: left;
+    }
+    .swatch-btn.active { border-color: var(--accent); background: rgba(249,115,22,0.16); color: #fff; font-weight: 600; }
+    .swatch-dot { width: 14px; height: 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35); flex-shrink: 0; }
     .range-row { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
     input[type="range"] { width: 100%; accent-color: var(--accent); }
-    .color-row { display: flex; gap: 10px; align-items: center; }
-    .color-row input[type="color"] { width: 46px; height: 38px; border: none; background: transparent; cursor: pointer; }
     .viewer-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
     .viewer-top { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .viewer-stage {
-      height: 500px;
+      height: 520px;
       background: radial-gradient(circle at 50% 35%, #232b3d, #0d1017 72%);
       position: relative;
       overflow: hidden;
@@ -110,66 +116,77 @@
   <main class="container layout">
     <section class="panel">
       <h1>พิมพ์ชื่อ สร้างพวงกุญแจ 3D</h1>
-      <p class="sub">เรนเดอร์ 3D แท้ด้วย WebGL (Three.js) หมุน 360° และซูมดูความหนาได้</p>
+      <p class="sub">ส่งออกไฟล์ STL ที่มีตัวอักษรนูน 3D จริง + ดีไซน์ชาร์มแนบชื่อ + สีตามสต็อกร้าน</p>
 
       <div class="field">
-        <label for="name-input">ชื่อที่ต้องการทำ (สูงสุด 16 ตัวอักษร)</label>
-        <input id="name-input" class="input" type="text" maxlength="16" value="ADISAK" placeholder="เช่น JET, ADISAK" />
+        <label for="name-input">ชื่อที่ต้องการทำ (A–Z, 0–9, ขีด)</label>
+        <input id="name-input" class="input" type="text" maxlength="14" value="ADISAK" placeholder="เช่น JET, ADISAK" />
       </div>
 
       <div class="field">
-        <label>สไตล์ฐาน</label>
+        <label>สไตล์ดีไซน์</label>
         <div class="pills" id="style-pills">
-          <button type="button" class="pill-btn active" data-style="tag">Name tag</button>
+          <button type="button" class="pill-btn active" data-style="charm">Charm name (แบบรูป 2)</button>
+          <button type="button" class="pill-btn" data-style="tag">Name tag</button>
           <button type="button" class="pill-btn" data-style="capsule">Capsule plate</button>
           <button type="button" class="pill-btn" data-style="frame">Clicker frame</button>
-          <button type="button" class="pill-btn" data-style="block">Block letters</button>
         </div>
       </div>
 
-      <div class="field">
-        <div class="range-row"><span>ความหนาฐาน (mm)</span><strong id="thick-val">5 mm</strong></div>
-        <input id="thick-range" type="range" min="3" max="12" step="1" value="5" />
+      <div class="field" id="charm-field">
+        <label for="charm-select">ชาร์มตกแต่งปลายชื่อ</label>
+        <select id="charm-select" class="select">
+          <option value="heart" selected>หัวใจ (Heart)</option>
+          <option value="star">ดาว (Star)</option>
+          <option value="cat">หน้าแมว (Cat)</option>
+          <option value="flower">ดอกไม้ (Flower)</option>
+        </select>
       </div>
 
       <div class="field">
-        <div class="range-row"><span>ความนูนตัวอักษร (mm)</span><strong id="relief-val">3 mm</strong></div>
-        <input id="relief-range" type="range" min="1" max="8" step="1" value="3" />
+        <div class="range-row"><span>ความหนาฐาน (mm)</span><strong id="thick-val">4 mm</strong></div>
+        <input id="thick-range" type="range" min="3" max="10" step="1" value="4" />
       </div>
 
       <div class="field">
-        <label>สีฐาน / สีตัวอักษร (พรีวิว)</label>
-        <div class="color-row">
-          <input id="base-color" type="color" value="#1d4ed8" />
-          <input id="text-color" type="color" value="#f8fafc" />
-          <span style="font-size:0.8rem;color:var(--muted);">ดูเฉดก่อนส่งบรีฟ</span>
-        </div>
+        <div class="range-row"><span>ความนูนตัวอักษร 3D (mm)</span><strong id="relief-val">3 mm</strong></div>
+        <input id="relief-range" type="range" min="1.5" max="6" step="0.5" value="3" />
+      </div>
+
+      <div class="field">
+        <label>สีฐาน / โครง (สต็อกร้าน)</label>
+        <div class="swatch-grid" id="base-swatches"></div>
+      </div>
+
+      <div class="field">
+        <label>สีตัวอักษร / ชาร์ม (สต็อกร้าน)</label>
+        <div class="swatch-grid" id="text-swatches"></div>
       </div>
 
       <div class="field">
         <label for="ring-select">ห่วงพวงกุญแจ</label>
         <select id="ring-select" class="select">
-          <option value="left" selected>เจาะห่วงฝั่งซ้าย</option>
-          <option value="top">เจาะห่วงด้านบน</option>
-          <option value="none">ไม่เจาะห่วง (ป้ายตั้งโต๊ะ)</option>
+          <option value="left" selected>ห่วงฝั่งซ้าย</option>
+          <option value="top">ห่วงด้านบน</option>
+          <option value="none">ไม่เจาะห่วง</option>
         </select>
       </div>
 
       <div class="actions">
-        <button id="export-stl-btn" class="btn btn-primary" type="button">ดาวน์โหลด STL 3D (ฐาน+ห่วง)</button>
+        <button id="export-stl-btn" class="btn btn-primary" type="button">ดาวน์โหลด STL 3D (มีตัวอักษรจริง)</button>
         <button id="copy-brief-btn" class="btn btn-ghost" type="button">คัดลอกบรีฟส่งเพจ JET Custom 3D</button>
       </div>
       <div class="feedback" id="feedback"></div>
       <div class="note">
-        หมายเหตุ: ตัวอักษรบนโมเดล 3D ในเบราว์เซอร์ใช้ Texture นูนเงาเพื่อรองรับทั้งภาษาอังกฤษและภาษาไทยได้ทันที ส่วนไฟล์ STL ที่ส่งออกเป็นฐานป้ายชื่อและห่วงเบื้องต้นสำหรับนำไปเช็กใน slicer
+        สีในตัวเลือกอิงตามสต็อกวัสดุ/สีของร้าน (Hyper PLA / เรซิ่น / สีพ่นหลัก) สามารถแก้รายการในตัวแปร <code>STOCK_COLORS</code> ได้ทันที
       </div>
     </section>
 
     <section class="viewer-card">
       <div class="viewer-top">
         <div>
-          <strong id="preview-title">ADISAK — frame</strong>
-          <div style="font-size:0.8rem;color:var(--muted);">ลากเมาส์หมุน 360° • เลื่อนล้อซูม • คลิกขวาเลื่อน</div>
+          <strong id="preview-title">ADISAK — charm (heart)</strong>
+          <div style="font-size:0.8rem;color:var(--muted);">ลากหมุน 360° • เลื่อนล้อซูม • คลิกขวาเลื่อน</div>
         </div>
         <button id="reset-view" class="btn btn-ghost" type="button" style="padding:6px 12px;font-size:0.82rem;">รีเซ็ตมุมมอง</button>
       </div>
@@ -182,39 +199,72 @@
   <script type="module">
     import * as THREE from "three";
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { FontLoader } from "three/addons/loaders/FontLoader.js";
+    import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
     import { STLExporter } from "three/addons/exporters/STLExporter.js";
+    import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+
+    // ปรับรายการสีตามสต็อกจริงของร้านได้ที่นี่
+    const STOCK_COLORS = [
+      { id: "obsidian", name: "ดำ (Obsidian Black)", hex: "#1f242d" },
+      { id: "ivory", name: "ขาว (Ivory White)", hex: "#f3f4f6" },
+      { id: "jet-orange", name: "ส้ม JET (Orange)", hex: "#f97316" },
+      { id: "cobalt", name: "น้ำเงิน (Cobalt Blue)", hex: "#2563eb" },
+      { id: "pastel-pink", name: "ชมพูพาสเทล (Pastel Pink)", hex: "#f9a8d4" },
+      { id: "pastel-yellow", name: "เหลืองพาสเทล (Pastel Yellow)", hex: "#fde047" },
+      { id: "lavender", name: "ม่วงลาเวนเดอร์ (Lavender)", hex: "#c4b5fd" },
+      { id: "mint-green", name: "เขียวมิ้นต์ (Mint Green)", hex: "#86efac" }
+    ];
+
+    let baseStock = STOCK_COLORS[0];
+    let textStock = STOCK_COLORS[2];
+    let styleMode = "charm";
+    let loadedFont = null;
 
     const stage = document.getElementById("viewer-stage");
     const nameInput = document.getElementById("name-input");
+    const charmSelect = document.getElementById("charm-select");
     const thickRange = document.getElementById("thick-range");
     const reliefRange = document.getElementById("relief-range");
-    const baseColor = document.getElementById("base-color");
-    const textColor = document.getElementById("text-color");
     const ringSelect = document.getElementById("ring-select");
     const feedback = document.getElementById("feedback");
-    let styleMode = "tag";
+
+    function renderSwatches(containerId, currentId, onPick) {
+      const wrap = document.getElementById(containerId);
+      wrap.innerHTML = "";
+      STOCK_COLORS.forEach((c) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "swatch-btn" + (c.id === currentId ? " active" : "");
+        btn.innerHTML = `<span class="swatch-dot" style="background:${c.hex}"></span><span>${c.name.split(" (")[0]}</span>`;
+        btn.addEventListener("click", () => onPick(c));
+        wrap.appendChild(btn);
+      });
+    }
+
+    function refreshSwatches() {
+      renderSwatches("base-swatches", baseStock.id, (c) => { baseStock = c; refreshSwatches(); rebuildModel(); });
+      renderSwatches("text-swatches", textStock.id, (c) => { textStock = c; refreshSwatches(); rebuildModel(); });
+    }
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, stage.clientWidth / stage.clientHeight, 0.1, 1000);
-    camera.position.set(0, -45, 115);
+    camera.position.set(0, -52, 128);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(stage.clientWidth, stage.clientHeight);
-    renderer.shadowMap.enabled = true;
     stage.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
 
-    scene.add(new THREE.AmbientLight(0xffffff, 1.1));
+    scene.add(new THREE.AmbientLight(0xffffff, 1.15));
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
     keyLight.position.set(45, 70, 95);
-    keyLight.castShadow = true;
     scene.add(keyLight);
-
-    const rimLight = new THREE.DirectionalLight(0xf97316, 0.75);
+    const rimLight = new THREE.DirectionalLight(0xf97316, 0.7);
     rimLight.position.set(-60, -40, 40);
     scene.add(rimLight);
 
@@ -237,116 +287,133 @@
       return s;
     }
 
-    function makeLabelTexture(text, bgHex, fgHex, style) {
-      const canvas = document.createElement("canvas");
-      canvas.width = 1024;
-      canvas.height = 384;
-      const ctx = canvas.getContext("2d");
-
-      ctx.fillStyle = bgHex;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      if (style === "frame") {
-        ctx.strokeStyle = fgHex;
-        ctx.lineWidth = 22;
-        ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+    function charmShape(type, size = 12) {
+      const s = new THREE.Shape();
+      if (type === "star") {
+        for (let i = 0; i < 10; i++) {
+          const r = i % 2 === 0 ? size : size * 0.45;
+          const a = (i * Math.PI) / 5 - Math.PI / 2;
+          const x = Math.cos(a) * r, y = Math.sin(a) * r;
+          if (i === 0) s.moveTo(x, y); else s.lineTo(x, y);
+        }
+        s.closePath();
+      } else if (type === "heart") {
+        s.moveTo(0, -size * 0.75);
+        s.bezierCurveTo(size * 1.15, -size * 0.1, size * 0.95, size * 0.95, 0, size * 0.35);
+        s.bezierCurveTo(-size * 0.95, size * 0.95, -size * 1.15, -size * 0.1, 0, -size * 0.75);
+      } else {
+        s.absarc(0, 0, size * 0.85, 0, Math.PI * 2, false);
       }
+      return s;
+    }
 
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      const fontSize = Math.max(84, Math.min(185, Math.floor(820 / Math.max(4, text.length))));
-      ctx.font = `800 ${fontSize}px Prompt, sans-serif`;
-
-      ctx.fillStyle = "rgba(0,0,0,0.45)";
-      ctx.fillText(text, canvas.width / 2 + 6, canvas.height / 2 + 10);
-
-      ctx.fillStyle = fgHex;
-      ctx.fillText(text, canvas.width / 2, canvas.height / 2);
-
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = 4;
-      return tex;
+    function makeRingGeo(thick) {
+      const ringShape = new THREE.Shape();
+      ringShape.absarc(0, 0, 8.8, 0, Math.PI * 2, false);
+      const hole = new THREE.Path();
+      hole.absarc(0, 0, 4.0, 0, Math.PI * 2, true);
+      ringShape.holes.push(hole);
+      return new THREE.ExtrudeGeometry(ringShape, { depth: thick, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.4, bevelThickness: 0.4 });
     }
 
     function rebuildModel() {
-      const rawName = (nameInput.value || "JET").trim().slice(0, 16) || "JET";
-      const thick = Number(thickRange.value) || 5;
+      const rawName = (nameInput.value || "JET").trim().slice(0, 14) || "JET";
+      const thick = Number(thickRange.value) || 4;
       const relief = Number(reliefRange.value) || 3;
       const ring = ringSelect.value;
+      const charmType = charmSelect.value;
 
+      document.getElementById("charm-field").style.display = styleMode === "charm" ? "block" : "none";
       document.getElementById("thick-val").textContent = thick + " mm";
       document.getElementById("relief-val").textContent = relief + " mm";
-      document.getElementById("preview-title").textContent = `${rawName} — ${styleMode}`;
+      document.getElementById("preview-title").textContent =
+        styleMode === "charm" ? `${rawName} — charm (${charmType})` : `${rawName} — ${styleMode}`;
 
       while (modelGroup.children.length) {
         const child = modelGroup.children.pop();
         if (child.geometry) child.geometry.dispose();
-        if (child.material) {
-          if (Array.isArray(child.material)) child.material.forEach(m => m.dispose());
-          else child.material.dispose();
+        if (child.material) child.material.dispose();
+      }
+
+      const baseMat = new THREE.MeshStandardMaterial({ color: baseStock.hex, roughness: 0.45, metalness: 0.08 });
+      const textMat = new THREE.MeshStandardMaterial({ color: textStock.hex, roughness: 0.35, metalness: 0.1 });
+
+      const textWidthEst = Math.max(44, rawName.length * 10.5);
+      const plateW = textWidthEst + 18;
+      const plateH = styleMode === "frame" ? 34 : 26;
+
+      if (styleMode !== "charm") {
+        const radius = styleMode === "capsule" ? plateH / 2 : 7;
+        const baseGeo = new THREE.ExtrudeGeometry(roundedRectShape(plateW, plateH, radius), {
+          depth: thick, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.6, bevelThickness: 0.6
+        });
+        const baseMesh = new THREE.Mesh(baseGeo, baseMat);
+        modelGroup.add(baseMesh);
+
+        if (ring !== "none") {
+          const rg = makeRingGeo(thick);
+          const rm = new THREE.Mesh(rg, baseMat);
+          if (ring === "left") rm.position.set(-plateW / 2 - 7.5, 0, 0);
+          else rm.position.set(0, plateH / 2 + 7.5, 0);
+          modelGroup.add(rm);
         }
       }
 
-      const width = Math.max(48, Math.min(115, rawName.length * 9.5 + 24));
-      const height = styleMode === "frame" ? 36 : 30;
-      const radius = styleMode === "capsule" ? height / 2 : styleMode === "block" ? 3 : 8;
-
-      const shape = roundedRectShape(width, height, radius);
-      const extrudeSettings = {
-        depth: thick,
-        bevelEnabled: true,
-        bevelSegments: 3,
-        steps: 1,
-        bevelSize: 0.9,
-        bevelThickness: 0.9
-      };
-
-      const baseGeo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
-      const sideMat = new THREE.MeshStandardMaterial({ color: baseColor.value, roughness: 0.42, metalness: 0.12 });
-      const topTex = makeLabelTexture(rawName, baseColor.value, textColor.value, styleMode);
-      const faceMat = new THREE.MeshStandardMaterial({ map: topTex, roughness: 0.35, metalness: 0.08 });
-
-      const baseMesh = new THREE.Mesh(baseGeo, [sideMat, faceMat]);
-      baseMesh.castShadow = true;
-      baseMesh.receiveShadow = true;
-      modelGroup.add(baseMesh);
-
-      // Raised nameplate strip on top for physical relief look
-      const stripGeo = new THREE.BoxGeometry(width * 0.82, height * 0.56, relief * 0.55);
-      const stripMat = new THREE.MeshStandardMaterial({ map: topTex, roughness: 0.3, metalness: 0.1 });
-      const stripMesh = new THREE.Mesh(stripGeo, stripMat);
-      stripMesh.position.set(0, 0, thick + relief * 0.28);
-      stripMesh.castShadow = true;
-      modelGroup.add(stripMesh);
-
-      // Keychain ring
-      if (ring !== "none") {
-        const ringShape = new THREE.Shape();
-        const rOuter = 9.5, rInner = 4.2;
-        ringShape.absarc(0, 0, rOuter, 0, Math.PI * 2, false);
-        const hole = new THREE.Path();
-        hole.absarc(0, 0, rInner, 0, Math.PI * 2, true);
-        ringShape.holes.push(hole);
-
-        const ringGeo = new THREE.ExtrudeGeometry(ringShape, {
-          depth: thick,
+      if (loadedFont) {
+        const tGeo = new TextGeometry(rawName, {
+          font: loadedFont,
+          size: styleMode === "charm" ? 16 : 13,
+          depth: relief,
+          curveSegments: 6,
           bevelEnabled: true,
-          bevelSegments: 2,
-          bevelSize: 0.6,
-          bevelThickness: 0.6
+          bevelThickness: 0.5,
+          bevelSize: 0.35,
+          bevelSegments: 2
         });
-        const ringMesh = new THREE.Mesh(ringGeo, sideMat);
-        if (ring === "left") ringMesh.position.set(-width / 2 - 7.5, 0, 0);
-        else ringMesh.position.set(0, height / 2 + 7.5, 0);
-        ringMesh.castShadow = true;
-        modelGroup.add(ringMesh);
+        tGeo.computeBoundingBox();
+        const bb = tGeo.boundingBox;
+        const cx = (bb.max.x + bb.min.x) / 2;
+        const cy = (bb.max.y + bb.min.y) / 2;
+        tGeo.translate(-cx, -cy, styleMode === "charm" ? 0 : thick + 0.4);
+        const tMesh = new THREE.Mesh(tGeo, textMat);
+        modelGroup.add(tMesh);
+
+        if (styleMode === "charm") {
+          const barGeo = new THREE.BoxGeometry(bb.max.x - bb.min.x + 14, 5.5, thick);
+          const barMesh = new THREE.Mesh(barGeo, baseMat);
+          barMesh.position.set(0, -6.5, thick / 2);
+          modelGroup.add(barMesh);
+
+          const cGeo = new THREE.ExtrudeGeometry(charmShape(charmType, 10), {
+            depth: thick, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.4, bevelThickness: 0.4
+          });
+          const cMesh = new THREE.Mesh(cGeo, textMat);
+          cMesh.position.set((bb.max.x - bb.min.x) / 2 + 15, -2, 0);
+          modelGroup.add(cMesh);
+
+          if (ring !== "none") {
+            const rg = makeRingGeo(thick);
+            const rm = new THREE.Mesh(rg, baseMat);
+            rm.position.set(-(bb.max.x - bb.min.x) / 2 - 14, -2, 0);
+            modelGroup.add(rm);
+          }
+        }
+      } else {
+        const fallbackText = new THREE.Mesh(new THREE.BoxGeometry(textWidthEst * 0.7, 10, relief), textMat);
+        fallbackText.position.set(0, 0, thick + relief / 2);
+        modelGroup.add(fallbackText);
       }
 
       const box = new THREE.Box3().setFromObject(modelGroup);
       const center = box.getCenter(new THREE.Vector3());
       modelGroup.position.sub(center);
     }
+
+    const loader = new FontLoader();
+    loader.load("https://cdn.jsdelivr.net/npm/three@0.169.0/examples/fonts/helvetiker_bold.typeface.json", (font) => {
+      loadedFont = font;
+      rebuildModel();
+    });
 
     document.querySelectorAll("#style-pills .pill-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -357,13 +424,13 @@
       });
     });
 
-    [nameInput, thickRange, reliefRange, baseColor, textColor, ringSelect].forEach((el) => {
+    [nameInput, charmSelect, thickRange, reliefRange, ringSelect].forEach((el) => {
       el.addEventListener("input", rebuildModel);
       el.addEventListener("change", rebuildModel);
     });
 
     document.getElementById("reset-view").addEventListener("click", () => {
-      camera.position.set(0, -45, 115);
+      camera.position.set(0, -52, 128);
       controls.target.set(0, 0, 0);
       controls.update();
     });
@@ -376,21 +443,22 @@
       const name = (nameInput.value || "JET").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-") || "jet";
       const a = document.createElement("a");
       a.href = url;
-      a.download = `jet-3d-keychain-${name}.stl`;
+      a.download = `jet-3d-${styleMode}-${name}.stl`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      feedback.textContent = "ดาวน์โหลดไฟล์ STL 3D เรียบร้อยแล้ว";
+      feedback.textContent = "ดาวน์โหลดไฟล์ STL 3D (มีตัวอักษรนูนจริง) เรียบร้อยแล้ว";
     });
 
     document.getElementById("copy-brief-btn").addEventListener("click", () => {
       const summary = [
         "สั่งทำพวงกุญแจ/ป้ายชื่อ 3D — JET Custom 3D",
         "ชื่อ: " + ((nameInput.value || "JET").trim() || "JET"),
-        "สไตล์: " + styleMode,
+        "สไตล์: " + styleMode + (styleMode === "charm" ? " (" + charmSelect.value + ")" : ""),
         "ความหนาฐาน: " + thickRange.value + " mm",
         "ความนูนตัวอักษร: " + reliefRange.value + " mm",
         "ห่วง: " + ringSelect.value,
-        "สีฐาน / สีตัวอักษร: " + baseColor.value + " / " + textColor.value
+        "สีฐาน (สต็อก): " + baseStock.name,
+        "สีตัวอักษร/ชาร์ม (สต็อก): " + textStock.name
       ].join("\n");
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(summary).then(() => {
@@ -408,6 +476,7 @@
       renderer.setSize(stage.clientWidth, stage.clientHeight);
     });
 
+    refreshSwatches();
     rebuildModel();
     function animate() {
       requestAnimationFrame(animate);
