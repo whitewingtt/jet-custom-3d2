@@ -1,5 +1,5 @@
 // Printable solid grid extrusion. Distances and dimensions in millimeters.
-export const PPM=7;
+export const PPM=12;
 export function components(mask,w,h) {
  const labels=new Int32Array(mask.length);const queue=new Int32Array(mask.length);let count=0;
  for(let i=0;i<mask.length;i++) if(mask[i]&&!labels[i]){

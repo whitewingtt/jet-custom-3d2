@@ -2,14 +2,14 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ออกแบบพวงกุญแจชื่อแบบ 3D ด้วยตัวเอง พิมพ์ชื่อหรือวาดลายมือ แล้วส่งออก STL">
+<meta name="description" content="ออกแบบพวงกุญแจชื่อแบบ 3D ด้วยตัวเอง พิมพ์ชื่อหรือวาดลายมือ แล้วส่งออก 3MF หลายสี">
 <title>JET Keychain Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="header">
- <a class="brand" href="../" id="homeLink"><div class="brand-mark">J3D</div><div><strong>JET Custom 3D</strong><span class="brand-studio"> / KEYCHAIN STUDIO</span></div></a>
- <div class="header-actions"><a class="quiet home" href="../">กลับหน้าหลัก</a><button class="quiet" id="resetAll">เริ่มใหม่</button></div>
+ <a class="brand" href="https://whitewingtt.github.io/jet-custom-3d2/" id="homeLink"><div class="brand-mark">J3D</div><div><strong>JET Custom 3D</strong><span class="brand-studio"> / KEYCHAIN STUDIO</span></div></a>
+ <div class="header-actions"><a class="quiet home" href="https://whitewingtt.github.io/jet-custom-3d2/">กลับหน้าหลัก</a><button class="quiet" id="resetAll">เริ่มใหม่</button></div>
 </header>
 <main>
  <div class="intro"><div><h1>ออกแบบพวงกุญแจของคุณ</h1><p>สร้างชื่อในแบบของคุณ แล้วเปลี่ยนเป็นชิ้นงานพร้อมทดลองพิมพ์ 3D</p></div><span class="project-tag">BETA</span></div>
@@ -79,16 +79,14 @@
    <div class="check-card"><div class="check-icon" id="checkIcon">•</div><div><strong id="checkTitle">กำลังเตรียมโมเดล</strong><p id="checkDetail">ตรวจสอบการเชื่อมตัวอักษร</p></div></div>
    <button class="generate" id="generate">Generate 3D <span>สร้างโมเดล</span></button>
    <button class="download primary-download" id="download3mf" disabled>ดาวน์โหลด 3MF หลายสี</button>
-   <button class="download" id="downloadParts" disabled>STL แยกสี (.zip)</button>
-   <button class="download" id="download" disabled>STL ชิ้นเดียว</button>
    <button class="download secondary" id="saveDesign" disabled>บันทึกข้อมูลแบบ (JSON)</button>
    <p class="notice" id="exportStatus" aria-live="polite">กด Generate 3D เพื่อยืนยันแบบและเปิดปุ่มดาวน์โหลด</p>
    <div class="section-divider"></div>
    <h3>ก่อนนำไปพิมพ์</h3>
-   <p class="hint">3MF เก็บสีและชิ้นส่วนที่จัดตำแหน่งแล้ว หาก Slicer ไม่อ่านสี ให้กำหนด Filament Slot หรือโหลด STL แยกสีพร้อมกัน ตรวจความหนาเส้นและรูห่วงก่อนผลิตจริง</p>
+   <p class="hint">3MF เก็บชิ้นส่วนและหมายเลขช่อง Filament 1–4 เปิดใน Slicer โดยตรง แล้วตรวจสีในแท็บ Objects ให้ตรงกับเส้นที่ใส่จริงก่อนพิมพ์</p>
   </aside>
  </div>
 </main><footer>JET Custom 3D · Keychain Designer</footer>
-<script type="module" src="app.mjs"></script>
+<script type="module" src="app.mjs?v=4"></script>
 </body>
 </html>

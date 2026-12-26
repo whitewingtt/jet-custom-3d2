@@ -1,5 +1,6 @@
-import {PPM,components,connect,repair,ring,crop,meshFromMask,binarySTL,bounds,disk} from './geometry.mjs';
-import {topIndex,makeParts,export3MF,exportSTLParts} from './export.mjs';
+import {PPM,components,connect,repair,ring,crop,bounds,disk} from './geometry.mjs?v=4';
+import {bandIndex,makeParts,export3MF} from './export.mjs?v=4';
+import {smoothMesh} from './smooth.mjs?v=4';
 const $=id=>document.getElementById(id);
 const defaults={name:'NARIN',font:'Mont',spacing:-10,zig:15,width:65,depth:3.5,bridge:2.4,hole:5,pen:18};
 const colors=[['Orange','#f97316'],['Ivory','#f4f2e9'],['Charcoal','#303642'],['Coral','#ef7674'],['Lavender','#a597ed'],['Mint','#72c5ad'],['Blue','#5d92e4'],['Pink','#edabd0']];
@@ -22,7 +23,7 @@ function syncControls(){
  hide('zigField',layout!=='zigzag');hide('holeField',ringSide==='none');
  $('undo').disabled=!strokes.length;$('clearDraw').disabled=!strokes.length;
 }
-function setExportEnabled(yes){generated=yes;for(const id of ['download','download3mf','downloadParts','saveDesign'])$(id).disabled=!yes||exporting;}
+function setExportEnabled(yes){generated=yes;for(const id of ['download3mf','saveDesign'])$(id).disabled=!yes||exporting;}
 function markDirty(){setExportEnabled(false);setText('exportStatus','กด Generate 3D เพื่อยืนยันแบบและเปิดปุ่มดาวน์โหลด');}
 function queue(){revision++;syncControls();markDirty();$('generate').disabled=true;setText('previewStatus','กำลังอัปเดต');clearTimeout(timeout);const v=revision;timeout=setTimeout(()=>build(v,false),150);}
 function switchMode(newMode){
@@ -86,7 +87,7 @@ async function typedCanvas(name,font,spacing,zig,style){
  const fontSpec='140px "'+font+'"',measure=canvasOf(1,1).getContext('2d');measure.font=fontSpec;
  const glyphs=[...name];const metrics=glyphs.map(x=>measure.measureText(x));
  const adv=metrics.map(m=>Math.max(15,m.width+spacing*1.4));
- const wr=Math.ceil(adv.reduce((s,a)=>s+a,0)+170);const c=canvasOf(Math.max(200,wr),360),ctx=c.getContext('2d',{willReadFrequently:true});
+ const wr=Math.ceil(adv.reduce((s,a)=>s+a,0)+170),resolution=3;const c=canvasOf(Math.max(200,wr)*resolution,360*resolution),ctx=c.getContext('2d',{willReadFrequently:true});ctx.scale(resolution,resolution);
  ctx.font=fontSpec;ctx.fillStyle='#111';ctx.strokeStyle='#111';ctx.lineJoin='round';ctx.lineCap='round';ctx.lineWidth=3.5;ctx.textBaseline='alphabetic';
  let x=65;
  // Preserve glyph baselines; negative spacing overlaps neighbors.
@@ -135,12 +136,12 @@ async function build(v,confirm){
   const solid=makeMask(source,snapshot.nameWidthMm,snapshot.bridgeMm,snapshot.holeMm,snapshot.ring);
   if(!solid){empty('ยังไม่มีลายเส้น');return;}
   if(solid.count!==1)throw Error('disconnected');
-  mesh=meshFromMask(solid.mask,solid.w,solid.h,snapshot.thicknessMm);modelMask=solid;latestData={...snapshot,printColors:palette(),topColorHeightMm:topHeight(),modelWidthMm:mesh.width,modelHeightMm:mesh.height,modelVolumeMm3:mesh.volume,linksAdded:solid.joins};
+  mesh=smoothMesh(solid.mask,solid.w,solid.h,snapshot.thicknessMm);modelMask=solid;latestData={...snapshot,printColors:palette(),topColorHeightMm:topHeight(),modelWidthMm:mesh.width,modelHeightMm:mesh.height,modelVolumeMm3:mesh.volume,linksAdded:solid.joins};
   uploadMesh();hide('emptyState',true);render();
   const size=mesh.width.toFixed(1)+' × '+mesh.height.toFixed(1)+' mm';
   setText('summarySize',size);setText('summaryVolume',(mesh.volume/1000).toFixed(2)+' cm³');setText('dimensionLabel',size);setText('geometryMeta','ชิ้นเดียว · '+mesh.triangles.toLocaleString('en-US')+' triangles');
   setText('previewStatus','ตัวอย่าง 3D พร้อม');success(solid.joins);$('generate').disabled=false;
-  if(confirm){setExportEnabled(true);setText('exportStatus','สร้างโมเดลแล้ว — ดาวน์โหลด 3MF หรือ STL ได้เลย');}
+  if(confirm){setExportEnabled(true);setText('exportStatus','สร้างโมเดลแล้ว — ดาวน์โหลด 3MF ได้เลย');}
  }catch(err){console.error(err);if(v===revision){empty('สร้างโมเดลไม่สำเร็จ');warning('สร้างโมเดลไม่สำเร็จ','ลองปรับชื่อหรือวาดใหม่แล้วกด Generate');$('generate').disabled=false;}}
  finally{if(v===revision)building=false;}
 }
@@ -148,28 +149,26 @@ $('generate').onclick=async()=>{
  clearTimeout(timeout);const v=++revision;setText('exportStatus','กำลังสร้างชิ้นงาน…');$('generate').disabled=true;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));await build(v,true);
 };
 function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
-$('download').onclick=()=>{if(!generated||!mesh)return;const name=mode==='type'?cleanName().replace(/[^A-Za-z0-9]+/g,'-'):'handwritten';downloadBlob(new Blob([binarySTL(mesh)],{type:'model/stl'}),'JET-'+name+'.stl');setText('exportStatus','ดาวน์โหลด STL แล้ว — เปิดตรวจใน Slicer ก่อนพิมพ์');};
-async function downloadColorFile(format){
- if(!generated||!mesh||!modelMask||exporting)return;
- const solid=modelMask,depth=mesh.depth,activePalette=palette(),top=topHeight(),name=mode==='type'?cleanName().replace(/[^A-Za-z0-9]+/g,'-'):'handwritten',originalRevision=revision;
- exporting=true;setExportEnabled(true);setText('exportStatus','กำลังจัดเตรียมไฟล์ '+format.toUpperCase()+'…');
+async function downloadColorFile(){
+ if(!generated||!mesh||exporting)return;
+ const planar=mesh.planar,depth=mesh.depth,activePalette=palette(),top=topHeight(),name=mode==='type'?cleanName().replace(/[^A-Za-z0-9]+/g,'-'):'handwritten',originalRevision=revision;
+ exporting=true;setExportEnabled(true);setText('exportStatus','กำลังจัดเตรียมไฟล์ 3MF…');
  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
  try{
-  const parts=makeParts(solid.mask,solid.w,solid.h,depth,top,activePalette);
-  const blob=format==='3mf'?await export3MF(parts,solid.w,solid.h,'JET-'+name):await exportSTLParts(parts,solid.w,solid.h);
-  if(generated&&revision===originalRevision){downloadBlob(blob,'JET-'+name+(format==='3mf'?'.3mf':'-color-parts.zip'));setText('exportStatus','ดาวน์โหลดแล้ว — เปิดเป็นชิ้นงานหลายส่วนใน Slicer และจับคู่สีเส้น');}
- }catch(err){console.error(err);setText('exportStatus','ไม่สามารถสร้างไฟล์ได้ ลอง Generate ใหม่หรือใช้ STL');}
+  const parts=makeParts(planar,depth,top,activePalette);
+  const blob=await export3MF(parts,planar,'JET-'+name);
+  if(generated&&revision===originalRevision){downloadBlob(blob,'JET-'+name+'.3mf');setText('exportStatus','ดาวน์โหลด 3MF แล้ว — แยกช่อง Filament 1–'+parts.length+' ตามชิ้นส่วน');}
+ }catch(err){console.error(err);setText('exportStatus','ไม่สามารถสร้างไฟล์ได้ ลอง Generate ใหม่');}
  finally{exporting=false;setExportEnabled(generated);}
 }
-$('download3mf').onclick=()=>downloadColorFile('3mf');
-$('downloadParts').onclick=()=>downloadColorFile('zip');
+$('download3mf').onclick=downloadColorFile;
 $('saveDesign').onclick=()=>{if(!generated||!latestData)return;downloadBlob(new Blob([JSON.stringify({...latestData,printColors:palette(),topColorHeightMm:topHeight(),units:'mm'},null,2)],{type:'application/json'}),'JET-keychain-design.json');};
 $('resetAll').onclick=()=>{for(const [k,v] of Object.entries(defaults))$(k).value=v;layout='straight';ringSide='left';document.querySelectorAll('[data-layout]').forEach(x=>x.classList.toggle('selected',x.dataset.layout===layout));document.querySelectorAll('[data-ring]').forEach(x=>x.classList.toggle('selected',x.dataset.ring===ringSide));strokes=[];current=null;printPalette=[...defaultPalette];colorCount=2;activeSlot=0;$('topHeight').value=.8;syncColorUI();resetView();switchMode('type');};
 
-// GPU preview uses the exact same triangles as the downloadable STL.
+// GPU preview uses the same contour as the 3MF.
 const canvas=$('glCanvas'),fallback=$('fallbackCanvas'),viewport=$('viewport');
 let gl=null,program,buffer,aPos,aNormal,uniforms,vertexCount=0,yaw=-.16,pitch=.57,zoom=1,drag=null;
-let rasterCache=null;
+
 try{
  gl=canvas.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false});
  if(!gl)throw Error('WebGL unavailable');
@@ -185,7 +184,7 @@ try{
  uniform float uCount,uWidthPx,uBaseZ;varying vec3 vN;varying vec3 vP;varying vec3 vLocal;
  void main(){vec3 n=normalize(vN);vec3 light=normalize(vec3(-0.4,0.6,1.0));float diffuse=max(0.0,dot(n,light));float rim=max(0.0,dot(n,normalize(vec3(0.8,-0.4,0.4))));float spec=pow(max(dot(n,normalize(light+vec3(0.0,0.0,1.0))),0.0),24.0)*0.10;vec3 material=uColor0;
  if(uCount>1.5 && vLocal.z>=uBaseZ-0.0001){
-  float x=clamp(floor(vLocal.x*7.0+uWidthPx/2.0),0.0,uWidthPx-1.0);
+  float x=clamp(vLocal.x+uWidthPx/2.0,0.0,uWidthPx-0.0001);
   float band=floor(x*(uCount-1.0)/uWidthPx);
   material=band<0.5?uColor1:band<1.5?uColor2:uColor3;
  }
@@ -197,46 +196,36 @@ try{
  gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
 }catch(e){console.warn(e);gl=null;hide('glCanvas',true);hide('fallbackCanvas',false);}
 function uploadMesh(){
- rasterCache=null;
+
  if(!gl)return;gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,mesh?mesh.vertices:new Float32Array(),gl.STATIC_DRAW);vertexCount=mesh?mesh.triangles*3:0;
 }
 function canvasRender(w,h){
  if(fallback.width!==w||fallback.height!==h){fallback.width=w;fallback.height=h;}
- const ctx=fallback.getContext('2d');ctx.clearRect(0,0,w,h);if(!modelMask||!mesh)return;
- const m=modelMask,activePalette=palette(),key=activePalette.join(','),rgbs=activePalette.map(c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16))),shade=(index,k)=>'rgb('+rgbs[index].map(c=>Math.round(Math.min(255,c*k))).join(',')+')';
- if(!rasterCache||rasterCache.model!==m||rasterCache.key!==key){
-  const src=canvasOf(m.w,m.h),sc=src.getContext('2d'),data=sc.createImageData(m.w,m.h),base=canvasOf(m.w,m.h),bc=base.getContext('2d'),bd=bc.createImageData(m.w,m.h),edges=[];
-  for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++)if(m.mask[y*m.w+x]){
-   const i=(y*m.w+x)*4,band=topIndex(x,m.w,colorCount),rgb=rgbs[band];data.data.set([...rgb,255],i);bd.data.set([...rgbs[0],255],i);
-   const l=(x-m.w/2)/PPM,r=(x+1-m.w/2)/PPM,t=(m.h/2-y)/PPM,b=(m.h/2-y-1)/PPM;
-   if(x===0||!m.mask[y*m.w+x-1])edges.push([l,b,l,t,-1,0,band]);
-   if(x===m.w-1||!m.mask[y*m.w+x+1])edges.push([r,t,r,b,1,0,band]);
-   if(y===0||!m.mask[(y-1)*m.w+x])edges.push([l,t,r,t,0,1,band]);
-   if(y===m.h-1||!m.mask[(y+1)*m.w+x])edges.push([r,b,l,b,0,-1,band]);
-  }
-  sc.putImageData(data,0,0);bc.putImageData(bd,0,0);rasterCache={model:m,key,src,base,edges};
- }
- const c=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),scale=Math.min(w/mesh.width,h/Math.max(mesh.height,mesh.depth))*.75*zoom;
- const z=mesh.depth,half=z/2;
+ const ctx=fallback.getContext('2d');ctx.clearRect(0,0,w,h);if(!mesh)return;
+ const p=mesh.planar,activePalette=palette(),rgbs=activePalette.map(c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16))),shade=(i,k)=>'rgb('+rgbs[i].map(c=>Math.round(Math.min(255,c*k))).join(',')+')';
+ const c=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),scale=Math.min(w/mesh.width,h/Math.max(mesh.height,mesh.depth))*.75*zoom,z=mesh.depth,half=z/2;
  const project=(x,y,z)=>[w/2+scale*(c*x-s*y),h/2-scale*(cp*(s*x+c*y)+sp*(z-half)),-sp*(s*x+c*y)+cp*(z-half)];
- function face(zlevel,brightness,source){
-  const t=project(-m.w/(2*PPM),m.h/(2*PPM),zlevel);
-  ctx.save();ctx.setTransform(scale*c/PPM,-scale*cp*s/PPM,scale*s/PPM,scale*cp*c/PPM,t[0],t[1]);ctx.filter='brightness('+brightness+')';ctx.drawImage(source,0,0);ctx.restore();
+ function face(zlevel,top){
+  const t=project(0,0,zlevel);ctx.save();ctx.setTransform(scale*c,-scale*cp*s,-scale*s,-scale*cp*c,t[0],t[1]);
+  ctx.beginPath();for(const loop of p.loops){ctx.moveTo(...loop[0]);for(const v of loop.slice(1))ctx.lineTo(...v);ctx.closePath();}
+  if(top&&colorCount>1){const gr=ctx.createLinearGradient(p.minX,0,p.maxX,0),n=colorCount-1;for(let i=0;i<n;i++){gr.addColorStop(i/n,shade(i+1,1.05));gr.addColorStop((i+1)/n,shade(i+1,1.05));}ctx.fillStyle=gr;}else ctx.fillStyle=shade(0,top?1.05:.55);
+  ctx.fill('evenodd');ctx.restore();
  }
- // Orthographic 3D painter: shaded vertical faces plus transformed upper surface.
- face(0,.55,rasterCache.base);
- const visible=rasterCache.edges.map(e=>({e,nx:c*e[4]-s*e[5],ny:s*e[4]+c*e[5],depth:project((e[0]+e[2])/2,(e[1]+e[3])/2,z/2)[2]})).filter(a=>-sp*a.ny>0.0001).sort((a,b)=>a.depth-b.depth);
- for(const {e,nx,ny} of visible){
-  const nZ=-sp*ny,nY=cp*ny,light=Math.max(0,nx*-.4+nY*.5+nZ*.65);
-  function wall(z0,z1,index){
-   const pts=[project(e[0],e[1],z0),project(e[2],e[3],z0),project(e[2],e[3],z1),project(e[0],e[1],z1)];
-   const col=shade(index,.66+light*.25);
-   ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(const p of pts.slice(1))ctx.lineTo(p[0],p[1]);ctx.closePath();ctx.fillStyle=col;ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=.45;ctx.stroke();
-  }
-  const baseZ=colorCount===1?z:z-topHeight();
-  wall(0,baseZ,0);if(colorCount>1)wall(baseZ,z,e[6]);
+ face(0,false);
+ const edges=[];
+ for(const loop of p.loops)for(let i=0;i<loop.length;i++){
+  const a=loop[i],b=loop[(i+1)%loop.length],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);if(!len)continue;
+  const nx=c*dy/len+s*dx/len,ny=s*dy/len-c*dx/len;if(-sp*ny<=.0001)continue;
+  const ts=[0,1];if(colorCount>2&&dx)for(let i=1;i<colorCount-1;i++){const t=(p.minX+(p.maxX-p.minX)*i/(colorCount-1)-a[0])/dx;if(t>0&&t<1)ts.push(t);}
+  ts.sort((a,b)=>a-b);for(let j=0;j+1<ts.length;j++){const A=[a[0]+dx*ts[j],a[1]+dy*ts[j]],B=[a[0]+dx*ts[j+1],a[1]+dy*ts[j+1]],x=(A[0]+B[0])/2,y=(A[1]+B[1])/2;edges.push({A,B,nx,ny,band:bandIndex(x,p,colorCount),depth:project(x,y,z/2)[2]});}
  }
- face(z,1.05,rasterCache.src);
+ edges.sort((a,b)=>a.depth-b.depth);
+ for(const {A,B,nx,ny,band} of edges){
+  const light=Math.max(0,nx*-.4+cp*ny*.5-sp*ny*.65);
+  function wall(z0,z1,index){const pts=[project(...A,z0),project(...B,z0),project(...B,z1),project(...A,z1)],col=shade(index,.66+light*.25);ctx.beginPath();ctx.moveTo(...pts[0]);for(const q of pts.slice(1))ctx.lineTo(...q);ctx.closePath();ctx.fillStyle=col;ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=.35;ctx.stroke();}
+  const baseZ=colorCount===1?z:z-topHeight();wall(0,baseZ,0);if(colorCount>1)wall(baseZ,z,band);
+ }
+ face(z,true);
 }
 function render(){
  const rect=viewport.getBoundingClientRect();if(!rect.width||!rect.height)return;
@@ -247,7 +236,7 @@ function render(){
   gl.useProgram(program);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(aPos);gl.vertexAttribPointer(aPos,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(aNormal);gl.vertexAttribPointer(aNormal,3,gl.FLOAT,false,24,12);
   const aspect=w/h,size=Math.max(mesh.width/aspect,mesh.height,mesh.depth)*1.33;
   const rgbs=printPalette.map(c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255));
-  gl.uniform1f(uniforms.uYaw,yaw);gl.uniform1f(uniforms.uPitch,pitch);gl.uniform1f(uniforms.uScale,2/size*zoom);gl.uniform1f(uniforms.uAspect,aspect);gl.uniform1f(uniforms.uDepth,Math.max(mesh.width,mesh.height)*2);gl.uniform1f(uniforms.uHalf,mesh.depth/2);for(let i=0;i<4;i++)gl.uniform3fv(uniforms['uColor'+i],rgbs[i]);gl.uniform1f(uniforms.uCount,colorCount);gl.uniform1f(uniforms.uWidthPx,modelMask.w);gl.uniform1f(uniforms.uBaseZ,mesh.depth-topHeight());gl.drawArrays(gl.TRIANGLES,0,vertexCount);
+  gl.uniform1f(uniforms.uYaw,yaw);gl.uniform1f(uniforms.uPitch,pitch);gl.uniform1f(uniforms.uScale,2/size*zoom);gl.uniform1f(uniforms.uAspect,aspect);gl.uniform1f(uniforms.uDepth,Math.max(mesh.width,mesh.height)*2);gl.uniform1f(uniforms.uHalf,mesh.depth/2);for(let i=0;i<4;i++)gl.uniform3fv(uniforms['uColor'+i],rgbs[i]);gl.uniform1f(uniforms.uCount,colorCount);gl.uniform1f(uniforms.uWidthPx,mesh.width);gl.uniform1f(uniforms.uBaseZ,mesh.depth-topHeight());gl.drawArrays(gl.TRIANGLES,0,vertexCount);
  }else{canvasRender(w,h);
  }
 }

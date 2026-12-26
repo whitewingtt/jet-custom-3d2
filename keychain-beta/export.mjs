@@ -1,40 +1,27 @@
-// 3MF Core package + separate printable solids. All geometry uses millimeters.
-import {PPM,meshFromMask,binarySTL} from './geometry.mjs';
+// 3MF Core mesh materials + slicer-specific per-volume filament assignments.
+import {clipBand,extrude} from './smooth.mjs?v=4';
 const encoder=new TextEncoder();
 const xmlEscape=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const num=n=>Number(n.toFixed(6)).toString();
-export const topIndex=(x,w,colorCount)=>colorCount===1?0:Math.min(colorCount-1,1+Math.floor(Math.max(0,x)*(colorCount-1)/w));
-export function makeParts(mask,w,h,depth,topHeight,palette){
+export const bandIndex=(x,planar,n)=>n===1?0:Math.min(n-1,1+Math.floor(Math.max(0,x-planar.minX)*(n-1)/(planar.maxX-planar.minX)));
+export function makeParts(planar,depth,topHeight,palette){
  const n=palette.length;if(n<1||n>4)throw Error('Color count must be 1–4');
- if(n===1)return [{mask,depth,z:0,color:palette[0],label:'Main'}];
+ if(n===1)return [{mesh:extrude(planar,depth),color:palette[0],label:'Main',slot:1}];
  const top=Math.max(.2,Math.min(topHeight,depth-.8)),base=depth-top;
- const out=[{mask,depth:base,z:0,color:palette[0],label:'Base'}];
+ const out=[{mesh:extrude(planar,base),color:palette[0],label:'Base',slot:1}];
+ const width=planar.maxX-planar.minX;
  for(let i=1;i<n;i++){
-  const m=new Uint8Array(mask.length);
-  for(let x=0;x<w;x++)if(topIndex(x,w,n)===i)for(let y=0;y<h;y++)m[y*w+x]=mask[y*w+x];
-  if(m.some(Boolean))out.push({mask:m,depth:top,z:base,color:palette[i],label:'Top '+i});
+  const p=n===2?planar:clipBand(planar,planar.minX+(i-1)*width/(n-1),planar.minX+i*width/(n-1));
+  if(!p.triangles.length)throw Error('Empty color region');
+  out.push({mesh:extrude(p,top,base),color:palette[i],label:n===2?'Top':['','Top left',n===3?'Top right':'Top center','Top right'][i],slot:i+1});
  }
  return out;
 }
-function meshXML(part,w,h){
- const stride=w+1,plane=stride*(h+1),ids=new Int32Array(plane*2);ids.fill(-1);
- const vertices=[],triangles=[];let count=0;
- function vertex(x,y,z){
-  const k=z*plane+y*stride+x;if(ids[k]>=0)return ids[k];const id=count++;ids[k]=id;
-  vertices.push('<vertex x="'+num((x-w/2)/PPM)+'" y="'+num((h/2-y)/PPM)+'" z="'+num(part.z+z*part.depth)+'"/>');return id;
- }
- function tri(a,b,c){triangles.push('<triangle v1="'+a+'" v2="'+b+'" v3="'+c+'"/>');}
- function quad(a,b,c,d){tri(a,b,c);tri(a,c,d);}
- const m=part.mask;
- for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(m[y*w+x]){
-  const A=vertex(x,y+1,0),B=vertex(x+1,y+1,0),C=vertex(x+1,y,0),D=vertex(x,y,0),E=vertex(x,y+1,1),F=vertex(x+1,y+1,1),G=vertex(x+1,y,1),H=vertex(x,y,1);
-  quad(E,F,G,H);quad(D,C,B,A);
-  if(x===0||!m[y*w+x-1])quad(A,E,H,D);
-  if(x===w-1||!m[y*w+x+1])quad(B,C,G,F);
-  if(y===0||!m[(y-1)*w+x])quad(D,H,G,C);
-  if(y===h-1||!m[(y+1)*w+x])quad(A,B,F,E);
- }
- return '<mesh><vertices>'+vertices.join('')+'</vertices><triangles>'+triangles.join('')+'</triangles></mesh>';
+function meshXML(part,index){
+ const {positions,faces}=part.mesh;
+ const vertices=positions.map(([x,y,z])=>'<vertex x="'+num(x)+'" y="'+num(y)+'" z="'+num(z)+'"/>').join('');
+ const triangles=faces.map(([a,b,c])=>'<triangle v1="'+a+'" v2="'+b+'" v3="'+c+'" pid="1" p1="'+index+'" p2="'+index+'" p3="'+index+'"/>').join('');
+ return '<mesh><vertices>'+vertices+'</vertices><triangles>'+triangles+'</triangles></mesh>';
 }
 const crcTable=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let k=0;k<8;k++)c=(c&1)?0xedb88320^(c>>>1):c>>>1;return c>>>0;});
 export function crc32(bytes){let c=0xffffffff;for(let i=0;i<bytes.length;i++)c=crcTable[(c^bytes[i])&255]^(c>>>8);return (c^0xffffffff)>>>0;}
@@ -64,20 +51,23 @@ export async function zipFiles(entries){
  const e=new Uint8Array(22),ev=new DataView(e.buffer);ev.setUint32(0,0x06054b50,true);ev.setUint16(8,central.length,true);ev.setUint16(10,central.length,true);ev.setUint32(12,centralSize,true);ev.setUint32(16,offset,true);
  return new Blob([...chunks,...central,e],{type:'application/zip'});
 }
-export async function export3MF(parts,w,h,title){
+export async function export3MF(parts,planar,title){
  const mats=parts.map(p=>'<base name="'+xmlEscape(p.label)+'" displaycolor="'+xmlEscape(p.color.toUpperCase())+'FF"/>').join('');
- const objects=parts.map((p,i)=>'<object id="'+(i+2)+'" name="'+xmlEscape(p.label)+'" type="model" pid="1" pindex="'+i+'">'+meshXML(p,w,h)+'</object>').join('');
+ const objects=parts.map((p,i)=>'<object id="'+(i+2)+'" name="'+xmlEscape(p.label)+'" type="model" pid="1" pindex="'+i+'">'+meshXML(p,i)+'</object>').join('');
  const assembly=parts.length+2;
  const comps=parts.map((p,i)=>'<component objectid="'+(i+2)+'"/>').join('');
- const model='<?xml version="1.0" encoding="UTF-8"?><model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">'+xmlEscape(title)+'</metadata><metadata name="Application">JET Keychain Studio</metadata><resources><basematerials id="1">'+mats+'</basematerials>'+objects+'<object id="'+assembly+'" name="'+xmlEscape(title)+'" type="model"><components>'+comps+'</components></object></resources><build><item objectid="'+assembly+'" transform="1 0 0 0 1 0 0 0 1 '+num(w/PPM/2)+' '+num(h/PPM/2)+' 0"/></build></model>';
- return zipFiles([
-  {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>'},
+ const model='<?xml version="1.0" encoding="UTF-8"?><model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:BambuStudio="http://schemas.bambulab.com/package/2021"><metadata name="Title">'+xmlEscape(title)+'</metadata><metadata name="Application">JET Keychain Studio</metadata><metadata name="BambuStudio:3mfVersion">1</metadata><resources><basematerials id="1">'+mats+'</basematerials>'+objects+'<object id="'+assembly+'" name="'+xmlEscape(title)+'" type="model"><components>'+comps+'</components></object></resources><build><item objectid="'+assembly+'" transform="1 0 0 0 1 0 0 0 1 '+num(planar.width/2)+' '+num(planar.height/2)+' 0"/></build></model>';
+ const tag=(key,value)=>'<metadata key="'+key+'" value="'+xmlEscape(value)+'"/>';
+ // Creality Print / Orca / Bambu-style volume metadata: exactly one physical filament slot per part.
+ const settings='<?xml version="1.0" encoding="UTF-8"?><config><object id="'+assembly+'">'+tag('name',title)+tag('extruder',1)+parts.map((p,i)=>'<part id="'+(i+2)+'" subtype="normal_part">'+tag('name',p.label+' — Filament '+p.slot)+tag('extruder',p.slot)+tag('matrix','1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1')+'<mesh_stat face_count="'+p.mesh.faces.length+'" edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/></part>').join('')+'</object></config>';
+ // Store only the palette, not printer profiles, temperatures, nozzle size or process settings.
+ const project=JSON.stringify({filament_colour:parts.map(p=>p.color.toUpperCase())},null,2);
+ const zip=await zipFiles([
+  {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/><Default Extension="config" ContentType="application/octet-stream"/></Types>'},
   {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel" Target="/3D/3dmodel.model"/></Relationships>'},
-  {name:'3D/3dmodel.model',data:model}
+  {name:'3D/3dmodel.model',data:model},
+  {name:'Metadata/model_settings.config',data:settings},
+  {name:'Metadata/project_settings.config',data:project}
  ]);
-}
-export async function exportSTLParts(parts,w,h){
- const entries=parts.map((p,i)=>({name:('0'+(i+1)).slice(-2)+'-'+p.label.replace(/ /g,'-')+'-'+p.color.slice(1)+'.stl',data:binarySTL(meshFromMask(p.mask,w,h,p.depth,p.z))}));
- entries.push({name:'README.txt',data:'JET Keychain Studio | mm\nImport all STL files together as a single object with multiple parts, preserving each original coordinate. Assign matching filament slots by color in your slicer. Do not auto-arrange individual parts. Slice and inspect before printing.\n'});
- return zipFiles(entries);
+ return new Blob([zip],{type:'model/3mf'});
 }
