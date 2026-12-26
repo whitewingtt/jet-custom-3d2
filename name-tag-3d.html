@@ -56,10 +56,10 @@
       border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
       font-family: inherit; font-size: 0.92rem;
     }
-    .pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .pill-btn {
-      padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 0.82rem; cursor: pointer;
+      padding: 9px 8px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 0.8rem; cursor: pointer;
     }
     .pill-btn.active { border-color: var(--accent); background: rgba(249,115,22,0.16); color: #fdba74; font-weight: 700; }
     .font-lock-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 0.78rem; color: var(--muted); }
@@ -117,7 +117,7 @@
   <main class="container layout">
     <section class="panel">
       <h1>พิมพ์ชื่อ สร้างพวงกุญแจ 3D</h1>
-      <p class="sub">ฐานเว้ารับกับฟอนต์หนังสือ + ห่วงเชื่อมชิ้นเดียว + อัปโหลดฟอนต์ .ttf/.otf ได้</p>
+      <p class="sub">เลือกดีไซน์ + ห่วงซ้าย/ขวา/บน/ล่าง + ส่งออก 3MF แยกสีอัตโนมัติสำหรับ Slicer</p>
 
       <div class="field">
         <label for="name-input">ชื่อที่ต้องการทำ (A–Z, a–z, 0–9, ขีด)</label>
@@ -125,20 +125,30 @@
       </div>
 
       <div class="field">
-        <label>สไตล์ดีไซน์ (ล็อกฟอนต์เฉพาะแต่ละแบบ)</label>
+        <label>เลือกดีไซน์</label>
         <div class="pills" id="style-pills">
-          <button type="button" class="pill-btn active" data-style="charm">Charm contour</button>
-          <button type="button" class="pill-btn" data-style="tag">Name tag</button>
+          <button type="button" class="pill-btn active" data-style="tag">Name tag</button>
           <button type="button" class="pill-btn" data-style="capsule">Capsule plate</button>
           <button type="button" class="pill-btn" data-style="frame">Clicker frame</button>
         </div>
       </div>
 
       <div class="field">
-        <label for="font-select">ฟอนต์ที่ใช้ (กรณีต้องการเปลี่ยน/แก้ปัญหาฟอนต์)</label>
+        <label for="ring-select">ห่วงพวงกุญแจ</label>
+        <select id="ring-select" class="select">
+          <option value="left" selected>ซ้าย (เชื่อมฐาน)</option>
+          <option value="right">ขวา (เชื่อมฐาน)</option>
+          <option value="top">บน (เชื่อมฐาน)</option>
+          <option value="bottom">ล่าง (เชื่อมฐาน)</option>
+          <option value="none">ไม่เจาะห่วง</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="font-select">ฟอนต์ที่ใช้</label>
         <select id="font-select" class="select">
-          <option value="preset-optimer">Optimer Bold (ล็อกสำหรับ Charm/Capsule)</option>
           <option value="preset-bold">Helvetiker Bold (ล็อกสำหรับ Tag/Frame)</option>
+          <option value="preset-optimer">Optimer Bold (ล็อกสำหรับ Capsule)</option>
           <option value="custom-file">ไฟล์ฟอนต์ที่อัปโหลดเอง (.ttf/.otf)</option>
         </select>
         <div class="font-lock-row">
@@ -148,16 +158,6 @@
             <input id="font-file-input" type="file" accept=".ttf,.otf,.woff" style="display:none;" />
           </label>
         </div>
-      </div>
-
-      <div class="field" id="charm-field">
-        <label for="charm-select">ตัวตกแต่งปลายชื่อ</label>
-        <select id="charm-select" class="select">
-          <option value="none" selected>ไม่มีตัวตกแต่ง</option>
-          <option value="heart">หัวใจ</option>
-          <option value="star">ดาว</option>
-          <option value="flower">ดอกไม้</option>
-        </select>
       </div>
 
       <div class="field">
@@ -171,43 +171,30 @@
       </div>
 
       <div class="field">
-        <div class="range-row"><span>ความกว้างขอบฐานเว้ารับฟอนต์</span><strong id="pad-val">5.0 mm</strong></div>
-        <input id="pad-range" type="range" min="2.5" max="9" step="0.5" value="5.0" />
-      </div>
-
-      <div class="field">
-        <label>สีฐาน / โครง (สต็อกร้าน)</label>
+        <label>สีฐาน / ห่วง (สต็อกร้าน)</label>
         <div class="swatch-grid" id="base-swatches"></div>
       </div>
 
       <div class="field">
-        <label>สีตัวอักษร / ชาร์ม (สต็อกร้าน)</label>
+        <label>สีตัวอักษร (สต็อกร้าน)</label>
         <div class="swatch-grid" id="text-swatches"></div>
       </div>
 
-      <div class="field">
-        <label for="ring-select">ห่วงพวงกุญแจ</label>
-        <select id="ring-select" class="select">
-          <option value="left" selected>ห่วงฝั่งซ้าย (เชื่อมฐาน)</option>
-          <option value="top">ห่วงด้านบน</option>
-          <option value="none">ไม่เจาะห่วง</option>
-        </select>
-      </div>
-
       <div class="actions">
-        <button id="export-stl-btn" class="btn btn-primary" type="button">ดาวน์โหลด STL 3D (มีตัวอักษรจริง)</button>
+        <button id="export-3mf-btn" class="btn btn-primary" type="button">ดาวน์โหลด 3MF แยกสี (แนะนำสำหรับ Slicer)</button>
+        <button id="export-stl-btn" class="btn btn-ghost" type="button">ดาวน์โหลด STL แยก 2 ไฟล์ (ฐาน + ตัวอักษร)</button>
         <button id="copy-brief-btn" class="btn btn-ghost" type="button">คัดลอกบรีฟส่งเพจ JET Custom 3D</button>
       </div>
       <div class="feedback" id="feedback"></div>
       <div class="note">
-        โหมด <strong>Charm contour</strong> ทำฐานหลังเว้ารับตามรูปทรงตัวอักษรและเชื่อมห่วงเป็นชิ้นเดียว ไม่ต้องพึ่งตัวอักษรเชื่อมกันเองก่อนส่งพิมพ์
+        ไฟล์ <strong>.3mf</strong> แยกชิ้นส่วน <code>Base_and_Ring</code> กับ <code>Text_Relief</code> พร้อมสี/วัสดุแยกกันในไฟล์เดียว เปิดใน Slicer แล้วสีแยกให้ทันที
       </div>
     </section>
 
     <section class="viewer-card">
       <div class="viewer-top">
         <div>
-          <strong id="preview-title">Adisak — charm</strong>
+          <strong id="preview-title">Adisak — tag</strong>
           <div style="font-size:0.8rem;color:var(--muted);">ลากหมุน 360° • เลื่อนล้อซูม • คลิกขวาเลื่อน</div>
         </div>
         <button id="reset-view" class="btn btn-ghost" type="button" style="padding:6px 12px;font-size:0.82rem;">รีเซ็ตมุมมอง</button>
@@ -225,6 +212,7 @@
     import { FontLoader } from "three/addons/loaders/FontLoader.js";
     import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
     import { STLExporter } from "three/addons/exporters/STLExporter.js";
+    import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
     const STOCK_COLORS = [
       { id: "obsidian", name: "ดำ (Obsidian Black)", hex: "#1f242d" },
@@ -238,7 +226,6 @@
     ];
 
     const STYLE_FONT_LOCK = {
-      charm: "preset-optimer",
       tag: "preset-bold",
       capsule: "preset-optimer",
       frame: "preset-bold"
@@ -249,9 +236,9 @@
       "preset-optimer": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/fonts/optimer_bold.typeface.json"
     };
 
-    let baseStock = STOCK_COLORS[4];
-    let textStock = STOCK_COLORS[2];
-    let styleMode = "charm";
+    let baseStock = STOCK_COLORS[2];
+    let textStock = STOCK_COLORS[1];
+    let styleMode = "tag";
     let userOverrodeFont = false;
     let customOpentypeFont = null;
     const loadedFonts = {};
@@ -261,12 +248,16 @@
     const fontSelect = document.getElementById("font-select");
     const fontFileInput = document.getElementById("font-file-input");
     const lockStatus = document.getElementById("lock-status");
-    const charmSelect = document.getElementById("charm-select");
     const thickRange = document.getElementById("thick-range");
     const reliefRange = document.getElementById("relief-range");
-    const padRange = document.getElementById("pad-range");
     const ringSelect = document.getElementById("ring-select");
     const feedback = document.getElementById("feedback");
+
+    const baseGroup = new THREE.Group();
+    const textGroup = new THREE.Group();
+    const modelGroup = new THREE.Group();
+    modelGroup.add(baseGroup);
+    modelGroup.add(textGroup);
 
     function renderSwatches(containerId, currentId, onPick) {
       const wrap = document.getElementById(containerId);
@@ -306,8 +297,6 @@
     const rimLight = new THREE.DirectionalLight(0xf97316, 0.7);
     rimLight.position.set(-60, -40, 40);
     scene.add(rimLight);
-
-    const modelGroup = new THREE.Group();
     scene.add(modelGroup);
 
     const fontLoader = new FontLoader();
@@ -319,9 +308,7 @@
           rebuildModel();
         },
         undefined,
-        () => {
-          rebuildModel();
-        }
+        () => rebuildModel()
       );
     });
 
@@ -338,34 +325,6 @@
       s.quadraticCurveTo(x, y + h, x, y + h - rad);
       s.lineTo(x, y + rad);
       s.quadraticCurveTo(x, y, x + rad, y);
-      return s;
-    }
-
-    function charmShape(type, size = 10.5) {
-      const s = new THREE.Shape();
-      if (type === "star") {
-        for (let i = 0; i < 10; i++) {
-          const r = i % 2 === 0 ? size : size * 0.45;
-          const a = (i * Math.PI) / 5 - Math.PI / 2;
-          const x = Math.cos(a) * r, y = Math.sin(a) * r;
-          if (i === 0) s.moveTo(x, y); else s.lineTo(x, y);
-        }
-        s.closePath();
-      } else if (type === "heart") {
-        s.moveTo(0, -size * 0.75);
-        s.bezierCurveTo(size * 1.15, -size * 0.1, size * 0.95, size * 0.95, 0, size * 0.35);
-        s.bezierCurveTo(-size * 0.95, size * 0.95, -size * 1.15, -size * 0.1, 0, -size * 0.75);
-      } else if (type === "flower") {
-        const petals = 5;
-        const steps = 120;
-        for (let i = 0; i <= steps; i++) {
-          const a = (i / steps) * Math.PI * 2;
-          const r = size * (0.48 + 0.42 * Math.cos(petals * a));
-          const x = Math.cos(a) * r, y = Math.sin(a) * r;
-          if (i === 0) s.moveTo(x, y); else s.lineTo(x, y);
-        }
-        s.closePath();
-      }
       return s;
     }
 
@@ -405,69 +364,68 @@
       }
     }
 
-    // สร้างฐานพื้นหลังเว้ารับกับตัวอักษรโดยเรียงแคปซูล/แผ่นรองตามแนวยาวของข้อความและเชื่อมเข้าด้วยกัน
-    function buildContourBackingGroup(textWidth, textHeight, pad, thick, baseMat) {
-      const group = new THREE.Group();
-      const segCount = Math.max(5, Math.ceil(textWidth / 9));
-      const step = textWidth / segCount;
-      const radius = Math.max(6, textHeight * 0.56 + pad * 0.55);
-
-      for (let i = 0; i <= segCount; i++) {
-        const x = -textWidth / 2 + i * step;
-        const waveY = Math.sin((i / segCount) * Math.PI * 2) * (textHeight * 0.08);
-        const cylGeo = new THREE.CylinderGeometry(radius, radius, thick, 24);
-        cylGeo.rotateX(Math.PI / 2);
-        const mesh = new THREE.Mesh(cylGeo, baseMat);
-        mesh.position.set(x, waveY, thick / 2);
-        group.add(mesh);
+    function clearGroup(grp) {
+      while (grp.children.length) {
+        const child = grp.children.pop();
+        if (child.geometry) child.geometry.dispose();
+        if (child.material) child.material.dispose();
       }
-      return group;
     }
 
     function rebuildModel() {
       const rawName = (nameInput.value || "Adisak").trim().slice(0, 14) || "Adisak";
       const thick = Number(thickRange.value) || 4;
       const relief = Number(reliefRange.value) || 3;
-      const pad = Number(padRange.value) || 5;
       const ring = ringSelect.value;
-      const charmType = charmSelect.value;
       const activeFontKey = userOverrodeFont ? fontSelect.value : STYLE_FONT_LOCK[styleMode];
 
-      document.getElementById("charm-field").style.display = styleMode === "charm" ? "block" : "none";
       document.getElementById("thick-val").textContent = thick + " mm";
       document.getElementById("relief-val").textContent = relief + " mm";
-      document.getElementById("pad-val").textContent = pad.toFixed(1) + " mm";
-      document.getElementById("preview-title").textContent =
-        styleMode === "charm" && charmType !== "none" ? `${rawName} — charm (${charmType})` : `${rawName} — ${styleMode}`;
+      document.getElementById("preview-title").textContent = `${rawName} — ${styleMode}`;
       lockStatus.textContent = userOverrodeFont
         ? "โหมด: เลือกฟอนต์เอง (ปลดล็อก)"
         : `โหมด: ล็อกฟอนต์ตามดีไซน์ (${activeFontKey})`;
 
-      while (modelGroup.children.length) {
-        const child = modelGroup.children.pop();
-        if (child.geometry) child.geometry.dispose();
-        if (child.material) child.material.dispose();
-      }
+      clearGroup(baseGroup);
+      clearGroup(textGroup);
 
       const baseMat = new THREE.MeshStandardMaterial({ color: baseStock.hex, roughness: 0.44, metalness: 0.08 });
       const textMat = new THREE.MeshStandardMaterial({ color: textStock.hex, roughness: 0.34, metalness: 0.1 });
 
+      const textWidthEst = Math.max(44, rawName.length * 10.5);
+      const plateW = textWidthEst + 18;
+      const plateH = styleMode === "frame" ? 34 : 26;
+      const radius = styleMode === "capsule" ? plateH / 2 : 7;
+
+      const baseGeo = new THREE.ExtrudeGeometry(roundedRectShape(plateW, plateH, radius), {
+        depth: thick, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.6, bevelThickness: 0.6
+      });
+      baseGroup.add(new THREE.Mesh(baseGeo, baseMat));
+
+      if (ring !== "none") {
+        const rm = new THREE.Mesh(makeRingGeo(thick), baseMat);
+        if (ring === "left") rm.position.set(-plateW / 2 - 5.5, 0, 0);
+        else if (ring === "right") rm.position.set(plateW / 2 + 5.5, 0, 0);
+        else if (ring === "top") rm.position.set(0, plateH / 2 + 5.5, 0);
+        else if (ring === "bottom") rm.position.set(0, -plateH / 2 - 5.5, 0);
+        baseGroup.add(rm);
+      }
+
       let tGeo = null;
       if (activeFontKey === "custom-file" && customOpentypeFont) {
-        const shapes = buildOpentypeShapesFromFont(customOpentypeFont, rawName, 15);
+        const shapes = buildOpentypeShapesFromFont(customOpentypeFont, rawName, 14);
         if (shapes) {
           tGeo = new THREE.ExtrudeGeometry(shapes, {
             depth: relief, bevelEnabled: true, bevelThickness: 0.35, bevelSize: 0.25, bevelSegments: 2
           });
         }
       }
-
       if (!tGeo) {
-        const f = loadedFonts[activeFontKey] || loadedFonts["preset-optimer"] || loadedFonts["preset-bold"];
+        const f = loadedFonts[activeFontKey] || loadedFonts["preset-bold"] || loadedFonts["preset-optimer"];
         if (f) {
           tGeo = new TextGeometry(rawName, {
             font: f,
-            size: 13.5,
+            size: 13,
             depth: relief,
             curveSegments: 6,
             bevelEnabled: true, bevelThickness: 0.4, bevelSize: 0.3, bevelSegments: 2
@@ -475,76 +433,180 @@
         }
       }
 
-      const textWidthEst = Math.max(44, rawName.length * 10.5);
-      const plateW = textWidthEst + pad * 3.2;
-      const plateH = styleMode === "frame" ? 34 : 26;
-
       if (tGeo) {
         tGeo.computeBoundingBox();
         const bb = tGeo.boundingBox;
-        const bw = Math.max(24, bb.max.x - bb.min.x);
-        const bh = Math.max(14, bb.max.y - bb.min.y);
         const cx = (bb.max.x + bb.min.x) / 2;
         const cy = (bb.max.y + bb.min.y) / 2;
-
         tGeo.translate(-cx, -cy, thick + 0.35);
-        const textMesh = new THREE.Mesh(tGeo, textMat);
-
-        if (styleMode === "charm") {
-          const contourBase = buildContourBackingGroup(bw, bh, pad, thick, baseMat);
-          modelGroup.add(contourBase);
-          modelGroup.add(textMesh);
-
-          const leftEdge = -bw / 2 - pad * 0.6;
-          const rightEdge = bw / 2 + pad * 0.6;
-
-          if (charmType !== "none") {
-            const cGeo = new THREE.ExtrudeGeometry(charmShape(charmType, 10), {
-              depth: thick, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.35, bevelThickness: 0.35
-            });
-            const cMesh = new THREE.Mesh(cGeo, textMat);
-            cMesh.position.set(rightEdge + 8, 0, 0);
-            modelGroup.add(cMesh);
-          }
-
-          if (ring !== "none") {
-            const bridgeGeo = new THREE.ExtrudeGeometry(roundedRectShape(12, 6.2, 2.5), {
-              depth: thick, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.3, bevelThickness: 0.3
-            });
-            const bridgeMesh = new THREE.Mesh(bridgeGeo, baseMat);
-            bridgeMesh.position.set(leftEdge - 3.5, 0, 0);
-            modelGroup.add(bridgeMesh);
-
-            const rm = new THREE.Mesh(makeRingGeo(thick), baseMat);
-            rm.position.set(leftEdge - 11.5, 0, 0);
-            modelGroup.add(rm);
-          }
-        } else {
-          const radius = styleMode === "capsule" ? plateH / 2 : 7;
-          const baseGeo = new THREE.ExtrudeGeometry(roundedRectShape(plateW, plateH, radius), {
-            depth: thick, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.6, bevelThickness: 0.6
-          });
-          modelGroup.add(new THREE.Mesh(baseGeo, baseMat));
-          modelGroup.add(textMesh);
-
-          if (ring !== "none") {
-            const rm = new THREE.Mesh(makeRingGeo(thick), baseMat);
-            if (ring === "left") rm.position.set(-plateW / 2 - 5.5, 0, 0);
-            else rm.position.set(0, plateH / 2 + 5.5, 0);
-            modelGroup.add(rm);
-          }
-        }
-      } else {
-        const fbGeo = new THREE.ExtrudeGeometry(roundedRectShape(plateW, plateH, 6), {
-          depth: thick, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.5, bevelThickness: 0.5
-        });
-        modelGroup.add(new THREE.Mesh(fbGeo, baseMat));
+        textGroup.add(new THREE.Mesh(tGeo, textMat));
       }
 
+      modelGroup.position.set(0, 0, 0);
       const box = new THREE.Box3().setFromObject(modelGroup);
       const center = box.getCenter(new THREE.Vector3());
       modelGroup.position.sub(center);
     }
+
+    function collectNonIndexedPositions(group) {
+      modelGroup.updateMatrixWorld(true);
+      const geoms = [];
+      group.traverse((obj) => {
+        if (!obj.isMesh || !obj.geometry) return;
+        const g = obj.geometry.clone();
+        g.applyMatrix4(obj.matrixWorld);
+        const nonIdx = g.index ? g.toNonIndexed() : g;
+        if (!nonIdx.attributes.normal) nonIdx.computeVertexNormals();
+        geoms.push(nonIdx);
+      });
+      if (!geoms.length) return null;
+      const merged = mergeGeometries(geoms, false);
+      return merged;
+    }
+
+    // Minimal CRC32 + ZIP builder (STORE mode, no external dependency) for valid .3mf archive
+    const crcTable = (() => {
+      const t = new Uint32Array(256);
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+        t[n] = c >>> 0;
+      }
+      return t;
+    })();
+    function crc32(bytes) {
+      let c = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+      return (c ^ 0xffffffff) >>> 0;
+    }
+    function buildZip(entries) {
+      const enc = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+      entries.forEach(({ name, content }) => {
+        const nameBytes = enc.encode(name);
+        const dataBytes = typeof content === "string" ? enc.encode(content) : content;
+        const crc = crc32(dataBytes);
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, dataBytes.length, true);
+        lv.setUint32(22, dataBytes.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lh.set(nameBytes, 30);
+        localParts.push(lh, dataBytes);
+
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, dataBytes.length, true);
+        cv.setUint32(24, dataBytes.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+        centralParts.push(ch);
+        offset += lh.length + dataBytes.length;
+      });
+      const centralSize = centralParts.reduce((a, b) => a + b.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      return new Blob([...localParts, ...centralParts, eocd], { type: "model/3mf" });
+    }
+
+    function geomTo3mfMeshXml(geom) {
+      const pos = geom.attributes.position;
+      const vLines = [];
+      for (let i = 0; i < pos.count; i++) {
+        vLines.push(`<vertex x="${pos.getX(i).toFixed(4)}" y="${pos.getY(i).toFixed(4)}" z="${pos.getZ(i).toFixed(4)}" />`);
+      }
+      const tLines = [];
+      for (let i = 0; i < pos.count; i += 3) {
+        tLines.push(`<triangle v1="${i}" v2="${i + 1}" v3="${i + 2}" />`);
+      }
+      return `<vertices>${vLines.join("")}</vertices><triangles>${tLines.join("")}</triangles>`;
+    }
+
+    document.getElementById("export-3mf-btn").addEventListener("click", () => {
+      const baseGeom = collectNonIndexedPositions(baseGroup);
+      const textGeom = collectNonIndexedPositions(textGroup);
+      if (!baseGeom || !textGeom) {
+        feedback.textContent = "ยังไม่มีโมเดลสำหรับส่งออก 3MF";
+        return;
+      }
+      const modelXml = `<?xml version="1.0" encoding="UTF-8"?>
+<model unit="millimeter" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:m="http://schemas.microsoft.com/3dmanufacturing/material/2015/02">
+  <resources>
+    <m:basematerials id="1">
+      <m:base name="${baseStock.name}" displaycolor="${baseStock.hex}FF" />
+      <m:base name="${textStock.name}" displaycolor="${textStock.hex}FF" />
+    </m:basematerials>
+    <object id="2" name="Base_and_Ring" type="model">
+      <mesh>${geomTo3mfMeshXml(baseGeom)}</mesh>
+    </object>
+    <object id="3" name="Text_Relief" type="model">
+      <mesh>${geomTo3mfMeshXml(textGeom)}</mesh>
+    </object>
+  </resources>
+  <build>
+    <item objectid="2" p:path="" />
+    <item objectid="3" p:path="" />
+  </build>
+</model>`;
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml" />
+  <Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-model+xml" />
+</Types>`;
+      const relsXml = `<?xml version="1.0" encoding="UTF-8"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel" />
+</Relationships>`;
+      const blob = buildZip([
+        { name: "[Content_Types].xml", content: contentTypesXml },
+        { name: "_rels/.rels", content: relsXml },
+        { name: "3D/3dmodel.model", content: modelXml }
+      ]);
+      const name = (nameInput.value || "Adisak").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-") || "adisak";
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `jet-3d-${styleMode}-${name}-multicolor.3mf`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      feedback.textContent = "ดาวน์โหลด .3MF แยกสี (Base_and_Ring + Text_Relief) เรียบร้อยแล้ว";
+    });
+
+    document.getElementById("export-stl-btn").addEventListener("click", () => {
+      const exporter = new STLExporter();
+      const name = (nameInput.value || "Adisak").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-") || "adisak";
+      const files = [
+        { grp: baseGroup, suffix: "base" },
+        { grp: textGroup, suffix: "text" }
+      ];
+      files.forEach(({ grp, suffix }, idx) => {
+        const stlString = exporter.parse(grp, { binary: false });
+        const blob = new Blob([stlString], { type: "model/stl" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `jet-3d-${styleMode}-${name}-${suffix}.stl`;
+        setTimeout(() => a.click(), idx * 250);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      });
+      feedback.textContent = "ดาวน์โหลด STL แยก 2 ไฟล์ (base + text) เรียบร้อยแล้ว";
+    });
 
     document.querySelectorAll("#style-pills .pill-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -584,7 +646,7 @@
       reader.readAsArrayBuffer(file);
     });
 
-    [nameInput, charmSelect, thickRange, reliefRange, padRange, ringSelect].forEach((el) => {
+    [nameInput, thickRange, reliefRange, ringSelect].forEach((el) => {
       el.addEventListener("input", rebuildModel);
       el.addEventListener("change", rebuildModel);
     });
@@ -595,33 +657,19 @@
       controls.update();
     });
 
-    document.getElementById("export-stl-btn").addEventListener("click", () => {
-      const exporter = new STLExporter();
-      const stlString = exporter.parse(modelGroup, { binary: false });
-      const blob = new Blob([stlString], { type: "model/stl" });
-      const url = URL.createObjectURL(blob);
-      const name = (nameInput.value || "Adisak").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-") || "adisak";
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `jet-3d-${styleMode}-${name}.stl`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      feedback.textContent = "ดาวน์โหลดไฟล์ STL 3D เรียบร้อยแล้ว";
-    });
-
     document.getElementById("copy-brief-btn").addEventListener("click", () => {
       const summary = [
         "สั่งทำพวงกุญแจ/ป้ายชื่อ 3D — JET Custom 3D",
         "ชื่อ: " + ((nameInput.value || "Adisak").trim() || "Adisak"),
-        "สไตล์: " + styleMode + (styleMode === "charm" ? " (" + charmSelect.value + ")" : ""),
+        "สไตล์: " + styleMode,
+        "ห่วง: " + ringSelect.value,
         "ฟอนต์: " + (userOverrodeFont ? fontSelect.value : "ล็อกตามดีไซน์ (" + STYLE_FONT_LOCK[styleMode] + ")"),
         "ความหนาฐาน: " + thickRange.value + " mm",
         "ความนูน: " + reliefRange.value + " mm",
-        "ขอบฐานเว้า: " + padRange.value + " mm",
-        "ห่วง: " + ringSelect.value,
-        "สีฐาน: " + baseStock.name,
-        "สีตัวอักษร/ชาร์ม: " + textStock.name
-      ].join("\n");
+        "สีฐาน/ห่วง: " + baseStock.name,
+        "สีตัวอักษร: " + textStock.name
+      ].join("
+");
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(summary).then(() => {
           feedback.textContent = "คัดลอกบรีฟเรียบร้อยแล้ว";
