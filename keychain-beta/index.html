@@ -4,12 +4,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="ออกแบบพวงกุญแจชื่อแบบ 3D ด้วยตัวเอง พิมพ์ชื่อหรือวาดลายมือ แล้วส่งออก 3MF หลายสี">
 <title>JET Keychain Studio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=7">
 </head>
 <body data-mode="type" data-tool="name">
 <header class="header">
  <a class="brand" href="https://whitewingtt.github.io/jet-custom-3d2/" id="homeLink"><div class="brand-mark">J3D</div><div><strong>JET Custom 3D</strong><span class="brand-studio"> / KEYCHAIN STUDIO</span></div></a>
- <div class="header-actions"><a class="quiet home" href="https://whitewingtt.github.io/jet-custom-3d2/">กลับหน้าหลัก</a><button class="quiet" id="resetAll">เริ่มใหม่</button></div>
+ <div class="header-actions"><a class="quiet home" href="https://whitewingtt.github.io/jet-custom-3d2/">กลับหน้าหลัก</a><button class="quiet receipt-history-btn" id="receiptHistoryBtn">รหัสออเดอร์</button><button class="quiet" id="resetAll">เริ่มใหม่</button></div>
 </header>
 <main>
  <div class="intro"><div><h1>ออกแบบพวงกุญแจของคุณ</h1><p>สร้างชื่อในแบบของคุณ แล้วเปลี่ยนเป็นชิ้นงานพร้อมทดลองพิมพ์ 3D</p></div><span class="project-tag">BETA</span></div>
@@ -122,6 +122,24 @@
  <p id="orderFeedback" role="status" aria-live="polite"></p>
  <div class="order-actions"><button type="button" id="orderCancel" class="secondary">ยกเลิก</button><button type="submit" id="orderConfirm" class="order-btn">ยืนยันส่งแบบให้ร้าน</button></div>
 </form></dialog>
-<script type="module" src="app.mjs?v=6"></script>
+<dialog id="successDialog" class="receipt-dialog" aria-labelledby="successTitle">
+ <div class="receipt-success-mark" aria-hidden="true">✓</div>
+ <h2 id="successTitle">สั่งทำสำเร็จแล้ว!</h2>
+ <p id="successSummary"></p>
+ <div class="receipt-code-box"><span>รหัสออเดอร์ของคุณ</span><strong id="successCode" class="receipt-code" tabindex="0"></strong><button id="copyReceipt" type="button" class="secondary receipt-copy">คัดลอกรหัสออเดอร์</button></div>
+ <p class="receipt-instruction">ส่งรหัสนี้ให้ร้านทางแชตเพจ JET Custom 3D เพื่อให้ร้านตรวจสอบชิ้นงานและแจ้งราคา</p>
+ <p id="receiptFeedback" role="status" aria-live="polite"></p>
+ <a class="receipt-fb" href="https://www.facebook.com/JETCustom3D/" target="_blank" rel="noopener noreferrer">เปิดแชตเพจ Facebook</a>
+ <button id="finishOrder" class="order-btn" type="button" autofocus>ตกลง · สร้างชิ้นใหม่</button>
+ <p class="receipt-foot">ส่งคำขอแล้ว ยังไม่ใช่การชำระเงิน</p>
+</dialog>
+<dialog id="receiptHistoryDialog" class="receipt-dialog history-dialog" aria-labelledby="historyTitle">
+ <div class="order-head"><div><h2 id="historyTitle">รหัสออเดอร์ของฉัน</h2><p>รหัสที่ส่งจากเบราว์เซอร์นี้ (ไม่ต้องล็อกอิน)</p></div><button id="historyClose" class="icon-button" type="button" aria-label="ปิด">×</button></div>
+ <div id="receiptList"></div>
+ <p id="historyFeedback" role="status" aria-live="polite"></p>
+ <p class="receipt-foot">ข้อมูลเก็บบนอุปกรณ์นี้เท่านั้น อาจหายหากล้างข้อมูลเบราว์เซอร์</p>
+ <button class="secondary" id="historyDone" type="button">ปิด</button>
+</dialog>
+<script type="module" src="app.mjs?v=7"></script>
 </body>
 </html>

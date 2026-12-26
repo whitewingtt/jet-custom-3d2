@@ -324,8 +324,35 @@ orderForm.addEventListener('submit',async e=>{
   const body=new FormData();body.append('meta',JSON.stringify(meta));body.append('website',String(fd.get('website')||''));body.append('model',blob,name+'.3mf');body.append('design',new Blob([JSON.stringify(data)],{type:'application/json'}),'design.json');body.append('preview',png,'preview.png');
   const response=await fetch(ORDER_API,{method:'POST',body,mode:'cors'}),result=await response.json();
   if(!response.ok||!result.ok)throw Error(result.error||'ส่งแบบไม่สำเร็จ');
-  setText('orderFeedback','ส่งแบบสำเร็จ ✓\nเลขออเดอร์: '+result.orderId+'\nร้านจะติดต่อกลับตามช่องทางที่ระบุ');setText('exportStatus','ส่งแบบให้ร้านแล้ว · '+result.orderId);
-  orderSnapshot=null;$('orderConfirm').textContent='ส่งสำเร็จ';$('orderCancel').textContent='ปิด';
+  const receipt={code:result.orderCode||result.orderId,at:new Date().toISOString(),item:data.mode==='type'?data.name:'ลายมือ',quantity:meta.quantity};
+  rememberReceipt(receipt);orderSnapshot=null;orderDialog.close();showReceipt(receipt);
  }catch(err){console.error(err);setText('orderFeedback','ส่งแบบไม่สำเร็จ: '+(err.message||'กรุณาตรวจสอบอินเทอร์เน็ต')+' — ลองอีกครั้งได้');$('orderConfirm').disabled=false;}
  finally{orderSending=false;$('orderCancel').disabled=false;$('orderClose').disabled=false;}
 });
+
+// A guest receipt contains only the reference, design label and date, never contact information.
+const receiptStorageKey='jet3d-order-receipts-v1',successDialog=$('successDialog'),historyDialog=$('receiptHistoryDialog');
+let receipts=[],currentReceipt=null;
+try{const stored=JSON.parse(localStorage.getItem(receiptStorageKey)||'[]');if(Array.isArray(stored))receipts=stored.filter(x=>x&&typeof x.code==='string'&&typeof x.at==='string').slice(0,20);}catch{}
+function rememberReceipt(r){receipts=[r,...receipts.filter(x=>x.code!==r.code)].slice(0,20);try{localStorage.setItem(receiptStorageKey,JSON.stringify(receipts))}catch{}}
+async function copyOrderCode(code,status,element){
+ try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(code);status.textContent='คัดลอกรหัสแล้ว ✓ นำไปวางในแชตเพจได้เลย';return;}catch{}
+ try{const range=document.createRange();range.selectNodeContents(element);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);if(document.execCommand('copy')){sel.removeAllRanges();status.textContent='คัดลอกรหัสแล้ว ✓';return;}}catch{}
+ status.textContent='แตะค้างที่รหัสแล้วเลือกคัดลอก';
+}
+function showReceipt(r){currentReceipt=r;setText('successCode',r.code);setText('successSummary',r.item+' · '+r.quantity+' ชิ้น · ร้านได้รับไฟล์แล้ว');setText('receiptFeedback','');successDialog.showModal();}
+$('copyReceipt').onclick=()=>{if(currentReceipt)copyOrderCode(currentReceipt.code,$('receiptFeedback'),$('successCode'))};
+function finishReceipt(){
+ successDialog.close();currentReceipt=null;orderForm.reset();
+ $('resetAll').click();$('name').value='';queue();window.scrollTo({top:0,behavior:'auto'});$('name').blur();
+}
+$('finishOrder').onclick=finishReceipt;
+successDialog.addEventListener('cancel',e=>{e.preventDefault();finishReceipt()});
+function showReceiptHistory(){
+ const list=$('receiptList');list.replaceChildren();setText('historyFeedback','');
+ if(!receipts.length){const p=document.createElement('p');p.className='receipt-foot';p.textContent='ยังไม่มีออเดอร์จากเบราว์เซอร์นี้';list.append(p);}
+ for(const r of receipts){const row=document.createElement('div');row.className='receipt-row';const details=document.createElement('div'),code=document.createElement('strong');code.className='receipt-code';code.textContent=r.code;const des=document.createElement('small');des.textContent=String(r.item||'ชิ้นงาน')+' · '+(r.quantity||1)+' ชิ้น · '+new Date(r.at).toLocaleDateString('th-TH');details.append(code,des);const copy=document.createElement('button');copy.className='secondary receipt-copy';copy.type='button';copy.textContent='คัดลอก';copy.onclick=()=>copyOrderCode(r.code,$('historyFeedback'),code);row.append(details,copy);list.append(row)}
+ historyDialog.showModal();
+}
+$('receiptHistoryBtn').onclick=showReceiptHistory;
+$('historyClose').onclick=$('historyDone').onclick=()=>historyDialog.close();
