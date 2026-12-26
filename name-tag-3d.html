@@ -622,7 +622,7 @@
         "ขอบบับเบิล: " + bubblePadRange.value + " mm | ฐาน: " + thickRange.value + " mm | ตัวอักษร: " + reliefRange.value + " mm",
         "สีฐาน/ห่วง: " + baseStock.name,
         "สีตัวอักษร: " + textStock.name
-      ].join("
+      ].join("\n");
 ");
       navigator.clipboard?.writeText(summary).then(() => { feedback.textContent = "คัดลอกบรีฟเรียบร้อยแล้ว"; }).catch(() => { feedback.textContent = summary; });
     });
