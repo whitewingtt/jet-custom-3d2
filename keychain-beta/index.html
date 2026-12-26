@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="ออกแบบพวงกุญแจชื่อแบบ 3D ด้วยตัวเอง พิมพ์ชื่อหรือวาดลายมือ แล้วส่งออก 3MF หลายสี">
 <title>JET Keychain Studio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=5.3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=6">
 </head>
 <body data-mode="type" data-tool="name">
 <header class="header">
@@ -60,6 +60,7 @@
     <div class="panel-title drawing-header"><h2>พื้นที่วาดลายมือ</h2><div class="draw-history" aria-label="ประวัติการวาด">
      <button id="undo" class="icon-button" type="button" title="ย้อนกลับ (Undo)" aria-label="ย้อนกลับ (Undo)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a5 5 0 1 1 0 10h-2"/></svg></button>
      <button id="redo" class="icon-button" type="button" title="ทำซ้ำ (Redo)" aria-label="ทำซ้ำ (Redo)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5m5 5H10a5 5 0 1 0 0 10h2"/></svg></button>
+     <button id="expandDraw" class="icon-button expand-draw" type="button" aria-expanded="false" title="ขยายพื้นที่วาด" aria-label="ขยายพื้นที่วาด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>เต็มจอ</span></button>
     </div></div>
     <div class="draw-surface"><canvas id="drawCanvas" width="800" height="340" aria-label="พื้นที่วาดชื่อ"></canvas></div>
     <div class="drawing-foot">วาดให้ตัวอักษรใกล้กัน เพื่อให้จุดเชื่อมดูเป็นธรรมชาติ</div>
@@ -100,6 +101,7 @@
    <div class="summary-actions">
    <button class="generate" id="generate">Generate 3D <span>สร้างโมเดล</span></button>
    <button class="download primary-download" id="download3mf" disabled>ดาวน์โหลด 3MF หลายสี</button>
+   <button class="order-btn" id="orderBtn" disabled>สั่งทำ</button>
    </div>
    <button class="download secondary" id="saveDesign" disabled>บันทึกข้อมูลแบบ (JSON)</button>
    <p class="notice" id="exportStatus" aria-live="polite">กด Generate 3D เพื่อยืนยันแบบและเปิดปุ่มดาวน์โหลด</p>
@@ -109,6 +111,17 @@
   </aside>
  </div>
 </main><footer>JET Custom 3D · Keychain Designer</footer>
-<script type="module" src="app.mjs?v=5"></script>
+<dialog id="orderDialog" aria-labelledby="orderTitle"><form id="orderForm">
+ <div class="order-head"><div><h2 id="orderTitle">ส่งแบบสั่งทำ</h2><p id="orderSummary"></p></div><button type="button" id="orderClose" class="icon-button" aria-label="ปิด">×</button></div>
+ <label>ชื่อผู้สั่ง<input name="customer" required maxlength="80" autocomplete="name" placeholder="ชื่อของคุณ"></label>
+ <label>ช่องทางติดต่อ<input name="contact" required maxlength="120" placeholder="เบอร์โทร / LINE / อีเมล"></label>
+ <label>จำนวนชิ้น<input name="quantity" type="number" required min="1" max="100" value="1"></label>
+ <label>รายละเอียดเพิ่มเติม (ไม่บังคับ)<textarea name="note" rows="2" maxlength="500" placeholder="ระบุรายละเอียดหรือสีเพิ่มเติม"></textarea></label>
+ <input name="website" tabindex="-1" autocomplete="off" hidden>
+ <p class="order-note">ร้านจะได้รับไฟล์ 3MF และข้อมูลแบบเพื่อประเมินและติดต่อกลับ การส่งแบบยังไม่ใช่การชำระเงินหรือเริ่มพิมพ์</p>
+ <p id="orderFeedback" role="status" aria-live="polite"></p>
+ <div class="order-actions"><button type="button" id="orderCancel" class="secondary">ยกเลิก</button><button type="submit" id="orderConfirm" class="order-btn">ยืนยันส่งแบบให้ร้าน</button></div>
+</form></dialog>
+<script type="module" src="app.mjs?v=6"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
-import {PPM,components,connect,repair,ring,crop,bounds,disk} from './geometry.mjs?v=5';
+import {PPM} from './geometry.mjs?v=5';
 import {bandIndex,makeParts,export3MF} from './export.mjs?v=5';
-import {smoothMesh} from './smooth.mjs?v=5';
+import {paintStroke,strokeBounds,computeModel} from './model.mjs?v=6';
 const $=id=>document.getElementById(id);
 const defaults={name:'NARIN',font:'Mont',spacing:-10,zig:15,width:65,depth:3.5,bridge:2.4,hole:5,pen:18};
 const colors=[['Orange','#f97316'],['Ivory','#f4f2e9'],['Charcoal','#303642'],['Coral','#ef7674'],['Lavender','#a597ed'],['Mint','#72c5ad'],['Blue','#5d92e4'],['Pink','#edabd0']];
@@ -9,7 +9,7 @@ let printPalette=[...defaultPalette],colorCount=2,activeSlot=0,exporting=false;
 const palette=()=>printPalette.slice(0,colorCount);
 const topHeight=()=>Math.max(.2,Math.min(num('topHeight'),num('depth')-.8));
 const slotLabel=i=>colorCount===1?'ทั้งชิ้น':i===0?'ฐาน':colorCount===2?'ด้านบน':colorCount===3?['','ซ้าย','ขวา'][i]:['','ซ้าย','กลาง','ขวา'][i];
-let mode='type',layout='straight',ringSide='left',strokes=[],current=null,drawingUndo=[],drawingRedo=[],mesh=null,modelMask=null,generated=false,revision=0,timeout,latestData=null,building=false;
+let mode='type',layout='straight',ringSide='left',strokes=[],current=null,drawingUndo=[],drawingRedo=[],mesh=null,generated=false,revision=0,timeout,latestData=null,building=false;
 const num=id=>+$(id).value, cleanName=()=>$('name').value.replace(/[^a-zA-Z0-9 '\-]/g,'').trim();
 const setText=(id,value)=>$(id).textContent=value;
 const hide=(id,value)=>$(id).classList.toggle('hidden',value);
@@ -23,9 +23,31 @@ function syncControls(){
  hide('zigField',layout!=='zigzag');hide('holeField',ringSide==='none');
  $('undo').disabled=!drawingUndo.length;$('redo').disabled=!drawingRedo.length;$('clearDraw').disabled=!strokes.length;
 }
-function setExportEnabled(yes){generated=yes;for(const id of ['download3mf','saveDesign'])$(id).disabled=!yes||exporting;}
+function setExportEnabled(yes){generated=yes;for(const id of ['download3mf','saveDesign','orderBtn'])$(id).disabled=!yes||exporting;}
 function markDirty(){setExportEnabled(false);setText('exportStatus','กด Generate 3D เพื่อยืนยันแบบและเปิดปุ่มดาวน์โหลด');}
-function queue(){revision++;syncControls();markDirty();$('generate').disabled=true;setText('previewStatus','กำลังอัปเดต');clearTimeout(timeout);const v=revision;timeout=setTimeout(()=>build(v,false),150);}
+
+let worker=null,pending=null,workerDisabled=false;
+function cancelModelJob(){
+ if(pending){const job=pending;pending=null;worker?.terminate();worker=null;job.reject(new Error('cancelled'));}
+}
+function queue(){revision++;cancelModelJob();syncControls();markDirty();$('generate').disabled=mode==='draw'?!strokes.length:!cleanName();setText('previewStatus','กำลังอัปเดต');clearTimeout(timeout);const v=revision;timeout=setTimeout(()=>build(v,false),mode==='draw'?850:260);}
+async function computeAsync(source,snapshot,v){
+ if(!workerDisabled&&typeof Worker!=='undefined'&&typeof OffscreenCanvas!=='undefined'&&typeof createImageBitmap==='function'){
+  let bitmap=null;
+  try{
+   if(source)bitmap=await createImageBitmap(source);
+   if(v!==revision){bitmap?.close();throw Error('cancelled');}
+   if(!worker)worker=new Worker(new URL('./model-worker.mjs?v=6',import.meta.url),{type:'module'});
+   return await new Promise((resolve,reject)=>{
+    pending={reject};worker.onmessage=({data})=>{pending=null;data.error?reject(Error(data.error)):resolve(data.result);};
+    worker.onerror=()=>{pending=null;worker?.terminate();worker=null;workerDisabled=true;reject(Error('worker unavailable'));};
+    worker.postMessage({snapshot,bitmap},bitmap?[bitmap]:[]);
+   });
+  }catch(e){if(v!==revision||e.message==='cancelled')throw e;bitmap?.close();if(!workerDisabled&&worker)throw e;workerDisabled=true;}
+ }
+ await new Promise(r=>setTimeout(r,0));if(v!==revision)throw Error('cancelled');return computeModel(source,snapshot,canvasOf);
+}
+
 const mobileToolButtons=[...document.querySelectorAll('[data-mobile-tool]')];
 function selectMobileTool(tool){
  document.body.dataset.tool=tool;
@@ -33,8 +55,8 @@ function selectMobileTool(tool){
 }
 for(const b of mobileToolButtons)b.onclick=()=>selectMobileTool(b.dataset.mobileTool);
 function switchMode(newMode){
- mode=newMode;document.body.dataset.mode=mode;$('mobileNameTab').textContent=mode==='type'?'ชื่อ':'วาด';selectMobileTool('name');document.querySelectorAll('.tab').forEach(b=>{b.classList.toggle('active',b.dataset.mode===mode);b.setAttribute('aria-selected',String(b.dataset.mode===mode));});
- hide('typeControls',mode!=='type');hide('drawControls',mode!=='draw');hide('drawingPanel',mode!=='draw');redraw();queue();
+ if(newMode!=='draw')setDrawExpanded(false);mode=newMode;document.body.dataset.mode=mode;$('mobileNameTab').textContent=mode==='type'?'ชื่อ':'วาด';selectMobileTool('name');document.querySelectorAll('.tab').forEach(b=>{b.classList.toggle('active',b.dataset.mode===mode);b.setAttribute('aria-selected',String(b.dataset.mode===mode));});
+ hide('typeControls',mode!=='type');hide('drawControls',mode!=='draw');hide('drawingPanel',mode!=='draw');if(mode==='draw'&&!strokes.length)empty('วาดชื่อเพื่อดูตัวอย่าง');requestAnimationFrame(()=>fitDrawView(true));queue();
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));
 document.querySelectorAll('.layout').forEach(b=>b.onclick=()=>{
@@ -63,34 +85,58 @@ for(const [name,c] of colors){const b=document.createElement('button');b.classNa
 $('customColor').addEventListener('input',()=>setColor($('customColor').value));
 $('colorCount').addEventListener('change',()=>{colorCount=+ $('colorCount').value;activeSlot=Math.min(activeSlot,colorCount-1);updateColors();});
 $('topHeight').addEventListener('input',updateColors);
-const drawCanvas=$('drawCanvas'),drawCtx=drawCanvas.getContext('2d',{willReadFrequently:true});
-function paintStroke(ctx,stroke){
- if(!stroke.points.length)return;
- const points=stroke.points;ctx.fillStyle='#152a25';ctx.strokeStyle='#152a25';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=stroke.pen;
- ctx.beginPath();ctx.arc(points[0].x,points[0].y,stroke.pen/2,0,Math.PI*2);ctx.fill();
- if(points.length>1){ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);for(let i=1;i<points.length;i++)ctx.lineTo(points[i].x,points[i].y);ctx.stroke();}
+const drawCanvas=$('drawCanvas'),drawCtx=drawCanvas.getContext('2d');
+let drawView={s:1,x:0,y:0,dpr:1,w:800,h:340},expanded=false;
+function redraw(){
+ drawCtx.setTransform(1,0,0,1,0,0);drawCtx.clearRect(0,0,drawCanvas.width,drawCanvas.height);
+ const {s,x,y,dpr}=drawView;drawCtx.setTransform(s*dpr,0,0,s*dpr,x*dpr,y*dpr);
+ for(const st of strokes)paintStroke(drawCtx,st);if(current)paintStroke(drawCtx,current);
 }
-function redraw(){drawCtx.clearRect(0,0,800,340);for(const s of strokes)paintStroke(drawCtx,s);if(current)paintStroke(drawCtx,current);}
-function point(e){const r=drawCanvas.getBoundingClientRect();return{x:Math.max(0,Math.min(800,(e.clientX-r.left)*800/r.width)),y:Math.max(0,Math.min(340,(e.clientY-r.top)*340/r.height))};}
-drawCanvas.addEventListener('pointerdown',e=>{if(e.button>0||current)return;drawCanvas.setPointerCapture(e.pointerId);current={pen:num('pen'),points:[point(e)],pointer:e.pointerId};revision++;clearTimeout(timeout);markDirty();$('generate').disabled=true;redraw();});
-drawCanvas.addEventListener('pointermove',e=>{if(!current||current.pointer!==e.pointerId)return;const p=point(e),last=current.points.at(-1);if(Math.hypot(p.x-last.x,p.y-last.y)>1.4){current.points.push(p);redraw();}});
+function fitDrawView(force=false){
+ const r=drawCanvas.getBoundingClientRect();if(!r.width||!r.height||current)return;
+ const dpr=Math.min(2,window.devicePixelRatio||1),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
+ if(!force&&w===drawCanvas.width&&h===drawCanvas.height&&drawView.w===r.width&&drawView.h===r.height)return;
+ const b=strokeBounds(strokes,true),s=Math.min(r.width/(b.x1-b.x0),r.height/(b.y1-b.y0));
+ drawView={s,x:(r.width-(b.x1-b.x0)*s)/2-b.x0*s,y:(r.height-(b.y1-b.y0)*s)/2-b.y0*s,dpr,w:r.width,h:r.height};
+ drawCanvas.width=w;drawCanvas.height=h;redraw();
+}
+function point(e){const r=current?.rect||drawCanvas.getBoundingClientRect(),{s,x,y}=drawView;return{x:(Math.max(0,Math.min(r.width,e.clientX-r.left))-x)/s,y:(Math.max(0,Math.min(r.height,e.clientY-r.top))-y)/s};}
+function appendPoints(e){
+ if(!current||e.pointerId!==current.pointer)return;
+ const samples=e.getCoalescedEvents?.()||[];const points=samples.length?samples:[e],prior=current.points.at(-1);
+ drawCtx.strokeStyle='#152a25';drawCtx.lineCap='round';drawCtx.lineJoin='round';drawCtx.lineWidth=current.pen;drawCtx.beginPath();drawCtx.moveTo(prior.x,prior.y);
+ let count=0;for(const sample of points){const p=point(sample),last=current.points.at(-1);if(Math.hypot(p.x-last.x,p.y-last.y)<.55)continue;current.points.push(p);drawCtx.lineTo(p.x,p.y);count++;}
+ if(count)drawCtx.stroke();
+}
+drawCanvas.addEventListener('pointerdown',e=>{
+ if(e.button>0||current)return;e.preventDefault();fitDrawView();const rect=drawCanvas.getBoundingClientRect(),p=point(e);
+ drawCanvas.setPointerCapture(e.pointerId);current={pen:num('pen'),points:[p],pointer:e.pointerId,rect};
+ revision++;cancelModelJob();clearTimeout(timeout);markDirty();$('generate').disabled=true;paintStroke(drawCtx,current);
+ setText('previewStatus','กำลังวาด');
+});
+drawCanvas.addEventListener('pointermove',appendPoints);
 function checkpointDrawing(){drawingUndo.push(strokes.slice());if(drawingUndo.length>100)drawingUndo.shift();drawingRedo=[];}
-function changeDrawing(){redraw();queue();}
-function endStroke(e){if(!current||current.pointer!==e.pointerId)return;checkpointDrawing();strokes.push({pen:current.pen,points:current.points});current=null;changeDrawing();}
-drawCanvas.addEventListener('pointerup',endStroke);drawCanvas.addEventListener('pointercancel',endStroke);
+function changeDrawing(){fitDrawView(true);queue();}
+function endStroke(e){if(!current||current.pointer!==e.pointerId)return;if(e.type==='pointerup')appendPoints(e);checkpointDrawing();strokes.push({pen:current.pen,points:current.points});current=null;queue();}
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])drawCanvas.addEventListener(ev,endStroke);
+function setDrawExpanded(on){
+ if(expanded===on)return;expanded=on;document.body.classList.toggle('draw-expanded',on);
+ $('expandDraw').setAttribute('aria-expanded',String(on));$('expandDraw').setAttribute('aria-label',on?'ออกจากเต็มจอ':'ขยายพื้นที่วาด');
+ $('expandDraw').title=on?'ออกจากเต็มจอ':'ขยายพื้นที่วาด';$('expandDraw').querySelector('span').textContent=on?'เสร็จแล้ว':'เต็มจอ';
+ if(on)selectMobileTool('name');requestAnimationFrame(()=>{fitDrawView(true);render();});
+}
+$('expandDraw').onclick=()=>setDrawExpanded(!expanded);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded)setDrawExpanded(false);});
+new ResizeObserver(()=>fitDrawView()).observe(drawCanvas);
 $('undo').onclick=()=>{if(!drawingUndo.length||current)return;drawingRedo.push(strokes.slice());strokes=drawingUndo.pop();changeDrawing();};
 $('redo').onclick=()=>{if(!drawingRedo.length||current)return;drawingUndo.push(strokes.slice());strokes=drawingRedo.pop();changeDrawing();};
 $('clearDraw').onclick=()=>{if(!strokes.length)return;checkpointDrawing();strokes=[];changeDrawing();};
 $('example').onclick=()=>{
  // Original continuous handwritten-style example, with a dot to demonstrate automatic joins.
  const pts=[[70,207],[99,190],[127,144],[155,89],[174,65],[183,88],[164,125],[146,146],[133,174],[127,207],[142,235],[170,228],[198,201],[220,165],[235,145],[245,160],[230,200],[226,225],[247,229],[268,203],[285,163],[302,143],[307,169],[291,207],[303,231],[327,218],[340,191],[360,159],[380,143],[397,157],[386,181],[361,190],[342,200],[345,220],[365,230],[395,214],[430,186],[464,157],[493,149],[510,166],[500,186],[478,199],[449,205],[454,222],[477,229],[505,215],[540,191],[568,168],[593,152],[599,166],[581,197],[582,224],[606,228],[638,208],[664,180],[680,173],[695,187],[688,208],[670,223],[649,226],[682,228],[723,211]];
- checkpointDrawing();strokes=[{pen:21,points:pts.map(([x,y])=>({x,y}))}];redraw();queue();
+ checkpointDrawing();strokes=[{pen:21,points:pts.map(([x,y])=>({x,y}))}];changeDrawing();
 };
 function canvasOf(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
-function alphaBounds(c){const ctx=c.getContext('2d',{willReadFrequently:true}),{data}=ctx.getImageData(0,0,c.width,c.height);let x0=c.width,y0=c.height,x1=-1,y1=-1;
- for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(data[(y*c.width+x)*4+3]>100){x0=Math.min(x,x0);y0=Math.min(y,y0);x1=Math.max(x,x1);y1=Math.max(y,y1);}
- return x1<0?null:{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1};
-}
 async function typedCanvas(name,font,spacing,zig,style,width){
  await document.fonts.load('140px "'+font+'"');
  const fontSpec='140px "'+font+'"',measure=canvasOf(1,1).getContext('2d');measure.font=fontSpec;
@@ -106,26 +152,6 @@ async function typedCanvas(name,font,spacing,zig,style,width){
  }
  return c;
 }
-function makeMask(source,desiredWidth,bridge,hole,side){
- const b=alphaBounds(source);if(!b)return null;
- const scale=Math.min(desiredWidth*PPM/b.w,70*PPM/b.h),tw=Math.max(2,Math.round(b.w*scale)),th=Math.max(2,Math.round(b.h*scale)),pad=11*PPM;
- const w=tw+pad*2,h=th+pad*2,c=canvasOf(w,h),ctx=c.getContext('2d',{willReadFrequently:true});
- ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
- ctx.drawImage(source,b.x,b.y,b.w,b.h,pad,pad,tw,th);
- const data=ctx.getImageData(0,0,w,h).data,mask=new Uint8Array(w*h);
- // A sub-millimeter outline adds printable support to fine text strokes.
- for(let i=0;i<mask.length;i++)if(data[i*4+3]>105)mask[i]=1;
- const expanded=mask.slice(),r=Math.max(1,Math.round(PPM*.23));for(let i=0;i<mask.length;i++)if(mask[i]){
-  const x=i%w,y=(i/w)|0;
-  // Only boundary pixels can expand the exterior; avoid millions of redundant disks.
-  if(x===0||y===0||x===w-1||y===h-1||!mask[i-1]||!mask[i+1]||!mask[i-w]||!mask[i+w])disk(expanded,w,h,x,y,r);
- }
- repair(expanded,w,h);
- const joins=connect(expanded,w,h,Math.max(bridge*PPM/2,1));
- ring(expanded,w,h,side,hole,bridge);repair(expanded,w,h);
- const trimmed=crop(expanded,w,h);const count=components(trimmed.mask,trimmed.w,trimmed.h).count;
- return {...trimmed,joins,count};
-}
 function warning(title,detail){
  const card=$('checkIcon').parentElement;card.classList.add('warning');setText('checkIcon','!');setText('checkTitle',title);setText('checkDetail',detail);
 }
@@ -133,7 +159,7 @@ function success(joins){
  $('checkIcon').parentElement.classList.remove('warning');setText('checkIcon','✓');setText('checkTitle','เชื่อมเป็นชิ้นเดียว');setText('checkDetail',joins?('เติมจุดเชื่อมอัตโนมัติ '+joins+' จุด'):'ตรวจสอบแล้ว: รูปทรงเชื่อมต่อกัน');
 }
 function empty(msg){
- modelMask=null;mesh=null;latestData=null;uploadMesh();render();hide('emptyState',false);setText('emptyState',msg);setText('previewStatus','รอชื่อ');
+ mesh=null;latestData=null;uploadMesh();render();hide('emptyState',false);setText('emptyState',msg);setText('previewStatus','รอชื่อ');
  setText('summarySize','—');setText('summaryVolume','—');setText('dimensionLabel','— mm');setText('geometryMeta','รอสร้างโมเดล');warning('ยังไม่มีชิ้นงาน','กรุณาพิมพ์ชื่อหรือวาดลายมือ');setExportEnabled(false);$('generate').disabled=true;
 }
 async function build(v,confirm){
@@ -144,22 +170,21 @@ async function build(v,confirm){
   if(snapshot.mode==='type'&&!snapshot.name||snapshot.mode==='draw'&&!strokes.length){if(v===revision)empty('พิมพ์ชื่อหรือวาดลายมือเพื่อเริ่มต้น');return;}
   let source;
   if(snapshot.mode==='type')source=await typedCanvas(snapshot.name,snapshot.font,snapshot.letterSpacing,snapshot.zigzag,snapshot.layout,snapshot.nameWidthMm);
-  else{source=canvasOf(1600,680);const ctx=source.getContext('2d',{willReadFrequently:true});ctx.scale(2,2);const saved=structuredClone(strokes);snapshot.strokes=saved;for(const s of saved)paintStroke(ctx,s);}
+  else snapshot.strokes=structuredClone(strokes);
   if(v!==revision)return;
-  const solid=makeMask(source,snapshot.nameWidthMm,snapshot.bridgeMm,snapshot.holeMm,snapshot.ring);
-  if(!solid){empty('ยังไม่มีลายเส้น');return;}
-  if(solid.count!==1)throw Error('disconnected');
-  mesh=smoothMesh(solid.mask,solid.w,solid.h,snapshot.thicknessMm);modelMask=solid;latestData={...snapshot,printColors:palette(),topColorHeightMm:topHeight(),modelWidthMm:mesh.width,modelHeightMm:mesh.height,modelVolumeMm3:mesh.volume,linksAdded:solid.joins};
+  const result=await computeAsync(source,snapshot,v);
+  if(v!==revision)return;if(!result){empty('ยังไม่มีลายเส้น');return;}
+  mesh=result.mesh;latestData={...snapshot,printColors:palette(),topColorHeightMm:topHeight(),modelWidthMm:mesh.width,modelHeightMm:mesh.height,modelVolumeMm3:mesh.volume,linksAdded:result.joins};
   uploadMesh();hide('emptyState',true);render();
   const size=mesh.width.toFixed(1)+' × '+mesh.height.toFixed(1)+' mm';
   setText('summarySize',size);setText('summaryVolume',(mesh.volume/1000).toFixed(2)+' cm³');setText('dimensionLabel',size);setText('geometryMeta','ชิ้นเดียว · '+mesh.triangles.toLocaleString('en-US')+' triangles');
-  setText('previewStatus','ตัวอย่าง 3D พร้อม');success(solid.joins);$('generate').disabled=false;
-  if(confirm){setExportEnabled(true);setText('exportStatus','สร้างโมเดลแล้ว — ดาวน์โหลด 3MF ได้เลย');}
+  setText('previewStatus','ตัวอย่าง 3D พร้อม');success(result.joins);$('generate').disabled=false;
+  if(confirm){setExportEnabled(true);setText('exportStatus','สร้างโมเดลแล้ว — สั่งทำหรือดาวน์โหลด 3MF ได้เลย');}
  }catch(err){console.error(err);if(v===revision){empty('สร้างโมเดลไม่สำเร็จ');warning('สร้างโมเดลไม่สำเร็จ','ลองปรับชื่อหรือวาดใหม่แล้วกด Generate');$('generate').disabled=false;}}
  finally{if(v===revision)building=false;}
 }
 $('generate').onclick=async()=>{
- clearTimeout(timeout);const v=++revision;setText('exportStatus','กำลังสร้างชิ้นงาน…');$('generate').disabled=true;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));await build(v,true);
+ clearTimeout(timeout);cancelModelJob();const v=++revision;setText('exportStatus','กำลังสร้างชิ้นงาน…');$('generate').disabled=true;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));await build(v,true);
 };
 function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
 async function downloadColorFile(){
@@ -267,3 +292,40 @@ for(const target of [canvas,fallback]){
 }
 new ResizeObserver(render).observe(viewport);
 syncControls();syncColorUI();queue();
+
+// Submit the confirmed design, exact multi-material 3MF and a thumbnail to the shop.
+const ORDER_API='https://jet-order-studio.jet3d-8404.chatgpt.site/api/orders';
+const orderDialog=$('orderDialog'),orderForm=$('orderForm');let orderSnapshot=null,orderSending=false;
+function openOrder(){
+ if(!generated||!mesh||!latestData||exporting)return;
+ orderSnapshot={data:{...latestData,printColors:palette(),topColorHeightMm:topHeight(),units:'mm'},mesh,requestId:Date.now()+'-'+crypto.randomUUID()};
+ orderForm.reset();$('orderCancel').textContent='ยกเลิก';setText('orderFeedback','');setText('orderSummary',(mode==='type'?cleanName():'ลายมือของคุณ')+' · '+mesh.width.toFixed(1)+' × '+mesh.height.toFixed(1)+' mm · '+colorCount+' สี');
+ $('orderConfirm').textContent='ยืนยันส่งแบบให้ร้าน';$('orderConfirm').disabled=false;orderDialog.showModal();
+}
+function closeOrder(){if(!orderSending){orderDialog.close();orderSnapshot=null;}}
+$('orderBtn').onclick=openOrder;$('orderClose').onclick=closeOrder;$('orderCancel').onclick=closeOrder;
+orderDialog.addEventListener('cancel',e=>{e.preventDefault();closeOrder();});
+async function thumbnail(m,colors){
+ const c=canvasOf(320,160),ctx=c.getContext('2d'),p=m.planar;ctx.fillStyle='#171d26';ctx.fillRect(0,0,320,160);
+ const scale=Math.min(280/m.width,118/m.height);
+ ctx.setTransform(scale,0,0,-scale,160,80);
+ ctx.beginPath();for(const loop of p.loops){ctx.moveTo(...loop[0]);for(const xy of loop.slice(1))ctx.lineTo(...xy);ctx.closePath();}
+ if(colors.length===1)ctx.fillStyle=colors[0];else{const grad=ctx.createLinearGradient(p.minX,0,p.maxX,0),n=colors.length-1;for(let i=0;i<n;i++){grad.addColorStop(i/n,colors[i+1]);grad.addColorStop((i+1)/n,colors[i+1]);}ctx.fillStyle=grad;}
+ ctx.fill('evenodd');return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('สร้างภาพตัวอย่างไม่สำเร็จ')),'image/png'));
+}
+orderForm.addEventListener('submit',async e=>{
+ e.preventDefault();if(orderSending||!orderSnapshot||!orderForm.reportValidity())return;
+ const {data,mesh:m,requestId}=orderSnapshot,fd=new FormData(orderForm),meta={requestId,customer:String(fd.get('customer')).trim(),contact:String(fd.get('contact')).trim(),quantity:Number(fd.get('quantity')),note:String(fd.get('note')).trim()};
+ orderSending=true;$('orderConfirm').disabled=true;$('orderCancel').disabled=true;$('orderClose').disabled=true;
+ setText('orderFeedback','กำลังจัดเตรียมไฟล์และส่งให้ร้าน…');
+ try{
+  const parts=makeParts(m.planar,m.depth,data.topColorHeightMm,data.printColors),name='JET-'+(data.mode==='type'?data.name.replace(/[^A-Za-z0-9]+/g,'-'):'handwritten');
+  const [blob,png]=await Promise.all([export3MF(parts,m.planar,name),thumbnail(m,data.printColors)]);
+  const body=new FormData();body.append('meta',JSON.stringify(meta));body.append('website',String(fd.get('website')||''));body.append('model',blob,name+'.3mf');body.append('design',new Blob([JSON.stringify(data)],{type:'application/json'}),'design.json');body.append('preview',png,'preview.png');
+  const response=await fetch(ORDER_API,{method:'POST',body,mode:'cors'}),result=await response.json();
+  if(!response.ok||!result.ok)throw Error(result.error||'ส่งแบบไม่สำเร็จ');
+  setText('orderFeedback','ส่งแบบสำเร็จ ✓\nเลขออเดอร์: '+result.orderId+'\nร้านจะติดต่อกลับตามช่องทางที่ระบุ');setText('exportStatus','ส่งแบบให้ร้านแล้ว · '+result.orderId);
+  orderSnapshot=null;$('orderConfirm').textContent='ส่งสำเร็จ';$('orderCancel').textContent='ปิด';
+ }catch(err){console.error(err);setText('orderFeedback','ส่งแบบไม่สำเร็จ: '+(err.message||'กรุณาตรวจสอบอินเทอร์เน็ต')+' — ลองอีกครั้งได้');$('orderConfirm').disabled=false;}
+ finally{orderSending=false;$('orderCancel').disabled=false;$('orderClose').disabled=false;}
+});
