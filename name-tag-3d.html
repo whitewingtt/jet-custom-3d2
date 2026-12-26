@@ -235,6 +235,19 @@
     let loadedFont = null;
 
     const stage = document.getElementById("viewer-stage");
+    const viewerError = document.getElementById("viewer-error");
+    function showViewerError(msg) {
+      if (!viewerError) return;
+      viewerError.textContent = msg;
+      viewerError.style.display = "flex";
+    }
+    window.addEventListener("error", (e) => {
+      if (e && e.message) showViewerError("ข้อผิดพลาดสคริปต์: " + e.message);
+    });
+    window.addEventListener("unhandledrejection", (e) => {
+      const reason = e && e.reason ? (e.reason.message || String(e.reason)) : "Promise rejected";
+      showViewerError("โหลดทรัพยากรไม่สำเร็จ: " + reason);
+    });
     const countRange = document.getElementById("count-range");
     const nameInputs = Array.from(document.querySelectorAll(".name-item"));
     const ringSelect = document.getElementById("ring-select");
@@ -267,30 +280,58 @@
       renderSwatches("text-swatches", textStock.id, (c) => { textStock = c; refreshSwatches(); rebuildModel(); });
     }
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, Math.max(1, stage.clientWidth) / Math.max(1, stage.clientHeight), 0.1, 1200);
-    camera.position.set(0, -60, 185);
+    let scene = null, camera = null, renderer = null, controls = null;
+    try {
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(40, Math.max(1, stage.clientWidth) / Math.max(1, stage.clientHeight), 0.1, 1200);
+      camera.position.set(0, -60, 185);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(Math.max(1, stage.clientWidth), Math.max(1, stage.clientHeight));
-    stage.appendChild(renderer.domElement);
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(Math.max(1, stage.clientWidth), Math.max(1, stage.clientHeight));
+      stage.appendChild(renderer.domElement);
 
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.08;
+      renderer.domElement.addEventListener("webglcontextlost", (ev) => {
+        ev.preventDefault();
+        showViewerError("WebGL Context หลุดชั่วคราว ลองรีเฟรชหรือปิดแท็บหนัก ๆ แล้วเปิดใหม่");
+      });
 
-    scene.add(new THREE.AmbientLight(0xffffff, 1.25));
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.7);
-    keyLight.position.set(50, 80, 110);
-    scene.add(keyLight);
-    scene.add(modelGroup);
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.08;
+
+      scene.add(new THREE.AmbientLight(0xffffff, 1.25));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.7);
+      keyLight.position.set(50, 80, 110);
+      scene.add(keyLight);
+      scene.add(modelGroup);
+    } catch (err) {
+      showViewerError("ไม่สามารถเปิด WebGL ได้: " + (err && err.message ? err.message : String(err)));
+    }
 
     const fontLoader = new FontLoader();
-    fontLoader.load("https://cdn.jsdelivr.net/npm/three@0.169.0/examples/fonts/helvetiker_bold.typeface.json", (f) => {
-      loadedFont = f;
-      rebuildModel();
-    });
+    const FONT_CANDIDATES = [
+      "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/fonts/helvetiker_bold.typeface.json",
+      "https://unpkg.com/three@0.169.0/examples/fonts/helvetiker_bold.typeface.json"
+    ];
+    function loadFontWithFallback(idx = 0) {
+      if (idx >= FONT_CANDIDATES.length) {
+        showViewerError("โหลดฟอนต์ 3D จาก CDN ไม่สำเร็จ (แสดงฐานบับเบิล/ห่วงให้ก่อน)");
+        rebuildModel();
+        return;
+      }
+      fontLoader.load(
+        FONT_CANDIDATES[idx],
+        (f) => {
+          loadedFont = f;
+          if (viewerError) viewerError.style.display = "none";
+          rebuildModel();
+        },
+        undefined,
+        () => loadFontWithFallback(idx + 1)
+      );
+    }
+    loadFontWithFallback(0);
 
     function roundedRectShape(w, h, r) {
       const s = new THREE.Shape();
@@ -587,7 +628,7 @@
     });
 
     window.addEventListener("resize", () => {
-      if (!stage.clientWidth || !stage.clientHeight) return;
+      if (!renderer || !camera || !stage.clientWidth || !stage.clientHeight) return;
       camera.aspect = stage.clientWidth / stage.clientHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(stage.clientWidth, stage.clientHeight);
@@ -597,8 +638,10 @@
     rebuildModel();
     (function animate() {
       requestAnimationFrame(animate);
-      controls.update();
-      renderer.render(scene, camera);
+      if (controls && renderer && scene && camera) {
+        controls.update();
+        renderer.render(scene, camera);
+      }
     })();
   </script>
 </body>
