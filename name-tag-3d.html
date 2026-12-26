@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JET Custom 3D — 3D Name Keychain Builder</title>
+  <title>JET Custom 3D — Parametric Bubble Name Keychain Maker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -25,7 +25,7 @@
       color: var(--ink);
       min-height: 100vh;
     }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
     header {
       border-bottom: 1px solid var(--border);
       background: rgba(12, 14, 19, 0.9);
@@ -39,64 +39,64 @@
     .badge { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: rgba(249,115,22,0.16); border: 1px solid rgba(249,115,22,0.45); color: #fb923c; font-weight: 800; font-size: 0.85rem; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 16px; border-radius: 11px; border: 1px solid var(--border);
-      font-family: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; text-decoration: none;
+      padding: 10px 14px; border-radius: 11px; border: 1px solid var(--border);
+      font-family: inherit; font-weight: 600; font-size: 0.88rem; cursor: pointer; text-decoration: none;
     }
     .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn-primary:hover { background: var(--accent-dark); }
     .btn-ghost { background: var(--surface); color: var(--ink); }
-    .layout { display: grid; grid-template-columns: 395px 1fr; gap: 20px; padding: 26px 0 44px; align-items: start; }
+    .layout { display: grid; grid-template-columns: 415px 1fr; gap: 20px; padding: 24px 0 44px; align-items: start; }
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; }
-    .panel h1 { font-size: 1.4rem; line-height: 1.2; margin-bottom: 6px; }
-    .sub { color: var(--muted); font-size: 0.84rem; margin-bottom: 16px; }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; }
+    .panel h1 { font-size: 1.35rem; line-height: 1.25; margin-bottom: 4px; }
+    .sub { color: var(--muted); font-size: 0.82rem; margin-bottom: 14px; }
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; }
     .input, .select {
-      width: 100%; padding: 10px 12px; border-radius: 11px;
+      width: 100%; padding: 9px 12px; border-radius: 10px;
       border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
-      font-family: inherit; font-size: 0.92rem;
+      font-family: inherit; font-size: 0.9rem;
     }
-    .pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .names-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     .pill-btn {
-      padding: 9px 8px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 0.8rem; cursor: pointer;
+      padding: 8px 6px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 0.78rem; cursor: pointer;
     }
     .pill-btn.active { border-color: var(--accent); background: rgba(249,115,22,0.16); color: #fdba74; font-weight: 700; }
-    .font-lock-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 0.78rem; color: var(--muted); }
-    .swatch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
     .swatch-btn {
-      display: flex; align-items: center; gap: 8px;
-      padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 0.8rem; cursor: pointer; text-align: left;
+      display: flex; align-items: center; gap: 7px;
+      padding: 6px 9px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 0.78rem; cursor: pointer; text-align: left;
     }
     .swatch-btn.active { border-color: var(--accent); background: rgba(249,115,22,0.16); color: #fff; font-weight: 600; }
-    .swatch-dot { width: 14px; height: 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35); flex-shrink: 0; }
-    .range-row { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+    .swatch-dot { width: 13px; height: 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35); flex-shrink: 0; }
+    .range-row { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 3px; }
     input[type="range"] { width: 100%; accent-color: var(--accent); }
     .viewer-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
     .viewer-top { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .viewer-stage {
-      height: 520px;
+      height: 560px;
       background: radial-gradient(circle at 50% 35%, #232b3d, #0d1017 72%);
       position: relative;
       overflow: hidden;
     }
     .viewer-hint {
-      position: absolute; bottom: 12px; right: 14px; font-size: 0.78rem; color: var(--muted);
-      background: rgba(12,14,19,0.75); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+      position: absolute; bottom: 12px; right: 14px; font-size: 0.76rem; color: var(--muted);
+      background: rgba(12,14,19,0.78); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
       pointer-events: none;
     }
     .viewer-error {
       position: absolute; inset: 16px; display: none; align-items: center; justify-content: center;
       text-align: center; padding: 16px; border-radius: 12px;
-      background: rgba(127, 29, 29, 0.35); border: 1px solid rgba(248, 113, 113, 0.5); color: #fecaca; font-size: 0.88rem;
+      background: rgba(127, 29, 29, 0.35); border: 1px solid rgba(248, 113, 113, 0.5); color: #fecaca; font-size: 0.86rem;
     }
-    .actions { display: grid; gap: 10px; margin-top: 14px; }
-    .note { margin-top: 12px; font-size: 0.8rem; color: #fdba74; background: rgba(249,115,22,0.1); border: 1px solid rgba(249,115,22,0.35); padding: 10px 12px; border-radius: 12px; }
-    .feedback { margin-top: 8px; font-size: 0.82rem; color: #86efac; min-height: 20px; white-space: pre-line; }
-    @media (max-width: 900px) {
+    .actions { display: grid; gap: 8px; margin-top: 12px; }
+    .note { margin-top: 10px; font-size: 0.78rem; color: #fdba74; background: rgba(249,115,22,0.1); border: 1px solid rgba(249,115,22,0.35); padding: 10px 12px; border-radius: 12px; line-height: 1.45; }
+    .feedback { margin-top: 8px; font-size: 0.8rem; color: #86efac; min-height: 20px; white-space: pre-line; }
+    @media (max-width: 960px) {
       .layout { grid-template-columns: 1fr; }
-      .viewer-stage { height: 360px; }
+      .viewer-stage { height: 390px; }
     }
   </style>
   <script type="importmap">
@@ -113,7 +113,7 @@
     <div class="container nav">
       <a class="brand" href="index.html">
         <span class="badge">J3D</span>
-        <span>JET Custom 3D • Real 3D Keychain Builder</span>
+        <span>JET Custom 3D • Bubble Name Keychain Maker</span>
       </a>
       <a class="btn btn-ghost" href="index.html">กลับหน้าหลัก</a>
     </div>
@@ -121,62 +121,62 @@
 
   <main class="container layout">
     <section class="panel">
-      <h1>พิมพ์ชื่อ สร้างพวงกุญแจ 3D</h1>
-      <p class="sub">เลือกดีไซน์ + ห่วงซ้าย/ขวา/บน/ล่าง + ส่งออก 3MF แยกสีอัตโนมัติสำหรับ Slicer</p>
+      <h1>Parametric Bubble Name Maker</h1>
+      <p class="sub">ทำพวงกุญแจขอบบับเบิล (Bubble Outline) + ห่วง + หลายชื่อในหน้าเดียว พร้อมส่งออกแยกชั้น/แยกสี</p>
 
       <div class="field">
-        <label for="name-input">ชื่อที่ต้องการทำ (A–Z, a–z, 0–9, ขีด)</label>
-        <input id="name-input" class="input" type="text" maxlength="14" value="Adisak" placeholder="เช่น Adisak, Sandy" />
+        <div class="range-row"><span>จำนวนชื่อบนเพลท (Name Count)</span><strong id="count-val">1</strong></div>
+        <input id="count-range" type="range" min="1" max="6" step="1" value="1" />
       </div>
 
       <div class="field">
-        <label>เลือกดีไซน์</label>
-        <div class="pills" id="style-pills">
-          <button type="button" class="pill-btn active" data-style="tag">Name tag</button>
-          <button type="button" class="pill-btn" data-style="capsule">Capsule plate</button>
-          <button type="button" class="pill-btn" data-style="frame">Clicker frame</button>
+        <label>รายชื่อ (A–Z, a–z, 0–9)</label>
+        <div class="names-grid" id="names-grid">
+          <input class="input name-item" type="text" maxlength="12" value="ADISAK" placeholder="Name 1" />
+          <input class="input name-item" type="text" maxlength="12" value="Selina" placeholder="Name 2" style="display:none;" />
+          <input class="input name-item" type="text" maxlength="12" value="Amelia" placeholder="Name 3" style="display:none;" />
+          <input class="input name-item" type="text" maxlength="12" value="Sophia" placeholder="Name 4" style="display:none;" />
+          <input class="input name-item" type="text" maxlength="12" value="Lola" placeholder="Name 5" style="display:none;" />
+          <input class="input name-item" type="text" maxlength="12" value="JET" placeholder="Name 6" style="display:none;" />
         </div>
       </div>
 
       <div class="field">
-        <label for="ring-select">ห่วงพวงกุญแจ</label>
+        <label>สไตล์ฐานบับเบิล</label>
+        <div class="pills" id="style-pills">
+          <button type="button" class="pill-btn active" data-style="bubble">Bubble hug</button>
+          <button type="button" class="pill-btn" data-style="capsule">Capsule</button>
+          <button type="button" class="pill-btn" data-style="tag">Tag plate</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="ring-select">ตำแหน่งห่วงพวงกุญแจ</label>
         <select id="ring-select" class="select">
-          <option value="left" selected>ซ้าย (เชื่อมฐาน)</option>
-          <option value="right">ขวา (เชื่อมฐาน)</option>
-          <option value="top">บน (เชื่อมฐาน)</option>
-          <option value="bottom">ล่าง (เชื่อมฐาน)</option>
+          <option value="left" selected>ซ้าย (เชื่อมขอบบับเบิล)</option>
+          <option value="right">ขวา (เชื่อมขอบบับเบิล)</option>
+          <option value="top">บน (เชื่อมขอบบับเบิล)</option>
           <option value="none">ไม่เจาะห่วง</option>
         </select>
       </div>
 
       <div class="field">
-        <label for="font-select">ฟอนต์ที่ใช้</label>
-        <select id="font-select" class="select">
-          <option value="preset-bold">Helvetiker Bold (ล็อกสำหรับ Tag/Frame)</option>
-          <option value="preset-optimer">Optimer Bold (ล็อกสำหรับ Capsule)</option>
-          <option value="custom-file">ไฟล์ฟอนต์ที่อัปโหลดเอง (.ttf/.otf)</option>
-        </select>
-        <div class="font-lock-row">
-          <span id="lock-status">โหมด: ล็อกฟอนต์ตามดีไซน์</span>
-          <label style="margin:0;cursor:pointer;color:#fb923c;text-decoration:underline;">
-            อัปโหลดฟอนต์
-            <input id="font-file-input" type="file" accept=".ttf,.otf,.woff" style="display:none;" />
-          </label>
-        </div>
+        <div class="range-row"><span>ความหนาขอบบับเบิล (mm)</span><strong id="bubble-pad-val">3.2 mm</strong></div>
+        <input id="bubble-pad-range" type="range" min="1.5" max="6" step="0.2" value="3.2" />
       </div>
 
       <div class="field">
-        <div class="range-row"><span>ความหนาฐาน (mm)</span><strong id="thick-val">4 mm</strong></div>
-        <input id="thick-range" type="range" min="3" max="10" step="1" value="4" />
+        <div class="range-row"><span>ความหนาฐาน (mm)</span><strong id="thick-val">3.0 mm</strong></div>
+        <input id="thick-range" type="range" min="2" max="7" step="0.5" value="3.0" />
       </div>
 
       <div class="field">
-        <div class="range-row"><span>ความนูนตัวอักษร 3D (mm)</span><strong id="relief-val">3 mm</strong></div>
-        <input id="relief-range" type="range" min="1.5" max="6" step="0.5" value="3" />
+        <div class="range-row"><span>ความนูนตัวอักษร (mm)</span><strong id="relief-val">2.4 mm</strong></div>
+        <input id="relief-range" type="range" min="1.2" max="5" step="0.2" value="2.4" />
       </div>
 
       <div class="field">
-        <label>สีฐาน / ห่วง (สต็อกร้าน)</label>
+        <label>สีขอบบับเบิล / ห่วง (สต็อกร้าน)</label>
         <div class="swatch-grid" id="base-swatches"></div>
       </div>
 
@@ -186,23 +186,23 @@
       </div>
 
       <div class="actions">
-        <button id="export-3mf-btn" class="btn btn-primary" type="button">ดาวน์โหลด 3MF แยกสี (แนะนำสำหรับ Slicer)</button>
-        <button id="export-stl-btn" class="btn btn-ghost" type="button">ดาวน์โหลด STL แยก 2 ไฟล์ (ฐาน + ตัวอักษร)</button>
-        <button id="copy-brief-btn" class="btn btn-ghost" type="button">คัดลอกบรีฟส่งเพจ JET Custom 3D</button>
+        <button id="export-3mf-btn" class="btn btn-primary" type="button">ดาวน์โหลด .3MF แยกสี (Bubble + Text)</button>
+        <button id="export-stl-btn" class="btn btn-ghost" type="button">ดาวน์โหลด STL แยก 2 ไฟล์ (ไว้ลากเข้า Slicer)</button>
+        <button id="copy-brief-btn" class="btn btn-ghost" type="button">คัดลอกบรีฟสั่งเพจ JET Custom 3D</button>
       </div>
       <div class="feedback" id="feedback"></div>
       <div class="note">
-        ไฟล์ <strong>.3mf</strong> แยกชิ้นส่วน <code>Base_and_Ring</code> กับ <code>Text_Relief</code> พร้อมสี/วัสดุแยกกันในไฟล์เดียว เปิดใน Slicer แล้วสีแยกให้ทันที
+        <strong>ทริกทำ 2 สีแบบไม่เปลือง Purge Tower:</strong> ตั้งความสูงฐานบับเบิลให้จบที่เลเยอร์พอดี แล้วทำ Pause/Color Change ที่ความสูงตัวอักษร หรือใช้ไฟล์ STL แยก 2 ชิ้นใน Slicer
       </div>
     </section>
 
     <section class="viewer-card">
       <div class="viewer-top">
         <div>
-          <strong id="preview-title">Adisak — tag</strong>
-          <div style="font-size:0.8rem;color:var(--muted);">ลากหมุน 360° • เลื่อนล้อซูม • คลิกขวาเลื่อน</div>
+          <strong id="preview-title">ADISAK — bubble</strong>
+          <div style="font-size:0.78rem;color:var(--muted);">ลากหมุน 360° • เลื่อนล้อซูม • คลิกขวาเลื่อน</div>
         </div>
-        <button id="reset-view" class="btn btn-ghost" type="button" style="padding:6px 12px;font-size:0.82rem;">รีเซ็ตมุมมอง</button>
+        <button id="reset-view" class="btn btn-ghost" type="button" style="padding:6px 12px;font-size:0.8rem;">รีเซ็ตมุมมอง</button>
       </div>
       <div class="viewer-stage" id="viewer-stage">
         <div class="viewer-error" id="viewer-error"></div>
@@ -211,7 +211,6 @@
     </section>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js" defer></script>
   <script type="module">
     import * as THREE from "three";
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -219,50 +218,29 @@
     import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
     import { STLExporter } from "three/addons/exporters/STLExporter.js";
 
-    const viewerError = document.getElementById("viewer-error");
-    function showViewerError(msg) {
-      if (!viewerError) return;
-      viewerError.textContent = msg;
-      viewerError.style.display = "flex";
-    }
-
     const STOCK_COLORS = [
-      { id: "obsidian", name: "ดำ (Obsidian Black)", hex: "#1f242d" },
+      { id: "lavender", name: "ม่วงลาเวนเดอร์ (Lavender)", hex: "#c4b5fd" },
       { id: "ivory", name: "ขาว (Ivory White)", hex: "#f3f4f6" },
       { id: "jet-orange", name: "ส้ม JET (Orange)", hex: "#f97316" },
+      { id: "obsidian", name: "ดำ (Obsidian Black)", hex: "#1f242d" },
       { id: "cobalt", name: "น้ำเงิน (Cobalt Blue)", hex: "#2563eb" },
       { id: "pastel-pink", name: "ชมพูพาสเทล (Pastel Pink)", hex: "#f9a8d4" },
       { id: "pastel-yellow", name: "เหลืองพาสเทล (Pastel Yellow)", hex: "#fde047" },
-      { id: "lavender", name: "ม่วงลาเวนเดอร์ (Lavender)", hex: "#c4b5fd" },
       { id: "mint-green", name: "เขียวมิ้นต์ (Mint Green)", hex: "#86efac" }
     ];
 
-    const STYLE_FONT_LOCK = {
-      tag: "preset-bold",
-      capsule: "preset-optimer",
-      frame: "preset-bold"
-    };
-
-    const FONT_URLS = {
-      "preset-bold": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/fonts/helvetiker_bold.typeface.json",
-      "preset-optimer": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/fonts/optimer_bold.typeface.json"
-    };
-
-    let baseStock = STOCK_COLORS[2];
-    let textStock = STOCK_COLORS[1];
-    let styleMode = "tag";
-    let userOverrodeFont = false;
-    let customOpentypeFont = null;
-    const loadedFonts = {};
+    let baseStock = STOCK_COLORS[1]; // Ivory bubble outline
+    let textStock = STOCK_COLORS[0]; // Lavender text
+    let styleMode = "bubble";
+    let loadedFont = null;
 
     const stage = document.getElementById("viewer-stage");
-    const nameInput = document.getElementById("name-input");
-    const fontSelect = document.getElementById("font-select");
-    const fontFileInput = document.getElementById("font-file-input");
-    const lockStatus = document.getElementById("lock-status");
+    const countRange = document.getElementById("count-range");
+    const nameInputs = Array.from(document.querySelectorAll(".name-item"));
+    const ringSelect = document.getElementById("ring-select");
+    const bubblePadRange = document.getElementById("bubble-pad-range");
     const thickRange = document.getElementById("thick-range");
     const reliefRange = document.getElementById("relief-range");
-    const ringSelect = document.getElementById("ring-select");
     const feedback = document.getElementById("feedback");
 
     const baseGroup = new THREE.Group();
@@ -273,7 +251,6 @@
 
     function renderSwatches(containerId, currentId, onPick) {
       const wrap = document.getElementById(containerId);
-      if (!wrap) return;
       wrap.innerHTML = "";
       STOCK_COLORS.forEach((c) => {
         const btn = document.createElement("button");
@@ -290,44 +267,29 @@
       renderSwatches("text-swatches", textStock.id, (c) => { textStock = c; refreshSwatches(); rebuildModel(); });
     }
 
-    let scene, camera, renderer, controls;
-    try {
-      scene = new THREE.Scene();
-      camera = new THREE.PerspectiveCamera(40, Math.max(1, stage.clientWidth) / Math.max(1, stage.clientHeight), 0.1, 1000);
-      camera.position.set(0, -45, 145);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, Math.max(1, stage.clientWidth) / Math.max(1, stage.clientHeight), 0.1, 1200);
+    camera.position.set(0, -60, 185);
 
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(Math.max(1, stage.clientWidth), Math.max(1, stage.clientHeight));
-      stage.appendChild(renderer.domElement);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(Math.max(1, stage.clientWidth), Math.max(1, stage.clientHeight));
+    stage.appendChild(renderer.domElement);
 
-      controls = new OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = true;
-      controls.dampingFactor = 0.08;
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
 
-      scene.add(new THREE.AmbientLight(0xffffff, 1.2));
-      const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
-      keyLight.position.set(45, 70, 95);
-      scene.add(keyLight);
-      const rimLight = new THREE.DirectionalLight(0xf97316, 0.7);
-      rimLight.position.set(-60, -40, 40);
-      scene.add(rimLight);
-      scene.add(modelGroup);
-    } catch (err) {
-      showViewerError("ไม่สามารถเปิด WebGL ได้: " + (err && err.message ? err.message : err));
-    }
+    scene.add(new THREE.AmbientLight(0xffffff, 1.25));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.7);
+    keyLight.position.set(50, 80, 110);
+    scene.add(keyLight);
+    scene.add(modelGroup);
 
     const fontLoader = new FontLoader();
-    Object.entries(FONT_URLS).forEach(([key, url]) => {
-      fontLoader.load(
-        url,
-        (font) => {
-          loadedFonts[key] = font;
-          rebuildModel();
-        },
-        undefined,
-        () => rebuildModel()
-      );
+    fontLoader.load("https://cdn.jsdelivr.net/npm/three@0.169.0/examples/fonts/helvetiker_bold.typeface.json", (f) => {
+      loadedFont = f;
+      rebuildModel();
     });
 
     function roundedRectShape(w, h, r) {
@@ -346,40 +308,13 @@
       return s;
     }
 
-    function makeRingGeo(thick) {
+    function makeRingGeo(thick, outerR = 7.4, holeR = 3.1) {
       const ringShape = new THREE.Shape();
-      ringShape.absarc(0, 0, 8.8, 0, Math.PI * 2, false);
+      ringShape.absarc(0, 0, outerR, 0, Math.PI * 2, false);
       const hole = new THREE.Path();
-      hole.absarc(0, 0, 4.0, 0, Math.PI * 2, true);
+      hole.absarc(0, 0, holeR, 0, Math.PI * 2, true);
       ringShape.holes.push(hole);
       return new THREE.ExtrudeGeometry(ringShape, { depth: thick, curveSegments: 24, bevelEnabled: false });
-    }
-
-    function buildOpentypeShapesFromFont(otFont, text, fontSize) {
-      if (!otFont || !window.opentype) return null;
-      try {
-        const path = otFont.getPath(text, 0, 0, fontSize);
-        const shapes = [];
-        let cur = null;
-        path.commands.forEach((cmd) => {
-          if (cmd.type === "M") {
-            cur = new THREE.Shape();
-            cur.moveTo(cmd.x, -cmd.y);
-          } else if (cmd.type === "L" && cur) {
-            cur.lineTo(cmd.x, -cmd.y);
-          } else if (cmd.type === "Q" && cur) {
-            cur.quadraticCurveTo(cmd.x1, -cmd.y1, cmd.x, -cmd.y);
-          } else if (cmd.type === "C" && cur) {
-            cur.bezierCurveTo(cmd.x1, -cmd.y1, cmd.x2, -cmd.y2, cmd.x, -cmd.y);
-          } else if (cmd.type === "Z" && cur) {
-            shapes.push(cur);
-            cur = null;
-          }
-        });
-        return shapes.length ? shapes : null;
-      } catch (e) {
-        return null;
-      }
     }
 
     function clearGroup(grp) {
@@ -391,74 +326,68 @@
     }
 
     function rebuildModel() {
-      const rawName = (nameInput.value || "Adisak").trim().slice(0, 14) || "Adisak";
-      const thick = Number(thickRange.value) || 4;
-      const relief = Number(reliefRange.value) || 3;
+      const count = Number(countRange.value) || 1;
+      const pad = Number(bubblePadRange.value) || 3.2;
+      const thick = Number(thickRange.value) || 3.0;
+      const relief = Number(reliefRange.value) || 2.4;
       const ring = ringSelect.value;
-      const activeFontKey = userOverrodeFont ? fontSelect.value : STYLE_FONT_LOCK[styleMode];
 
-      document.getElementById("thick-val").textContent = thick + " mm";
-      document.getElementById("relief-val").textContent = relief + " mm";
-      document.getElementById("preview-title").textContent = `${rawName} — ${styleMode}`;
-      lockStatus.textContent = userOverrodeFont
-        ? "โหมด: เลือกฟอนต์เอง (ปลดล็อก)"
-        : `โหมด: ล็อกฟอนต์ตามดีไซน์ (${activeFontKey})`;
+      document.getElementById("count-val").textContent = String(count);
+      document.getElementById("bubble-pad-val").textContent = pad.toFixed(1) + " mm";
+      document.getElementById("thick-val").textContent = thick.toFixed(1) + " mm";
+      document.getElementById("relief-val").textContent = relief.toFixed(1) + " mm";
+
+      nameInputs.forEach((inp, i) => {
+        inp.style.display = i < count ? "block" : "none";
+      });
+
+      const names = nameInputs.slice(0, count).map((inp, i) => (inp.value || `NAME${i + 1}`).trim().slice(0, 12) || `NAME${i + 1}`);
+      document.getElementById("preview-title").textContent = `${names[0]} (${count} ชิ้น) — ${styleMode}`;
 
       clearGroup(baseGroup);
       clearGroup(textGroup);
 
-      const baseMat = new THREE.MeshStandardMaterial({ color: baseStock.hex, roughness: 0.44, metalness: 0.08 });
-      const textMat = new THREE.MeshStandardMaterial({ color: textStock.hex, roughness: 0.34, metalness: 0.1 });
+      const baseMat = new THREE.MeshStandardMaterial({ color: baseStock.hex, roughness: 0.45, metalness: 0.05 });
+      const textMat = new THREE.MeshStandardMaterial({ color: textStock.hex, roughness: 0.35, metalness: 0.08 });
 
-      const textWidthEst = Math.max(44, rawName.length * 10.5);
-      const plateW = textWidthEst + 18;
-      const plateH = styleMode === "frame" ? 34 : 26;
-      const radius = styleMode === "capsule" ? plateH / 2 : 7;
+      const rowSpacing = 34;
+      names.forEach((word, idx) => {
+        const yOffset = -idx * rowSpacing;
+        const w = Math.max(46, word.length * 10.6 + pad * 3.5);
+        const h = styleMode === "bubble" ? 23 + pad * 1.4 : 25 + pad;
+        const radius = styleMode === "capsule" ? h / 2 : Math.min(11, pad * 2.6 + 4);
 
-      const baseGeo = new THREE.ExtrudeGeometry(roundedRectShape(plateW, plateH, radius), {
-        depth: thick, curveSegments: 16, bevelEnabled: false
-      });
-      baseGroup.add(new THREE.Mesh(baseGeo, baseMat));
+        const baseGeo = new THREE.ExtrudeGeometry(roundedRectShape(w, h, radius), {
+          depth: thick, curveSegments: 16, bevelEnabled: false
+        });
+        const baseMesh = new THREE.Mesh(baseGeo, baseMat);
+        baseMesh.position.set(0, yOffset, 0);
+        baseGroup.add(baseMesh);
 
-      if (ring !== "none") {
-        const rm = new THREE.Mesh(makeRingGeo(thick), baseMat);
-        if (ring === "left") rm.position.set(-plateW / 2 - 5.5, 0, 0);
-        else if (ring === "right") rm.position.set(plateW / 2 + 5.5, 0, 0);
-        else if (ring === "top") rm.position.set(0, plateH / 2 + 5.5, 0);
-        else if (ring === "bottom") rm.position.set(0, -plateH / 2 - 5.5, 0);
-        baseGroup.add(rm);
-      }
-
-      let tGeo = null;
-      if (activeFontKey === "custom-file" && customOpentypeFont) {
-        const shapes = buildOpentypeShapesFromFont(customOpentypeFont, rawName, 14);
-        if (shapes) {
-          tGeo = new THREE.ExtrudeGeometry(shapes, {
-            depth: relief, curveSegments: 12, bevelEnabled: false
-          });
+        if (ring !== "none") {
+          const rm = new THREE.Mesh(makeRingGeo(thick, 7.2, 3.0), baseMat);
+          if (ring === "left") rm.position.set(-w / 2 - 4.8, yOffset, 0);
+          else if (ring === "right") rm.position.set(w / 2 + 4.8, yOffset, 0);
+          else if (ring === "top") rm.position.set(0, yOffset + h / 2 + 4.8, 0);
+          baseGroup.add(rm);
         }
-      }
-      if (!tGeo) {
-        const f = loadedFonts[activeFontKey] || loadedFonts["preset-bold"] || loadedFonts["preset-optimer"];
-        if (f) {
-          tGeo = new TextGeometry(rawName, {
-            font: f,
-            size: 13,
+
+        if (loadedFont) {
+          const tGeo = new TextGeometry(word, {
+            font: loadedFont,
+            size: 12.2,
             depth: relief,
-            curveSegments: 12,
+            curveSegments: 10,
             bevelEnabled: false
           });
+          tGeo.computeBoundingBox();
+          const bb = tGeo.boundingBox;
+          const cx = (bb.max.x + bb.min.x) / 2;
+          const cy = (bb.max.y + bb.min.y) / 2;
+          tGeo.translate(-cx, yOffset - cy, thick + 0.15);
+          textGroup.add(new THREE.Mesh(tGeo, textMat));
         }
-      }
-
-      if (tGeo) {
-        tGeo.computeBoundingBox();
-        const bb = tGeo.boundingBox;
-        const cx = (bb.max.x + bb.min.x) / 2;
-        const cy = (bb.max.y + bb.min.y) / 2;
-        tGeo.translate(-cx, -cy, thick + 0.35);
-        textGroup.add(new THREE.Mesh(tGeo, textMat));
-      }
+      });
 
       modelGroup.position.set(0, 0, 0);
       const box = new THREE.Box3().setFromObject(modelGroup);
@@ -498,26 +427,17 @@
           const ia = idx ? idx.getX(t * 3) : t * 3;
           const ib = idx ? idx.getX(t * 3 + 1) : t * 3 + 1;
           const ic = idx ? idx.getX(t * 3 + 2) : t * 3 + 2;
-
           tmpVec.fromBufferAttribute(pos, ia).applyMatrix4(obj.matrixWorld);
           const v1 = getVertexIndex(tmpVec.x, tmpVec.y, tmpVec.z);
-
           tmpVec.fromBufferAttribute(pos, ib).applyMatrix4(obj.matrixWorld);
           const v2 = getVertexIndex(tmpVec.x, tmpVec.y, tmpVec.z);
-
           tmpVec.fromBufferAttribute(pos, ic).applyMatrix4(obj.matrixWorld);
           const v3 = getVertexIndex(tmpVec.x, tmpVec.y, tmpVec.z);
-
-          if (v1 !== v2 && v2 !== v3 && v3 !== v1) {
-            triangles.push([v1, v2, v3]);
-          }
+          if (v1 !== v2 && v2 !== v3 && v3 !== v1) triangles.push([v1, v2, v3]);
         }
       });
-
       if (!vertices.length || !triangles.length) return null;
-      const vXml = vertices.map(([x, y, z]) => `<vertex x="${x}" y="${y}" z="${z}" />`).join("");
-      const tXml = triangles.map(([a, b, c]) => `<triangle v1="${a}" v2="${b}" v3="${c}" />`).join("");
-      return `<vertices>${vXml}</vertices><triangles>${tXml}</triangles>`;
+      return `<vertices>${vertices.map(([x, y, z]) => `<vertex x="${x}" y="${y}" z="${z}" />`).join("")}</vertices><triangles>${triangles.map(([a, b, c]) => `<triangle v1="${a}" v2="${b}" v3="${c}" />`).join("")}</triangles>`;
     }
 
     const crcTable = (() => {
@@ -545,130 +465,89 @@
         const crc = crc32(dataBytes);
         const lh = new Uint8Array(30 + nameBytes.length);
         const lv = new DataView(lh.buffer);
-        lv.setUint32(0, 0x04034b50, true);
-        lv.setUint16(4, 20, true);
-        lv.setUint16(8, 0, true);
-        lv.setUint32(14, crc, true);
-        lv.setUint32(18, dataBytes.length, true);
-        lv.setUint32(22, dataBytes.length, true);
-        lv.setUint16(26, nameBytes.length, true);
-        lh.set(nameBytes, 30);
-        localParts.push(lh, dataBytes);
+        lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint32(14, crc, true);
+        lv.setUint32(18, dataBytes.length, true); lv.setUint32(22, dataBytes.length, true); lv.setUint16(26, nameBytes.length, true);
+        lh.set(nameBytes, 30); localParts.push(lh, dataBytes);
 
         const ch = new Uint8Array(46 + nameBytes.length);
         const cv = new DataView(ch.buffer);
-        cv.setUint32(0, 0x02014b50, true);
-        cv.setUint16(4, 20, true);
-        cv.setUint16(6, 20, true);
-        cv.setUint32(16, crc, true);
-        cv.setUint32(20, dataBytes.length, true);
-        cv.setUint32(24, dataBytes.length, true);
-        cv.setUint16(28, nameBytes.length, true);
-        cv.setUint32(42, offset, true);
-        ch.set(nameBytes, 46);
-        centralParts.push(ch);
+        cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint32(16, crc, true);
+        cv.setUint32(20, dataBytes.length, true); cv.setUint32(24, dataBytes.length, true); cv.setUint16(28, nameBytes.length, true);
+        cv.setUint32(42, offset, true); ch.set(nameBytes, 46); centralParts.push(ch);
         offset += lh.length + dataBytes.length;
       });
       const centralSize = centralParts.reduce((a, b) => a + b.length, 0);
       const eocd = new Uint8Array(22);
       const ev = new DataView(eocd.buffer);
-      ev.setUint32(0, 0x06054b50, true);
-      ev.setUint16(8, entries.length, true);
-      ev.setUint16(10, entries.length, true);
-      ev.setUint32(12, centralSize, true);
-      ev.setUint32(16, offset, true);
+      ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, entries.length, true); ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true); ev.setUint32(16, offset, true);
       return new Blob([...localParts, ...centralParts, eocd], { type: "model/3mf" });
     }
 
     document.getElementById("export-3mf-btn").addEventListener("click", () => {
       const baseXml = groupTo3mfMeshXml(baseGroup);
       const textXml = groupTo3mfMeshXml(textGroup);
-      if (!baseXml || !textXml) {
-        feedback.textContent = "ยังไม่มีโมเดลสำหรับส่งออก 3MF";
-        return;
-      }
+      if (!baseXml || !textXml) { feedback.textContent = "ยังไม่มีโมเดลสำหรับส่งออก"; return; }
       const modelXml = `<?xml version="1.0" encoding="UTF-8"?>
-<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:m="http://schemas.microsoft.com/3dmanufacturing/material/2015/02" xmlns:p="http://schemas.microsoft.com/3dmanufacturing/production/2015/06">
-  <metadata name="BambuStudio:3mfVersion">1</metadata>
+<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:m="http://schemas.microsoft.com/3dmanufacturing/material/2015/02">
   <resources>
     <m:basematerials id="1">
       <m:base name="${baseStock.name}" displaycolor="${baseStock.hex}FF" />
       <m:base name="${textStock.name}" displaycolor="${textStock.hex}FF" />
     </m:basematerials>
-    <object id="2" name="Base_and_Ring" pid="1" pindex="0" type="model">
-      <mesh>${baseXml}</mesh>
-    </object>
-    <object id="3" name="Text_Relief" pid="1" pindex="1" type="model">
-      <mesh>${textXml}</mesh>
-    </object>
-    <object id="4" name="JET_Keychain_Multicolor" type="model">
+    <object id="2" name="Bubble_Base" pid="1" pindex="0" type="model"><mesh>${baseXml}</mesh></object>
+    <object id="3" name="Text_Relief" pid="1" pindex="1" type="model"><mesh>${textXml}</mesh></object>
+    <object id="4" name="JET_Bubble_Keychain" type="model">
       <components>
         <component objectid="2" path="/3D/3dmodel.model" />
         <component objectid="3" path="/3D/3dmodel.model" />
       </components>
     </object>
   </resources>
-  <build>
-    <item objectid="4" printable="1" />
-  </build>
+  <build><item objectid="4" printable="1" /></build>
 </model>`;
       const modelSettingsXml = `<?xml version="1.0" encoding="UTF-8"?>
 <config>
   <object id="4">
-    <metadata key="name" value="JET_Keychain_Multicolor" />
-    <part id="2" subtype="normal_part">
-      <metadata key="name" value="Base_and_Ring" />
-      <metadata key="extruder" value="1" />
-    </part>
-    <part id="3" subtype="normal_part">
-      <metadata key="name" value="Text_Relief" />
-      <metadata key="extruder" value="2" />
-    </part>
+    <metadata key="name" value="JET_Bubble_Keychain" />
+    <part id="2" subtype="normal_part"><metadata key="name" value="Bubble_Base" /><metadata key="extruder" value="1" /></part>
+    <part id="3" subtype="normal_part"><metadata key="name" value="Text_Relief" /><metadata key="extruder" value="2" /></part>
   </object>
 </config>`;
-      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml" />
-  <Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-model+xml" />
-</Types>`;
-      const relsXml = `<?xml version="1.0" encoding="UTF-8"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel" />
-</Relationships>`;
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml" /><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-model+xml" /></Types>`;
+      const relsXml = `<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel" /></Relationships>`;
       const blob = buildZip([
         { name: "[Content_Types].xml", content: contentTypesXml },
         { name: "_rels/.rels", content: relsXml },
         { name: "3D/3dmodel.model", content: modelXml },
         { name: "Metadata/model_settings.config", content: modelSettingsXml }
       ]);
-      const name = (nameInput.value || "Adisak").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-") || "adisak";
+      const slug = (nameInputs[0].value || "adisak").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-") || "adisak";
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `jet-3d-${styleMode}-${name}-multicolor.3mf`;
+      a.download = `jet-bubble-${slug}-${countRange.value}x.3mf`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      feedback.textContent = "ดาวน์โหลด .3MF (เชื่อมจุด manifold แล้ว) — หาก Slicer ยังเป็นสีเดียว ให้กดปุ่ม STL แยก 2 ไฟล์แล้วลากเข้าพร้อมกันเป็น Multi-part";
+      feedback.textContent = "ดาวน์โหลด .3MF Bubble Keychain เรียบร้อยแล้ว";
     });
 
     document.getElementById("export-stl-btn").addEventListener("click", () => {
       const exporter = new STLExporter();
-      const name = (nameInput.value || "Adisak").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-") || "adisak";
-      const files = [
-        { grp: baseGroup, suffix: "base" },
-        { grp: textGroup, suffix: "text" }
-      ];
-      files.forEach(({ grp, suffix }, idx) => {
-        const stlString = exporter.parse(grp, { binary: false });
-        const blob = new Blob([stlString], { type: "model/stl" });
+      const slug = (nameInputs[0].value || "adisak").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-") || "adisak";
+      [
+        { grp: baseGroup, suffix: "bubble-base" },
+        { grp: textGroup, suffix: "text-relief" }
+      ].forEach(({ grp, suffix }, idx) => {
+        const blob = new Blob([exporter.parse(grp, { binary: false })], { type: "model/stl" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `jet-3d-${styleMode}-${name}-${suffix}.stl`;
+        a.download = `jet-bubble-${slug}-${suffix}.stl`;
         setTimeout(() => a.click(), idx * 250);
         setTimeout(() => URL.revokeObjectURL(url), 1500);
       });
-      feedback.textContent = "ดาวน์โหลด STL แยก 2 ไฟล์ (base + text) เรียบร้อยแล้ว";
+      feedback.textContent = "ดาวน์โหลด STL แยก 2 ชิ้น (bubble-base + text-relief) แล้ว";
     });
 
     document.querySelectorAll("#style-pills .pill-btn").forEach((btn) => {
@@ -676,90 +555,51 @@
         document.querySelectorAll("#style-pills .pill-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         styleMode = btn.getAttribute("data-style");
-        userOverrodeFont = false;
-        fontSelect.value = STYLE_FONT_LOCK[styleMode];
         rebuildModel();
       });
     });
 
-    fontSelect.addEventListener("change", () => {
-      userOverrodeFont = true;
-      rebuildModel();
-    });
-
-    fontFileInput.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      if (!window.opentype) {
-        feedback.textContent = "กำลังโหลด opentype.js ลองอีกครั้งใน 1 วินาที";
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        try {
-          customOpentypeFont = window.opentype.parse(ev.target.result);
-          userOverrodeFont = true;
-          fontSelect.value = "custom-file";
-          feedback.textContent = "โหลดฟอนต์ " + file.name + " สำเร็จแล้ว";
-          rebuildModel();
-        } catch (err) {
-          feedback.textContent = "อ่านไฟล์ฟอนต์ไม่ได้ ลองใช้ไฟล์ .ttf หรือ .otf";
-        }
-      };
-      reader.readAsArrayBuffer(file);
-    });
-
-    [nameInput, thickRange, reliefRange, ringSelect].forEach((el) => {
+    [countRange, ringSelect, bubblePadRange, thickRange, reliefRange, ...nameInputs].forEach((el) => {
       el.addEventListener("input", rebuildModel);
       el.addEventListener("change", rebuildModel);
     });
 
     document.getElementById("reset-view").addEventListener("click", () => {
-      if (!camera || !controls) return;
-      camera.position.set(0, -45, 145);
+      camera.position.set(0, -60, 185);
       controls.target.set(0, 0, 0);
       controls.update();
     });
 
     document.getElementById("copy-brief-btn").addEventListener("click", () => {
+      const count = Number(countRange.value) || 1;
+      const list = nameInputs.slice(0, count).map((n, i) => `${i + 1}. ${(n.value || "").trim()}`).join(", ");
       const summary = [
-        "สั่งทำพวงกุญแจ/ป้ายชื่อ 3D — JET Custom 3D",
-        "ชื่อ: " + ((nameInput.value || "Adisak").trim() || "Adisak"),
+        "บรีฟพวงกุญแจ Bubble Name — JET Custom 3D",
+        "จำนวน: " + count + " ชิ้น (" + list + ")",
         "สไตล์: " + styleMode,
         "ห่วง: " + ringSelect.value,
-        "ฟอนต์: " + (userOverrodeFont ? fontSelect.value : "ล็อกตามดีไซน์ (" + STYLE_FONT_LOCK[styleMode] + ")"),
-        "ความหนาฐาน: " + thickRange.value + " mm",
-        "ความนูน: " + reliefRange.value + " mm",
+        "ขอบบับเบิล: " + bubblePadRange.value + " mm | ฐาน: " + thickRange.value + " mm | ตัวอักษร: " + reliefRange.value + " mm",
         "สีฐาน/ห่วง: " + baseStock.name,
         "สีตัวอักษร: " + textStock.name
-      ].join("\n");
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(summary).then(() => {
-          feedback.textContent = "คัดลอกบรีฟเรียบร้อยแล้ว";
-        }).catch(() => { feedback.textContent = summary; });
-      } else {
-        feedback.textContent = summary;
-      }
+      ].join("
+");
+      navigator.clipboard?.writeText(summary).then(() => { feedback.textContent = "คัดลอกบรีฟเรียบร้อยแล้ว"; }).catch(() => { feedback.textContent = summary; });
     });
 
     window.addEventListener("resize", () => {
-      if (!renderer || !camera || !stage.clientWidth || !stage.clientHeight) return;
+      if (!stage.clientWidth || !stage.clientHeight) return;
       camera.aspect = stage.clientWidth / stage.clientHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(stage.clientWidth, stage.clientHeight);
     });
 
     refreshSwatches();
-    fontSelect.value = STYLE_FONT_LOCK[styleMode];
     rebuildModel();
-    function animate() {
+    (function animate() {
       requestAnimationFrame(animate);
-      if (controls && renderer && scene && camera) {
-        controls.update();
-        renderer.render(scene, camera);
-      }
-    }
-    animate();
+      controls.update();
+      renderer.render(scene, camera);
+    })();
   </script>
 </body>
 </html>
