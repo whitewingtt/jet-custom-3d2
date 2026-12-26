@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ออกแบบพวงกุญแจชื่อแบบ 3D ด้วยตัวเอง พิมพ์ชื่อหรือวาดลายมือ แล้วส่งออก STL">
+<title>JET Keychain Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+ <a class="brand" href="../" id="homeLink"><div class="brand-mark">J3D</div><div><strong>JET Custom 3D</strong><span class="brand-studio"> / KEYCHAIN STUDIO</span></div></a>
+ <div class="header-actions"><a class="quiet home" href="../">กลับหน้าหลัก</a><button class="quiet" id="resetAll">เริ่มใหม่</button></div>
+</header>
+<main>
+ <div class="intro"><div><h1>ออกแบบพวงกุญแจของคุณ</h1><p>สร้างชื่อในแบบของคุณ แล้วเปลี่ยนเป็นชิ้นงานพร้อมทดลองพิมพ์ 3D</p></div><span class="project-tag">BETA</span></div>
+ <div class="workspace">
+  <aside class="editor panel">
+   <div class="panel-title"><h2>ออกแบบชื่อ</h2></div>
+   <div class="tabs" role="tablist"><button class="tab active" data-mode="type" role="tab" aria-selected="true">พิมพ์ชื่อ</button><button class="tab" data-mode="draw" role="tab" aria-selected="false">วาดลายมือ</button></div>
+   <div id="typeControls">
+    <div class="field"><div class="label"><label for="name">ชื่อภาษาอังกฤษ</label><span id="count">5/16</span></div><input id="name" maxlength="16" value="NARIN" placeholder="Enter your name" autocomplete="off" spellcheck="false"></div>
+    <div class="field"><label>รูปแบบการเรียงตัวอักษร</label><div class="layout-options">
+     <button class="layout selected" data-layout="straight"><span class="sample straight">ABC</span><small>ติดกันตรง</small></button>
+     <button class="layout" data-layout="zigzag"><span class="sample zig"><i>A</i><i>B</i><i>C</i></span><small>ZigZag</small></button>
+     <button class="layout" data-layout="script"><span class="sample script">Abc</span><small>ตัวเขียน</small></button>
+    </div></div>
+    <div class="field"><label for="font">ฟอนต์</label><select id="font">
+     <option value="Mont">Montserrat Bold</option><option value="Poppins">Poppins Bold</option><option value="Caveat">Caveat Bold — Handwriting</option><option value="Bebas">Bebas Neue</option><option value="Playfair">Display Serif Bold</option>
+    </select></div>
+    <div class="field"><div class="label"><label for="spacing">ระยะห่างตัวอักษร</label><output id="spacingOut"></output></div><input type="range" id="spacing" min="-25" max="10" value="-10" step="1"><div class="range-ends"><span>ชิด</span><span>ห่าง</span></div></div>
+    <div class="field hidden" id="zigField"><div class="label"><label for="zig">ความสูงสลับ</label><output id="zigOut"></output></div><input type="range" id="zig" min="0" max="30" value="15"></div>
+   </div>
+   <div id="drawControls" class="hidden">
+    <p class="hint draw-instructions">วาดชื่อด้วยเมาส์หรือนิ้วบนพื้นที่วาด ระบบจะเชื่อมเส้นที่แยกกันให้โดยอัตโนมัติ</p>
+    <div class="field"><div class="label"><label for="pen">ขนาดปากกา</label><output id="penOut"></output></div><input id="pen" type="range" min="8" max="36" step="2" value="18"></div>
+    <div class="draw-tools"><button id="undo" class="secondary">ย้อนกลับ</button><button id="clearDraw" class="secondary">ล้างภาพ</button></div>
+    <button id="example" class="text-button">ลองลายมือตัวอย่าง</button>
+   </div>
+   <div class="section-divider"></div>
+   <h3>ขนาดและการพิมพ์</h3>
+   <div class="field"><div class="label"><label for="width">ความกว้างชื่อ</label><output id="widthOut"></output></div><input type="range" id="width" min="40" max="100" value="65" step="1"></div>
+   <div class="field"><div class="label"><label for="depth">ความหนาชิ้นงาน</label><output id="depthOut"></output></div><input type="range" id="depth" min="2" max="6" value="3.5" step=".5"></div>
+   <div class="field"><div class="label"><label for="bridge">ความหนาจุดเชื่อม</label><output id="bridgeOut"></output></div><input type="range" id="bridge" min="1.6" max="4" step=".2" value="2.4"></div>
+   <div class="section-divider"></div>
+   <h3>ห่วงกุญแจ</h3>
+   <div class="ring-options" id="ringOptions">
+    <button data-ring="left" class="selected">ซ้าย</button><button data-ring="right">ขวา</button><button data-ring="top">ด้านบน</button><button data-ring="none">ไม่มี</button>
+   </div>
+   <div class="field" id="holeField"><div class="label"><label for="hole">เส้นผ่านศูนย์กลางรู</label><output id="holeOut"></output></div><input type="range" id="hole" min="3" max="7" step=".5" value="5"></div>
+  </aside>
+  <section class="center">
+   <div class="panel drawing-panel hidden" id="drawingPanel">
+    <div class="panel-title"><h2>พื้นที่วาดลายมือ</h2><span>ลากเพื่อเขียน</span></div>
+    <canvas id="drawCanvas" width="800" height="340" aria-label="พื้นที่วาดชื่อ"></canvas>
+    <div class="drawing-foot">วาดให้ตัวอักษรใกล้กัน เพื่อให้จุดเชื่อมดูเป็นธรรมชาติ</div>
+   </div>
+   <div class="panel preview">
+    <div class="panel-title viewport-header"><div><h2>ตัวอย่างโมเดล 3D</h2><p>หมุนด้วยการลาก · ซูมด้วยการเลื่อน</p></div><div class="views"><button id="viewFront" title="มุมด้านหน้า">ตรง</button><button class="selected" id="viewIso" title="มุมสามมิติ">3D</button><button id="viewReset" title="คืนมุมมอง">รีเซ็ต</button></div></div>
+    <div id="viewport">
+     <div class="stage-grid"></div><canvas id="glCanvas" aria-label="ตัวอย่างโมเดล 3D"></canvas><canvas id="fallbackCanvas" class="hidden"></canvas>
+     <div class="empty-state hidden" id="emptyState">วาดหรือพิมพ์ชื่อเพื่อดูตัวอย่าง</div>
+     <div class="stage-label"><span class="model-dot"></span><span id="previewStatus">กำลังเตรียมโมเดล</span></div>
+     <div class="zoom-controls"><button id="minus" aria-label="ซูมออก">−</button><button id="plus" aria-label="ซูมเข้า">+</button></div>
+     <div class="axis"><span class="axis-y">Y</span><span class="axis-x">X</span><span class="axis-z">Z</span></div>
+     <div class="size-label" id="dimensionLabel">— mm</div>
+    </div>
+    <div class="preview-foot"><span id="geometryMeta">รอสร้างโมเดล</span><span>หน่วย: mm</span></div>
+   </div>
+   <div class="panel color-panel">
+    <div class="color-head"><div><h2>สีสำหรับพิมพ์</h2><p>เลือกได้สูงสุด 4 สี · ส่งออกแยกชิ้นส่วนใน 3MF</p></div><select id="colorCount" aria-label="จำนวนสี"><option value="1">1 สี</option><option value="2" selected>2 สี</option><option value="3">3 สี</option><option value="4">4 สี</option></select></div>
+    <div class="color-slots" id="colorSlots"></div>
+    <div class="palette-row"><span id="activeColorLabel">เลือกสีฐาน</span><div class="swatches" id="colors"></div><input type="color" id="customColor" value="#303642" title="กำหนดสีเอง" aria-label="กำหนดสีเอง"></div>
+    <div class="field" id="topHeightField"><div class="label"><label for="topHeight">ความหนาชั้นสีด้านบน</label><output id="topHeightOut">0.8 mm</output></div><input type="range" id="topHeight" min=".4" max="1.6" value=".8" step=".2"><p class="hint">สีแรกเป็นฐาน สีอื่นอยู่บนผิวด้านบน แบ่งตามแนวซ้ายไปขวา</p></div>
+   </div>
+  </section>
+  <aside class="summary panel">
+   <h2>สรุปชิ้นงาน</h2><div class="summary-name" id="summaryName">NARIN</div>
+   <dl class="specs"><div><dt>ขนาดรวม</dt><dd id="summarySize">—</dd></div><div><dt>ความหนา</dt><dd id="summaryDepth">3.5 mm</dd></div><div><dt>สีพิมพ์</dt><dd id="summaryColor"></dd></div><div><dt>ปริมาตร</dt><dd id="summaryVolume">—</dd></div></dl>
+   <div class="check-card"><div class="check-icon" id="checkIcon">•</div><div><strong id="checkTitle">กำลังเตรียมโมเดล</strong><p id="checkDetail">ตรวจสอบการเชื่อมตัวอักษร</p></div></div>
+   <button class="generate" id="generate">Generate 3D <span>สร้างโมเดล</span></button>
+   <button class="download primary-download" id="download3mf" disabled>ดาวน์โหลด 3MF หลายสี</button>
+   <button class="download" id="downloadParts" disabled>STL แยกสี (.zip)</button>
+   <button class="download" id="download" disabled>STL ชิ้นเดียว</button>
+   <button class="download secondary" id="saveDesign" disabled>บันทึกข้อมูลแบบ (JSON)</button>
+   <p class="notice" id="exportStatus" aria-live="polite">กด Generate 3D เพื่อยืนยันแบบและเปิดปุ่มดาวน์โหลด</p>
+   <div class="section-divider"></div>
+   <h3>ก่อนนำไปพิมพ์</h3>
+   <p class="hint">3MF เก็บสีและชิ้นส่วนที่จัดตำแหน่งแล้ว หาก Slicer ไม่อ่านสี ให้กำหนด Filament Slot หรือโหลด STL แยกสีพร้อมกัน ตรวจความหนาเส้นและรูห่วงก่อนผลิตจริง</p>
+  </aside>
+ </div>
+</main><footer>JET Custom 3D · Keychain Designer</footer>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
