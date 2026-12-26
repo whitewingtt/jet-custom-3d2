@@ -1,5 +1,5 @@
 // 3MF Core mesh materials + slicer-specific per-volume filament assignments.
-import {clipBand,extrude} from './smooth.mjs?v=4';
+import {clipBand,extrude} from './smooth.mjs?v=5';
 const encoder=new TextEncoder();
 const xmlEscape=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const num=n=>Number(n.toFixed(6)).toString();

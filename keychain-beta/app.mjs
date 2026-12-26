@@ -1,6 +1,6 @@
-import {PPM,components,connect,repair,ring,crop,bounds,disk} from './geometry.mjs?v=4';
-import {bandIndex,makeParts,export3MF} from './export.mjs?v=4';
-import {smoothMesh} from './smooth.mjs?v=4';
+import {PPM,components,connect,repair,ring,crop,bounds,disk} from './geometry.mjs?v=5';
+import {bandIndex,makeParts,export3MF} from './export.mjs?v=5';
+import {smoothMesh} from './smooth.mjs?v=5';
 const $=id=>document.getElementById(id);
 const defaults={name:'NARIN',font:'Mont',spacing:-10,zig:15,width:65,depth:3.5,bridge:2.4,hole:5,pen:18};
 const colors=[['Orange','#f97316'],['Ivory','#f4f2e9'],['Charcoal','#303642'],['Coral','#ef7674'],['Lavender','#a597ed'],['Mint','#72c5ad'],['Blue','#5d92e4'],['Pink','#edabd0']];
@@ -9,7 +9,7 @@ let printPalette=[...defaultPalette],colorCount=2,activeSlot=0,exporting=false;
 const palette=()=>printPalette.slice(0,colorCount);
 const topHeight=()=>Math.max(.2,Math.min(num('topHeight'),num('depth')-.8));
 const slotLabel=i=>colorCount===1?'ทั้งชิ้น':i===0?'ฐาน':colorCount===2?'ด้านบน':colorCount===3?['','ซ้าย','ขวา'][i]:['','ซ้าย','กลาง','ขวา'][i];
-let mode='type',layout='straight',ringSide='left',strokes=[],current=null,mesh=null,modelMask=null,generated=false,revision=0,timeout,latestData=null,building=false;
+let mode='type',layout='straight',ringSide='left',strokes=[],current=null,drawingUndo=[],drawingRedo=[],mesh=null,modelMask=null,generated=false,revision=0,timeout,latestData=null,building=false;
 const num=id=>+$(id).value, cleanName=()=>$('name').value.replace(/[^a-zA-Z0-9 '\-]/g,'').trim();
 const setText=(id,value)=>$(id).textContent=value;
 const hide=(id,value)=>$(id).classList.toggle('hidden',value);
@@ -21,13 +21,19 @@ function syncControls(){
  setText('summaryDepth',num('depth').toFixed(1)+' mm');
  $('topHeight').max=Math.min(1.6,num('depth')-.8).toFixed(1);setText('topHeightOut',topHeight().toFixed(1)+' mm');
  hide('zigField',layout!=='zigzag');hide('holeField',ringSide==='none');
- $('undo').disabled=!strokes.length;$('clearDraw').disabled=!strokes.length;
+ $('undo').disabled=!drawingUndo.length;$('redo').disabled=!drawingRedo.length;$('clearDraw').disabled=!strokes.length;
 }
 function setExportEnabled(yes){generated=yes;for(const id of ['download3mf','saveDesign'])$(id).disabled=!yes||exporting;}
 function markDirty(){setExportEnabled(false);setText('exportStatus','กด Generate 3D เพื่อยืนยันแบบและเปิดปุ่มดาวน์โหลด');}
 function queue(){revision++;syncControls();markDirty();$('generate').disabled=true;setText('previewStatus','กำลังอัปเดต');clearTimeout(timeout);const v=revision;timeout=setTimeout(()=>build(v,false),150);}
+const mobileToolButtons=[...document.querySelectorAll('[data-mobile-tool]')];
+function selectMobileTool(tool){
+ document.body.dataset.tool=tool;
+ for(const b of mobileToolButtons){const selected=b.dataset.mobileTool===tool;b.classList.toggle('selected',selected);b.setAttribute('aria-selected',String(selected));}
+}
+for(const b of mobileToolButtons)b.onclick=()=>selectMobileTool(b.dataset.mobileTool);
 function switchMode(newMode){
- mode=newMode;document.querySelectorAll('.tab').forEach(b=>{b.classList.toggle('active',b.dataset.mode===mode);b.setAttribute('aria-selected',String(b.dataset.mode===mode));});
+ mode=newMode;document.body.dataset.mode=mode;$('mobileNameTab').textContent=mode==='type'?'ชื่อ':'วาด';selectMobileTool('name');document.querySelectorAll('.tab').forEach(b=>{b.classList.toggle('active',b.dataset.mode===mode);b.setAttribute('aria-selected',String(b.dataset.mode===mode));});
  hide('typeControls',mode!=='type');hide('drawControls',mode!=='draw');hide('drawingPanel',mode!=='draw');redraw();queue();
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));
@@ -68,26 +74,29 @@ function redraw(){drawCtx.clearRect(0,0,800,340);for(const s of strokes)paintStr
 function point(e){const r=drawCanvas.getBoundingClientRect();return{x:Math.max(0,Math.min(800,(e.clientX-r.left)*800/r.width)),y:Math.max(0,Math.min(340,(e.clientY-r.top)*340/r.height))};}
 drawCanvas.addEventListener('pointerdown',e=>{if(e.button>0||current)return;drawCanvas.setPointerCapture(e.pointerId);current={pen:num('pen'),points:[point(e)],pointer:e.pointerId};revision++;clearTimeout(timeout);markDirty();$('generate').disabled=true;redraw();});
 drawCanvas.addEventListener('pointermove',e=>{if(!current||current.pointer!==e.pointerId)return;const p=point(e),last=current.points.at(-1);if(Math.hypot(p.x-last.x,p.y-last.y)>1.4){current.points.push(p);redraw();}});
-function endStroke(e){if(!current||current.pointer!==e.pointerId)return;strokes.push({pen:current.pen,points:current.points});current=null;redraw();queue();}
+function checkpointDrawing(){drawingUndo.push(strokes.slice());if(drawingUndo.length>100)drawingUndo.shift();drawingRedo=[];}
+function changeDrawing(){redraw();queue();}
+function endStroke(e){if(!current||current.pointer!==e.pointerId)return;checkpointDrawing();strokes.push({pen:current.pen,points:current.points});current=null;changeDrawing();}
 drawCanvas.addEventListener('pointerup',endStroke);drawCanvas.addEventListener('pointercancel',endStroke);
-$('undo').onclick=()=>{strokes.pop();redraw();queue();};
-$('clearDraw').onclick=()=>{strokes=[];redraw();queue();};
+$('undo').onclick=()=>{if(!drawingUndo.length||current)return;drawingRedo.push(strokes.slice());strokes=drawingUndo.pop();changeDrawing();};
+$('redo').onclick=()=>{if(!drawingRedo.length||current)return;drawingUndo.push(strokes.slice());strokes=drawingRedo.pop();changeDrawing();};
+$('clearDraw').onclick=()=>{if(!strokes.length)return;checkpointDrawing();strokes=[];changeDrawing();};
 $('example').onclick=()=>{
  // Original continuous handwritten-style example, with a dot to demonstrate automatic joins.
  const pts=[[70,207],[99,190],[127,144],[155,89],[174,65],[183,88],[164,125],[146,146],[133,174],[127,207],[142,235],[170,228],[198,201],[220,165],[235,145],[245,160],[230,200],[226,225],[247,229],[268,203],[285,163],[302,143],[307,169],[291,207],[303,231],[327,218],[340,191],[360,159],[380,143],[397,157],[386,181],[361,190],[342,200],[345,220],[365,230],[395,214],[430,186],[464,157],[493,149],[510,166],[500,186],[478,199],[449,205],[454,222],[477,229],[505,215],[540,191],[568,168],[593,152],[599,166],[581,197],[582,224],[606,228],[638,208],[664,180],[680,173],[695,187],[688,208],[670,223],[649,226],[682,228],[723,211]];
- strokes=[{pen:21,points:pts.map(([x,y])=>({x,y}))}];redraw();queue();
+ checkpointDrawing();strokes=[{pen:21,points:pts.map(([x,y])=>({x,y}))}];redraw();queue();
 };
 function canvasOf(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
 function alphaBounds(c){const ctx=c.getContext('2d',{willReadFrequently:true}),{data}=ctx.getImageData(0,0,c.width,c.height);let x0=c.width,y0=c.height,x1=-1,y1=-1;
  for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(data[(y*c.width+x)*4+3]>100){x0=Math.min(x,x0);y0=Math.min(y,y0);x1=Math.max(x,x1);y1=Math.max(y,y1);}
  return x1<0?null:{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1};
 }
-async function typedCanvas(name,font,spacing,zig,style){
+async function typedCanvas(name,font,spacing,zig,style,width){
  await document.fonts.load('140px "'+font+'"');
  const fontSpec='140px "'+font+'"',measure=canvasOf(1,1).getContext('2d');measure.font=fontSpec;
  const glyphs=[...name];const metrics=glyphs.map(x=>measure.measureText(x));
  const adv=metrics.map(m=>Math.max(15,m.width+spacing*1.4));
- const wr=Math.ceil(adv.reduce((s,a)=>s+a,0)+170),resolution=3;const c=canvasOf(Math.max(200,wr)*resolution,360*resolution),ctx=c.getContext('2d',{willReadFrequently:true});ctx.scale(resolution,resolution);
+ const wr=Math.ceil(adv.reduce((s,a)=>s+a,0)+170),resolution=Math.max(3,Math.min(12,Math.ceil(width*PPM/Math.max(120,wr-160))));const c=canvasOf(Math.max(200,wr)*resolution,360*resolution),ctx=c.getContext('2d',{willReadFrequently:true});ctx.scale(resolution,resolution);
  ctx.font=fontSpec;ctx.fillStyle='#111';ctx.strokeStyle='#111';ctx.lineJoin='round';ctx.lineCap='round';ctx.lineWidth=3.5;ctx.textBaseline='alphabetic';
  let x=65;
  // Preserve glyph baselines; negative spacing overlaps neighbors.
@@ -106,7 +115,11 @@ function makeMask(source,desiredWidth,bridge,hole,side){
  const data=ctx.getImageData(0,0,w,h).data,mask=new Uint8Array(w*h);
  // A sub-millimeter outline adds printable support to fine text strokes.
  for(let i=0;i<mask.length;i++)if(data[i*4+3]>105)mask[i]=1;
- const expanded=mask.slice(),r=Math.max(1,Math.round(PPM*.23));for(let i=0;i<mask.length;i++)if(mask[i])disk(expanded,w,h,i%w,Math.floor(i/w),r);
+ const expanded=mask.slice(),r=Math.max(1,Math.round(PPM*.23));for(let i=0;i<mask.length;i++)if(mask[i]){
+  const x=i%w,y=(i/w)|0;
+  // Only boundary pixels can expand the exterior; avoid millions of redundant disks.
+  if(x===0||y===0||x===w-1||y===h-1||!mask[i-1]||!mask[i+1]||!mask[i-w]||!mask[i+w])disk(expanded,w,h,x,y,r);
+ }
  repair(expanded,w,h);
  const joins=connect(expanded,w,h,Math.max(bridge*PPM/2,1));
  ring(expanded,w,h,side,hole,bridge);repair(expanded,w,h);
@@ -130,8 +143,8 @@ async function build(v,confirm){
  try{
   if(snapshot.mode==='type'&&!snapshot.name||snapshot.mode==='draw'&&!strokes.length){if(v===revision)empty('พิมพ์ชื่อหรือวาดลายมือเพื่อเริ่มต้น');return;}
   let source;
-  if(snapshot.mode==='type')source=await typedCanvas(snapshot.name,snapshot.font,snapshot.letterSpacing,snapshot.zigzag,snapshot.layout);
-  else{source=canvasOf(800,340);const ctx=source.getContext('2d',{willReadFrequently:true});const saved=structuredClone(strokes);snapshot.strokes=saved;for(const s of saved)paintStroke(ctx,s);}
+  if(snapshot.mode==='type')source=await typedCanvas(snapshot.name,snapshot.font,snapshot.letterSpacing,snapshot.zigzag,snapshot.layout,snapshot.nameWidthMm);
+  else{source=canvasOf(1600,680);const ctx=source.getContext('2d',{willReadFrequently:true});ctx.scale(2,2);const saved=structuredClone(strokes);snapshot.strokes=saved;for(const s of saved)paintStroke(ctx,s);}
   if(v!==revision)return;
   const solid=makeMask(source,snapshot.nameWidthMm,snapshot.bridgeMm,snapshot.holeMm,snapshot.ring);
   if(!solid){empty('ยังไม่มีลายเส้น');return;}
@@ -163,7 +176,7 @@ async function downloadColorFile(){
 }
 $('download3mf').onclick=downloadColorFile;
 $('saveDesign').onclick=()=>{if(!generated||!latestData)return;downloadBlob(new Blob([JSON.stringify({...latestData,printColors:palette(),topColorHeightMm:topHeight(),units:'mm'},null,2)],{type:'application/json'}),'JET-keychain-design.json');};
-$('resetAll').onclick=()=>{for(const [k,v] of Object.entries(defaults))$(k).value=v;layout='straight';ringSide='left';document.querySelectorAll('[data-layout]').forEach(x=>x.classList.toggle('selected',x.dataset.layout===layout));document.querySelectorAll('[data-ring]').forEach(x=>x.classList.toggle('selected',x.dataset.ring===ringSide));strokes=[];current=null;printPalette=[...defaultPalette];colorCount=2;activeSlot=0;$('topHeight').value=.8;syncColorUI();resetView();switchMode('type');};
+$('resetAll').onclick=()=>{for(const [k,v] of Object.entries(defaults))$(k).value=v;layout='straight';ringSide='left';document.querySelectorAll('[data-layout]').forEach(x=>x.classList.toggle('selected',x.dataset.layout===layout));document.querySelectorAll('[data-ring]').forEach(x=>x.classList.toggle('selected',x.dataset.ring===ringSide));strokes=[];current=null;drawingUndo=[];drawingRedo=[];printPalette=[...defaultPalette];colorCount=2;activeSlot=0;$('topHeight').value=.8;syncColorUI();resetView();switchMode('type');};
 
 // GPU preview uses the same contour as the 3MF.
 const canvas=$('glCanvas'),fallback=$('fallbackCanvas'),viewport=$('viewport');

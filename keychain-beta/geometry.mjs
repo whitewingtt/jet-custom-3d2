@@ -1,5 +1,6 @@
 // Printable solid grid extrusion. Distances and dimensions in millimeters.
-export const PPM=12;
+// Fine outline sampling: 0.0357 mm between source pixels.
+export const PPM=28;
 export function components(mask,w,h) {
  const labels=new Int32Array(mask.length);const queue=new Int32Array(mask.length);let count=0;
  for(let i=0;i<mask.length;i++) if(mask[i]&&!labels[i]){
@@ -28,14 +29,14 @@ export function bounds(mask,w,h){
 }
 export function connect(mask,w,h,r){
  const {count,labels}=components(mask,w,h);if(count<2)return 0;
- const origin=new Int32Array(mask.length),distance=new Int32Array(mask.length),queue=new Int32Array(mask.length);
+ const origin=new Int32Array(mask.length),queue=new Int32Array(mask.length);
  let end=0;for(let i=0;i<mask.length;i++)if(labels[i]){origin[i]=i;queue[end++]=i;}
  const edges=new Map();
  for(let head=0;head<end;head++){
   const p=queue[head],x=p%w,y=(p/w)|0;
   for(const q of [x>0?p-1:-1,x<w-1?p+1:-1,y>0?p-w:-1,y<h-1?p+w:-1]){
    if(q<0)continue;
-   if(!labels[q]){labels[q]=labels[p];origin[q]=origin[p];distance[q]=distance[p]+1;queue[end++]=q;}
+   if(!labels[q]){labels[q]=labels[p];origin[q]=origin[p];queue[end++]=q;}
    else if(labels[p]!==labels[q]){
     const a=origin[p],b=origin[q],dist=Math.hypot(a%w-b%w,Math.floor(a/w)-Math.floor(b/w));
     const key=Math.min(labels[p],labels[q])+':'+Math.max(labels[p],labels[q]);

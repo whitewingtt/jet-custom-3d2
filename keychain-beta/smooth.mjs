@@ -1,6 +1,6 @@
 // Contour-based, indexed, watertight extrusion in millimeters.
 import earcut, {deviation} from './earcut.mjs';
-import {PPM} from './geometry.mjs?v=4';
+import {PPM} from './geometry.mjs?v=5';
 const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
 function area(loop){let s=0;for(let i=0,j=loop.length-1;i<loop.length;j=i++)s+=loop[j][0]*loop[i][1]-loop[i][0]*loop[j][1];return s/2;}
 function distanceSq(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],q=dx*dx+dy*dy,t=q?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/q)):0;return (p[0]-a[0]-dx*t)**2+(p[1]-a[1]-dy*t)**2;}
@@ -29,6 +29,19 @@ function contours(mask,w,h){
  while(next.size){const start=next.keys().next().value;let k=start;const points=[];do{points.push([(k%stride-w/2)/PPM,(h/2-Math.floor(k/stride))/PPM]);const n=next.get(k);if(n===undefined)throw Error('Open contour');next.delete(k);k=n;}while(k!==start);if(points.length>=3)loops.push(points);}
  return loops;
 }
+// Smooth the tiny grid stair steps before simplification. Two short binomial passes
+// move the contour only a fraction of a millimeter, retaining deliberate sharp corners.
+function smoothContour(loop){
+ if(loop.length<12)return loop;
+ let result=loop;
+ const weights=[1,4,6,4,1];
+ for(let pass=0;pass<2;pass++){
+  const n=result.length;result=result.map((_,i)=>{
+   let x=0,y=0;for(let j=-2;j<=2;j++){const p=result[(i+j+n)%n],w=weights[j+2];x+=p[0]*w;y+=p[1]*w;}return [x/16,y/16];
+  });
+ }
+ return Math.sign(area(result))===Math.sign(area(loop))?result:loop;
+}
 function planarize(loops){
  const outer=loops.filter(x=>area(x)>0),holes=loops.filter(x=>area(x)<0);
  if(outer.length!==1)throw Error('Expected one connected contour');
@@ -42,7 +55,7 @@ function planarize(loops){
 // Earcut can legally omit collinear vertices and bridge a hole along an existing edge.
 // Split any resulting T-junctions before extrusion, so shared edges have identical endpoints.
 function splitTJunctions(planar){
- const {vertices,triangles}=planar,limit=vertices.length,used=[...new Set(triangles.flat())],out=[];
+ const {vertices,triangles}=planar,used=[...new Set(triangles.flat())],out=[];
  for(const t of triangles){
   const perimeter=[];
   for(let j=0;j<3;j++){
@@ -74,8 +87,8 @@ function checkBoundary(p){
 export function smoothPlanar(mask,w,h){
  const raw=contours(mask,w,h);
  // Subpixel-scale contour simplification removes stair steps without losing sharp corners.
- for(const tol of [.115,.075,.035,0]){
-  try{const loops=raw.map(p=>simplifyLoop(p,tol));let p=planarize(loops);try{checkBoundary(p);}catch{p=splitTJunctions(p);checkBoundary(p);}return {...p,width:w/PPM,height:h/PPM,minX:-w/PPM/2,maxX:w/PPM/2};}catch(e){if(!tol)throw e;}
+ for(const [tol,filtered] of [[.019,true],[.027,true],[.04,true],[.035,false],[.025,false],[0,false]]){
+  try{const loops=raw.map(p=>simplifyLoop(filtered?smoothContour(p):p,tol));let p=planarize(loops);try{checkBoundary(p);}catch{p=splitTJunctions(p);checkBoundary(p);}return {...p,width:w/PPM,height:h/PPM,minX:-w/PPM/2,maxX:w/PPM/2};}catch(e){if(!tol)throw e;}
  }
 }
 function clip(poly,x,greater){

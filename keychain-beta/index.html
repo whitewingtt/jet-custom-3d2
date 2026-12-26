@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="ออกแบบพวงกุญแจชื่อแบบ 3D ด้วยตัวเอง พิมพ์ชื่อหรือวาดลายมือ แล้วส่งออก 3MF หลายสี">
 <title>JET Keychain Studio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=5.3">
 </head>
-<body>
+<body data-mode="type" data-tool="name">
 <header class="header">
  <a class="brand" href="https://whitewingtt.github.io/jet-custom-3d2/" id="homeLink"><div class="brand-mark">J3D</div><div><strong>JET Custom 3D</strong><span class="brand-studio"> / KEYCHAIN STUDIO</span></div></a>
  <div class="header-actions"><a class="quiet home" href="https://whitewingtt.github.io/jet-custom-3d2/">กลับหน้าหลัก</a><button class="quiet" id="resetAll">เริ่มใหม่</button></div>
@@ -17,6 +17,7 @@
   <aside class="editor panel">
    <div class="panel-title"><h2>ออกแบบชื่อ</h2></div>
    <div class="tabs" role="tablist"><button class="tab active" data-mode="type" role="tab" aria-selected="true">พิมพ์ชื่อ</button><button class="tab" data-mode="draw" role="tab" aria-selected="false">วาดลายมือ</button></div>
+   <div id="mobileName" class="mobile-group mobile-page name-page" data-mobile-page="name">
    <div id="typeControls">
     <div class="field"><div class="label"><label for="name">ชื่อภาษาอังกฤษ</label><span id="count">5/16</span></div><input id="name" maxlength="16" value="NARIN" placeholder="Enter your name" autocomplete="off" spellcheck="false"></div>
     <div class="field"><label>รูปแบบการเรียงตัวอักษร</label><div class="layout-options">
@@ -33,25 +34,34 @@
    <div id="drawControls" class="hidden">
     <p class="hint draw-instructions">วาดชื่อด้วยเมาส์หรือนิ้วบนพื้นที่วาด ระบบจะเชื่อมเส้นที่แยกกันให้โดยอัตโนมัติ</p>
     <div class="field"><div class="label"><label for="pen">ขนาดปากกา</label><output id="penOut"></output></div><input id="pen" type="range" min="8" max="36" step="2" value="18"></div>
-    <div class="draw-tools"><button id="undo" class="secondary">ย้อนกลับ</button><button id="clearDraw" class="secondary">ล้างภาพ</button></div>
+    <div class="draw-tools"><button id="clearDraw" class="secondary">ล้างภาพ</button></div>
     <button id="example" class="text-button">ลองลายมือตัวอย่าง</button>
    </div>
+   </div>
+   <div id="mobileSize" class="mobile-group mobile-page" data-mobile-page="size">
    <div class="section-divider"></div>
    <h3>ขนาดและการพิมพ์</h3>
    <div class="field"><div class="label"><label for="width">ความกว้างชื่อ</label><output id="widthOut"></output></div><input type="range" id="width" min="40" max="100" value="65" step="1"></div>
    <div class="field"><div class="label"><label for="depth">ความหนาชิ้นงาน</label><output id="depthOut"></output></div><input type="range" id="depth" min="2" max="6" value="3.5" step=".5"></div>
    <div class="field"><div class="label"><label for="bridge">ความหนาจุดเชื่อม</label><output id="bridgeOut"></output></div><input type="range" id="bridge" min="1.6" max="4" step=".2" value="2.4"></div>
+   </div>
+   <div id="mobileRing" class="mobile-group mobile-page" data-mobile-page="ring">
    <div class="section-divider"></div>
    <h3>ห่วงกุญแจ</h3>
    <div class="ring-options" id="ringOptions">
     <button data-ring="left" class="selected">ซ้าย</button><button data-ring="right">ขวา</button><button data-ring="top">ด้านบน</button><button data-ring="none">ไม่มี</button>
    </div>
    <div class="field" id="holeField"><div class="label"><label for="hole">เส้นผ่านศูนย์กลางรู</label><output id="holeOut"></output></div><input type="range" id="hole" min="3" max="7" step=".5" value="5"></div>
+   </div>
   </aside>
   <section class="center">
+   <div class="canvas-area">
    <div class="panel drawing-panel hidden" id="drawingPanel">
-    <div class="panel-title"><h2>พื้นที่วาดลายมือ</h2><span>ลากเพื่อเขียน</span></div>
-    <canvas id="drawCanvas" width="800" height="340" aria-label="พื้นที่วาดชื่อ"></canvas>
+    <div class="panel-title drawing-header"><h2>พื้นที่วาดลายมือ</h2><div class="draw-history" aria-label="ประวัติการวาด">
+     <button id="undo" class="icon-button" type="button" title="ย้อนกลับ (Undo)" aria-label="ย้อนกลับ (Undo)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a5 5 0 1 1 0 10h-2"/></svg></button>
+     <button id="redo" class="icon-button" type="button" title="ทำซ้ำ (Redo)" aria-label="ทำซ้ำ (Redo)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5m5 5H10a5 5 0 1 0 0 10h2"/></svg></button>
+    </div></div>
+    <div class="draw-surface"><canvas id="drawCanvas" width="800" height="340" aria-label="พื้นที่วาดชื่อ"></canvas></div>
     <div class="drawing-foot">วาดให้ตัวอักษรใกล้กัน เพื่อให้จุดเชื่อมดูเป็นธรรมชาติ</div>
    </div>
    <div class="panel preview">
@@ -66,7 +76,15 @@
     </div>
     <div class="preview-foot"><span id="geometryMeta">รอสร้างโมเดล</span><span>หน่วย: mm</span></div>
    </div>
-   <div class="panel color-panel">
+   </div>
+   <nav class="mobile-tool-nav" aria-label="เครื่องมือออกแบบ" role="tablist">
+    <button id="mobileNameTab" role="tab" aria-controls="mobileName" aria-selected="true" class="selected" data-mobile-tool="name">ชื่อ</button>
+    <button role="tab" aria-controls="mobileSize" aria-selected="false" data-mobile-tool="size">ขนาด</button>
+    <button role="tab" aria-controls="mobileRing" aria-selected="false" data-mobile-tool="ring">ห่วง</button>
+    <button role="tab" aria-controls="mobileColor" aria-selected="false" data-mobile-tool="color">สี</button>
+    <button role="tab" aria-controls="mobileSummary" aria-selected="false" data-mobile-tool="summary">สรุป</button>
+   </nav>
+   <div class="panel color-panel mobile-page" id="mobileColor" data-mobile-page="color">
     <div class="color-head"><div><h2>สีสำหรับพิมพ์</h2><p>เลือกได้สูงสุด 4 สี · ส่งออกแยกชิ้นส่วนใน 3MF</p></div><select id="colorCount" aria-label="จำนวนสี"><option value="1">1 สี</option><option value="2" selected>2 สี</option><option value="3">3 สี</option><option value="4">4 สี</option></select></div>
     <div class="color-slots" id="colorSlots"></div>
     <div class="palette-row"><span id="activeColorLabel">เลือกสีฐาน</span><div class="swatches" id="colors"></div><input type="color" id="customColor" value="#303642" title="กำหนดสีเอง" aria-label="กำหนดสีเอง"></div>
@@ -74,11 +92,15 @@
    </div>
   </section>
   <aside class="summary panel">
+   <div class="mobile-group mobile-page summary-top" id="mobileSummary" data-mobile-page="summary">
    <h2>สรุปชิ้นงาน</h2><div class="summary-name" id="summaryName">NARIN</div>
    <dl class="specs"><div><dt>ขนาดรวม</dt><dd id="summarySize">—</dd></div><div><dt>ความหนา</dt><dd id="summaryDepth">3.5 mm</dd></div><div><dt>สีพิมพ์</dt><dd id="summaryColor"></dd></div><div><dt>ปริมาตร</dt><dd id="summaryVolume">—</dd></div></dl>
    <div class="check-card"><div class="check-icon" id="checkIcon">•</div><div><strong id="checkTitle">กำลังเตรียมโมเดล</strong><p id="checkDetail">ตรวจสอบการเชื่อมตัวอักษร</p></div></div>
+   </div>
+   <div class="summary-actions">
    <button class="generate" id="generate">Generate 3D <span>สร้างโมเดล</span></button>
    <button class="download primary-download" id="download3mf" disabled>ดาวน์โหลด 3MF หลายสี</button>
+   </div>
    <button class="download secondary" id="saveDesign" disabled>บันทึกข้อมูลแบบ (JSON)</button>
    <p class="notice" id="exportStatus" aria-live="polite">กด Generate 3D เพื่อยืนยันแบบและเปิดปุ่มดาวน์โหลด</p>
    <div class="section-divider"></div>
@@ -87,6 +109,6 @@
   </aside>
  </div>
 </main><footer>JET Custom 3D · Keychain Designer</footer>
-<script type="module" src="app.mjs?v=4"></script>
+<script type="module" src="app.mjs?v=5"></script>
 </body>
 </html>
