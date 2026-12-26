@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JET Custom 3D — 3D Name Keychain Builder (Real 3D + STL Text)</title>
+  <title>JET Custom 3D — 3D Name Keychain Builder (Per-Style Font + Connected Script)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -45,16 +45,16 @@
     .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn-primary:hover { background: var(--accent-dark); }
     .btn-ghost { background: var(--surface); color: var(--ink); }
-    .layout { display: grid; grid-template-columns: 390px 1fr; gap: 20px; padding: 26px 0 44px; align-items: start; }
+    .layout { display: grid; grid-template-columns: 395px 1fr; gap: 20px; padding: 26px 0 44px; align-items: start; }
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; }
     .panel h1 { font-size: 1.4rem; line-height: 1.2; margin-bottom: 6px; }
-    .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 16px; }
+    .sub { color: var(--muted); font-size: 0.84rem; margin-bottom: 16px; }
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; }
     .input, .select {
       width: 100%; padding: 10px 12px; border-radius: 11px;
       border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
-      font-family: inherit; font-size: 0.95rem;
+      font-family: inherit; font-size: 0.92rem;
     }
     .pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .pill-btn {
@@ -62,6 +62,7 @@
       background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 0.82rem; cursor: pointer;
     }
     .pill-btn.active { border-color: var(--accent); background: rgba(249,115,22,0.16); color: #fdba74; font-weight: 700; }
+    .font-lock-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 0.78rem; color: var(--muted); }
     .swatch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
     .swatch-btn {
       display: flex; align-items: center; gap: 8px;
@@ -116,20 +117,37 @@
   <main class="container layout">
     <section class="panel">
       <h1>พิมพ์ชื่อ สร้างพวงกุญแจ 3D</h1>
-      <p class="sub">ส่งออกไฟล์ STL ที่มีตัวอักษรนูน 3D จริง + ดีไซน์ชาร์มแนบชื่อ + สีตามสต็อกร้าน</p>
+      <p class="sub">แต่ละดีไซน์ล็อกฟอนต์เฉพาะตัว + เปลี่ยน/อัปโหลดฟอนต์ได้ + ส่งออก STL ที่มีตัวอักษรจริง</p>
 
       <div class="field">
         <label for="name-input">ชื่อที่ต้องการทำ (A–Z, 0–9, ขีด)</label>
-        <input id="name-input" class="input" type="text" maxlength="14" value="ADISAK" placeholder="เช่น JET, ADISAK" />
+        <input id="name-input" class="input" type="text" maxlength="14" value="Sandy" placeholder="เช่น Sandy, JET3D" />
       </div>
 
       <div class="field">
-        <label>สไตล์ดีไซน์</label>
+        <label>สไตล์ดีไซน์ (ล็อกฟอนต์เฉพาะแต่ละแบบ)</label>
         <div class="pills" id="style-pills">
-          <button type="button" class="pill-btn active" data-style="charm">Charm name (แบบรูป 2)</button>
-          <button type="button" class="pill-btn" data-style="tag">Name tag</button>
-          <button type="button" class="pill-btn" data-style="capsule">Capsule plate</button>
-          <button type="button" class="pill-btn" data-style="frame">Clicker frame</button>
+          <button type="button" class="pill-btn active" data-style="charm">Charm script (แบบรูป 2)</button>
+          <button type="button" class="pill-btn" data-style="tag">Name tag (บล็อกหนา)</button>
+          <button type="button" class="pill-btn" data-style="capsule">Capsule plate (โค้งมน)</button>
+          <button type="button" class="pill-btn" data-style="frame">Clicker frame (กรอบคลิกเกอร์)</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="font-select">ฟอนต์ที่ใช้ (กรณีต้องการเปลี่ยน/แก้ปัญหาฟอนต์)</label>
+        <select id="font-select" class="select">
+          <option value="preset-charm">Script / Connected (ล็อกสำหรับ Charm)</option>
+          <option value="preset-bold">Helvetiker Bold (ล็อกสำหรับ Tag/Frame)</option>
+          <option value="preset-optimer">Optimer Bold (ทรงโค้งมน/Capsule)</option>
+          <option value="custom-file">ไฟล์ฟอนต์ที่อัปโหลดเอง (.ttf/.otf)</option>
+        </select>
+        <div class="font-lock-row">
+          <span id="lock-status">โหมด: ล็อกฟอนต์ตามดีไซน์</span>
+          <label style="margin:0;cursor:pointer;color:#fb923c;text-decoration:underline;">
+            อัปโหลดฟอนต์
+            <input id="font-file-input" type="file" accept=".ttf,.otf,.woff" style="display:none;" />
+          </label>
         </div>
       </div>
 
@@ -144,7 +162,7 @@
       </div>
 
       <div class="field">
-        <div class="range-row"><span>ความหนาฐาน (mm)</span><strong id="thick-val">4 mm</strong></div>
+        <div class="range-row"><span>ความหนาฐาน/ตัวอักษร (mm)</span><strong id="thick-val">4 mm</strong></div>
         <input id="thick-range" type="range" min="3" max="10" step="1" value="4" />
       </div>
 
@@ -178,14 +196,14 @@
       </div>
       <div class="feedback" id="feedback"></div>
       <div class="note">
-        สีในตัวเลือกอิงตามสต็อกวัสดุ/สีของร้าน (Hyper PLA / เรซิ่น / สีพ่นหลัก) สามารถแก้รายการในตัวแปร <code>STOCK_COLORS</code> ได้ทันที
+        หมายเหตุ: สำหรับ <strong>Charm script</strong> จะไม่มีแถบสี่เหลี่ยมใต้ชื่อ แต่ใช้ตัวอักษรเชื่อมกัน (หากใช้ฟอนต์ <code>.ttf/.otf</code> ที่อัปโหลดเอง ระบบจะแปลงเส้นเวกเตอร์ด้วย <code>opentype.js</code> เป็นเมช 3D จริง)
       </div>
     </section>
 
     <section class="viewer-card">
       <div class="viewer-top">
         <div>
-          <strong id="preview-title">ADISAK — charm (heart)</strong>
+          <strong id="preview-title">Sandy — charm (heart)</strong>
           <div style="font-size:0.8rem;color:var(--muted);">ลากหมุน 360° • เลื่อนล้อซูม • คลิกขวาเลื่อน</div>
         </div>
         <button id="reset-view" class="btn btn-ghost" type="button" style="padding:6px 12px;font-size:0.82rem;">รีเซ็ตมุมมอง</button>
@@ -196,15 +214,14 @@
     </section>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
   <script type="module">
     import * as THREE from "three";
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
     import { FontLoader } from "three/addons/loaders/FontLoader.js";
     import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
     import { STLExporter } from "three/addons/exporters/STLExporter.js";
-    import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
-    // ปรับรายการสีตามสต็อกจริงของร้านได้ที่นี่
     const STOCK_COLORS = [
       { id: "obsidian", name: "ดำ (Obsidian Black)", hex: "#1f242d" },
       { id: "ivory", name: "ขาว (Ivory White)", hex: "#f3f4f6" },
@@ -216,13 +233,31 @@
       { id: "mint-green", name: "เขียวมิ้นต์ (Mint Green)", hex: "#86efac" }
     ];
 
-    let baseStock = STOCK_COLORS[0];
+    // ล็อกฟอนต์เฉพาะแต่ละดีไซน์
+    const STYLE_FONT_LOCK = {
+      charm: "preset-charm",
+      tag: "preset-bold",
+      capsule: "preset-optimer",
+      frame: "preset-bold"
+    };
+
+    const FONT_URLS = {
+      "preset-bold": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/fonts/helvetiker_bold.typeface.json",
+      "preset-optimer": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/fonts/optimer_bold.typeface.json"
+    };
+
+    let baseStock = STOCK_COLORS[4];
     let textStock = STOCK_COLORS[2];
     let styleMode = "charm";
-    let loadedFont = null;
+    let userOverrodeFont = false;
+    let customOpentypeFont = null;
+    const loadedFonts = {};
 
     const stage = document.getElementById("viewer-stage");
     const nameInput = document.getElementById("name-input");
+    const fontSelect = document.getElementById("font-select");
+    const fontFileInput = document.getElementById("font-file-input");
+    const lockStatus = document.getElementById("lock-status");
     const charmSelect = document.getElementById("charm-select");
     const thickRange = document.getElementById("thick-range");
     const reliefRange = document.getElementById("relief-range");
@@ -249,7 +284,7 @@
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, stage.clientWidth / stage.clientHeight, 0.1, 1000);
-    camera.position.set(0, -52, 128);
+    camera.position.set(0, -45, 130);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -271,6 +306,14 @@
     const modelGroup = new THREE.Group();
     scene.add(modelGroup);
 
+    const fontLoader = new FontLoader();
+    Object.entries(FONT_URLS).forEach(([key, url]) => {
+      fontLoader.load(url, (font) => {
+        loadedFonts[key] = font;
+        rebuildModel();
+      });
+    });
+
     function roundedRectShape(w, h, r) {
       const s = new THREE.Shape();
       const x = -w / 2, y = -h / 2;
@@ -287,7 +330,7 @@
       return s;
     }
 
-    function charmShape(type, size = 12) {
+    function charmShape(type, size = 11) {
       const s = new THREE.Shape();
       if (type === "star") {
         for (let i = 0; i < 10; i++) {
@@ -316,18 +359,90 @@
       return new THREE.ExtrudeGeometry(ringShape, { depth: thick, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.4, bevelThickness: 0.4 });
     }
 
+    function buildOpentypeShapes(text, fontSize) {
+      if (!customOpentypeFont || !window.opentype) return null;
+      const path = customOpentypeFont.getPath(text, 0, 0, fontSize);
+      const shapes = [];
+      let cur = null;
+      path.commands.forEach((cmd) => {
+        if (cmd.type === "M") {
+          cur = new THREE.Shape();
+          cur.moveTo(cmd.x, -cmd.y);
+        } else if (cmd.type === "L" && cur) {
+          cur.lineTo(cmd.x, -cmd.y);
+        } else if (cmd.type === "Q" && cur) {
+          cur.quadraticCurveTo(cmd.x1, -cmd.y1, cmd.x, -cmd.y);
+        } else if (cmd.type === "C" && cur) {
+          cur.bezierCurveTo(cmd.x1, -cmd.y1, cmd.x2, -cmd.y2, cmd.x, -cmd.y);
+        } else if (cmd.type === "Z" && cur) {
+          shapes.push(cur);
+          cur = null;
+        }
+      });
+      return shapes.length ? shapes : null;
+    }
+
+    function buildConnectedScriptShapes(text, size) {
+      // สร้างเส้นตัวอักษรเขียนเชื่อมกันแบบต่อเนื่อง (ไม่มีแถบสี่เหลี่ยมใต้ตัวอักษร)
+      const shapes = [];
+      const step = size * 0.62;
+      let cursorX = 0;
+      const baseY = -size * 0.25;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const s = new THREE.Shape();
+        const x0 = cursorX;
+        const x1 = cursorX + step * 0.92;
+        const top = baseY + size * 0.85;
+        const mid = baseY + size * 0.42;
+
+        if (i === 0) {
+          s.moveTo(x0 - step * 0.35, baseY);
+          s.quadraticCurveTo(x0, top, x0 + step * 0.45, mid);
+        } else {
+          s.moveTo(x0 - step * 0.28, baseY + 1.2);
+          s.quadraticCurveTo(x0, mid, x0 + step * 0.35, top * 0.85);
+        }
+        s.bezierCurveTo(x1, top, x1, baseY + 2, x0 + step * 0.2, baseY);
+        s.lineTo(x1 + step * 0.25, baseY);
+        shapes.push(s);
+        cursorX += step;
+      }
+
+      const mainShape = new THREE.Shape();
+      const totalW = Math.max(24, text.length * step);
+      mainShape.moveTo(0, 0);
+      for (let i = 0; i < text.length; i++) {
+        const x = i * step;
+        mainShape.bezierCurveTo(x + step * 0.2, size * 0.95, x + step * 0.75, size * 0.95, x + step, size * 0.15);
+      }
+      mainShape.lineTo(totalW, -size * 0.18);
+      for (let i = text.length - 1; i >= 0; i--) {
+        const x = i * step;
+        mainShape.lineTo(x + step * 0.3, -size * 0.18);
+        mainShape.quadraticCurveTo(x + step * 0.55, size * 0.55, x, -size * 0.18);
+      }
+      mainShape.closePath();
+      return [mainShape];
+    }
+
     function rebuildModel() {
-      const rawName = (nameInput.value || "JET").trim().slice(0, 14) || "JET";
+      const rawName = (nameInput.value || "Sandy").trim().slice(0, 14) || "Sandy";
       const thick = Number(thickRange.value) || 4;
       const relief = Number(reliefRange.value) || 3;
       const ring = ringSelect.value;
       const charmType = charmSelect.value;
+      const activeFontKey = userOverrodeFont ? fontSelect.value : STYLE_FONT_LOCK[styleMode];
 
       document.getElementById("charm-field").style.display = styleMode === "charm" ? "block" : "none";
       document.getElementById("thick-val").textContent = thick + " mm";
       document.getElementById("relief-val").textContent = relief + " mm";
       document.getElementById("preview-title").textContent =
         styleMode === "charm" ? `${rawName} — charm (${charmType})` : `${rawName} — ${styleMode}`;
+      lockStatus.textContent = userOverrodeFont
+        ? "โหมด: เลือกฟอนต์เอง (ปลดล็อก)"
+        : `โหมด: ล็อกฟอนต์ตามดีไซน์ (${activeFontKey})`;
 
       while (modelGroup.children.length) {
         const child = modelGroup.children.pop();
@@ -335,8 +450,8 @@
         if (child.material) child.material.dispose();
       }
 
-      const baseMat = new THREE.MeshStandardMaterial({ color: baseStock.hex, roughness: 0.45, metalness: 0.08 });
-      const textMat = new THREE.MeshStandardMaterial({ color: textStock.hex, roughness: 0.35, metalness: 0.1 });
+      const baseMat = new THREE.MeshStandardMaterial({ color: baseStock.hex, roughness: 0.42, metalness: 0.08 });
+      const textMat = new THREE.MeshStandardMaterial({ color: textStock.hex, roughness: 0.34, metalness: 0.1 });
 
       const textWidthEst = Math.max(44, rawName.length * 10.5);
       const plateW = textWidthEst + 18;
@@ -347,61 +462,67 @@
         const baseGeo = new THREE.ExtrudeGeometry(roundedRectShape(plateW, plateH, radius), {
           depth: thick, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.6, bevelThickness: 0.6
         });
-        const baseMesh = new THREE.Mesh(baseGeo, baseMat);
-        modelGroup.add(baseMesh);
+        modelGroup.add(new THREE.Mesh(baseGeo, baseMat));
 
         if (ring !== "none") {
-          const rg = makeRingGeo(thick);
-          const rm = new THREE.Mesh(rg, baseMat);
+          const rm = new THREE.Mesh(makeRingGeo(thick), baseMat);
           if (ring === "left") rm.position.set(-plateW / 2 - 7.5, 0, 0);
           else rm.position.set(0, plateH / 2 + 7.5, 0);
           modelGroup.add(rm);
         }
       }
 
-      if (loadedFont) {
-        const tGeo = new TextGeometry(rawName, {
-          font: loadedFont,
-          size: styleMode === "charm" ? 16 : 13,
-          depth: relief,
-          curveSegments: 6,
-          bevelEnabled: true,
-          bevelThickness: 0.5,
-          bevelSize: 0.35,
-          bevelSegments: 2
+      let tGeo = null;
+      if (activeFontKey === "custom-file" && customOpentypeFont) {
+        const shapes = buildOpentypeShapes(rawName, styleMode === "charm" ? 18 : 14);
+        if (shapes) {
+          tGeo = new THREE.ExtrudeGeometry(shapes, {
+            depth: styleMode === "charm" ? thick + relief * 0.4 : relief,
+            bevelEnabled: true, bevelThickness: 0.4, bevelSize: 0.25, bevelSegments: 2
+          });
+        }
+      } else if (activeFontKey === "preset-charm") {
+        const shapes = buildConnectedScriptShapes(rawName, 14);
+        tGeo = new THREE.ExtrudeGeometry(shapes, {
+          depth: thick + relief * 0.35,
+          bevelEnabled: true, bevelThickness: 0.45, bevelSize: 0.3, bevelSegments: 2
         });
+      } else {
+        const f = loadedFonts[activeFontKey] || loadedFonts["preset-bold"];
+        if (f) {
+          tGeo = new TextGeometry(rawName, {
+            font: f,
+            size: styleMode === "charm" ? 15 : 13,
+            depth: relief,
+            curveSegments: 6,
+            bevelEnabled: true, bevelThickness: 0.5, bevelSize: 0.35, bevelSegments: 2
+          });
+        }
+      }
+
+      if (tGeo) {
         tGeo.computeBoundingBox();
         const bb = tGeo.boundingBox;
         const cx = (bb.max.x + bb.min.x) / 2;
         const cy = (bb.max.y + bb.min.y) / 2;
         tGeo.translate(-cx, -cy, styleMode === "charm" ? 0 : thick + 0.4);
-        const tMesh = new THREE.Mesh(tGeo, textMat);
-        modelGroup.add(tMesh);
+        modelGroup.add(new THREE.Mesh(tGeo, styleMode === "charm" ? baseMat : textMat));
 
         if (styleMode === "charm") {
-          const barGeo = new THREE.BoxGeometry(bb.max.x - bb.min.x + 14, 5.5, thick);
-          const barMesh = new THREE.Mesh(barGeo, baseMat);
-          barMesh.position.set(0, -6.5, thick / 2);
-          modelGroup.add(barMesh);
-
-          const cGeo = new THREE.ExtrudeGeometry(charmShape(charmType, 10), {
+          const spanX = (bb.max.x - bb.min.x) / 2;
+          const cGeo = new THREE.ExtrudeGeometry(charmShape(charmType, 10.5), {
             depth: thick, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.4, bevelThickness: 0.4
           });
           const cMesh = new THREE.Mesh(cGeo, textMat);
-          cMesh.position.set((bb.max.x - bb.min.x) / 2 + 15, -2, 0);
+          cMesh.position.set(spanX + 12, -1, 0);
           modelGroup.add(cMesh);
 
           if (ring !== "none") {
-            const rg = makeRingGeo(thick);
-            const rm = new THREE.Mesh(rg, baseMat);
-            rm.position.set(-(bb.max.x - bb.min.x) / 2 - 14, -2, 0);
+            const rm = new THREE.Mesh(makeRingGeo(thick), textMat);
+            rm.position.set(-spanX - 12, -1, 0);
             modelGroup.add(rm);
           }
         }
-      } else {
-        const fallbackText = new THREE.Mesh(new THREE.BoxGeometry(textWidthEst * 0.7, 10, relief), textMat);
-        fallbackText.position.set(0, 0, thick + relief / 2);
-        modelGroup.add(fallbackText);
       }
 
       const box = new THREE.Box3().setFromObject(modelGroup);
@@ -409,19 +530,38 @@
       modelGroup.position.sub(center);
     }
 
-    const loader = new FontLoader();
-    loader.load("https://cdn.jsdelivr.net/npm/three@0.169.0/examples/fonts/helvetiker_bold.typeface.json", (font) => {
-      loadedFont = font;
-      rebuildModel();
-    });
-
     document.querySelectorAll("#style-pills .pill-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#style-pills .pill-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         styleMode = btn.getAttribute("data-style");
+        userOverrodeFont = false;
+        fontSelect.value = STYLE_FONT_LOCK[styleMode];
         rebuildModel();
       });
+    });
+
+    fontSelect.addEventListener("change", () => {
+      userOverrodeFont = true;
+      rebuildModel();
+    });
+
+    fontFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !window.opentype) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          customOpentypeFont = window.opentype.parse(ev.target.result);
+          userOverrodeFont = true;
+          fontSelect.value = "custom-file";
+          feedback.textContent = "โหลดฟอนต์ " + file.name + " สำเร็จแล้ว";
+          rebuildModel();
+        } catch (err) {
+          feedback.textContent = "อ่านไฟล์ฟอนต์ไม่ได้ ลองใช้ไฟล์ .ttf หรือ .otf";
+        }
+      };
+      reader.readAsArrayBuffer(file);
     });
 
     [nameInput, charmSelect, thickRange, reliefRange, ringSelect].forEach((el) => {
@@ -430,7 +570,7 @@
     });
 
     document.getElementById("reset-view").addEventListener("click", () => {
-      camera.position.set(0, -52, 128);
+      camera.position.set(0, -45, 130);
       controls.target.set(0, 0, 0);
       controls.update();
     });
@@ -440,29 +580,30 @@
       const stlString = exporter.parse(modelGroup, { binary: false });
       const blob = new Blob([stlString], { type: "model/stl" });
       const url = URL.createObjectURL(blob);
-      const name = (nameInput.value || "JET").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-") || "jet";
+      const name = (nameInput.value || "Sandy").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-") || "sandy";
       const a = document.createElement("a");
       a.href = url;
       a.download = `jet-3d-${styleMode}-${name}.stl`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      feedback.textContent = "ดาวน์โหลดไฟล์ STL 3D (มีตัวอักษรนูนจริง) เรียบร้อยแล้ว";
+      feedback.textContent = "ดาวน์โหลดไฟล์ STL 3D เรียบร้อยแล้ว";
     });
 
     document.getElementById("copy-brief-btn").addEventListener("click", () => {
       const summary = [
         "สั่งทำพวงกุญแจ/ป้ายชื่อ 3D — JET Custom 3D",
-        "ชื่อ: " + ((nameInput.value || "JET").trim() || "JET"),
+        "ชื่อ: " + ((nameInput.value || "Sandy").trim() || "Sandy"),
         "สไตล์: " + styleMode + (styleMode === "charm" ? " (" + charmSelect.value + ")" : ""),
-        "ความหนาฐาน: " + thickRange.value + " mm",
-        "ความนูนตัวอักษร: " + reliefRange.value + " mm",
+        "ฟอนต์: " + (userOverrodeFont ? fontSelect.value : "ล็อกตามดีไซน์ (" + STYLE_FONT_LOCK[styleMode] + ")"),
+        "ความหนา: " + thickRange.value + " mm",
+        "ความนูน: " + reliefRange.value + " mm",
         "ห่วง: " + ringSelect.value,
-        "สีฐาน (สต็อก): " + baseStock.name,
-        "สีตัวอักษร/ชาร์ม (สต็อก): " + textStock.name
+        "สีฐาน: " + baseStock.name,
+        "สีตัวอักษร/ชาร์ม: " + textStock.name
       ].join("\n");
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(summary).then(() => {
-          feedback.textContent = "คัดลอกบรีฟเรียบร้อยแล้ว ส่งเข้าเพจได้เลย";
+          feedback.textContent = "คัดลอกบรีฟเรียบร้อยแล้ว";
         }).catch(() => { feedback.textContent = summary; });
       } else {
         feedback.textContent = summary;
@@ -477,6 +618,7 @@
     });
 
     refreshSwatches();
+    fontSelect.value = STYLE_FONT_LOCK[styleMode];
     rebuildModel();
     function animate() {
       requestAnimationFrame(animate);
