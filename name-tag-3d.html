@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JET Custom 3D — 3D Name Keychain Builder (Per-Style Font + Connected Script)</title>
+  <title>JET Custom 3D — 3D Name Keychain Builder</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -127,19 +127,19 @@
       <div class="field">
         <label>สไตล์ดีไซน์ (ล็อกฟอนต์เฉพาะแต่ละแบบ)</label>
         <div class="pills" id="style-pills">
-          <button type="button" class="pill-btn active" data-style="charm">Charm script (แบบรูป 2)</button>
-          <button type="button" class="pill-btn" data-style="tag">Name tag (บล็อกหนา)</button>
-          <button type="button" class="pill-btn" data-style="capsule">Capsule plate (โค้งมน)</button>
-          <button type="button" class="pill-btn" data-style="frame">Clicker frame (กรอบคลิกเกอร์)</button>
+          <button type="button" class="pill-btn active" data-style="charm">Charm script</button>
+          <button type="button" class="pill-btn" data-style="tag">Name tag</button>
+          <button type="button" class="pill-btn" data-style="capsule">Capsule plate</button>
+          <button type="button" class="pill-btn" data-style="frame">Clicker frame</button>
         </div>
       </div>
 
       <div class="field">
         <label for="font-select">ฟอนต์ที่ใช้ (กรณีต้องการเปลี่ยน/แก้ปัญหาฟอนต์)</label>
         <select id="font-select" class="select">
-          <option value="preset-charm">Script / Connected (ล็อกสำหรับ Charm)</option>
+          <option value="preset-charm">Pacifico Script (ล็อกสำหรับ Charm)</option>
           <option value="preset-bold">Helvetiker Bold (ล็อกสำหรับ Tag/Frame)</option>
-          <option value="preset-optimer">Optimer Bold (ทรงโค้งมน/Capsule)</option>
+          <option value="preset-optimer">Optimer Bold (ล็อกสำหรับ Capsule)</option>
           <option value="custom-file">ไฟล์ฟอนต์ที่อัปโหลดเอง (.ttf/.otf)</option>
         </select>
         <div class="font-lock-row">
@@ -152,12 +152,12 @@
       </div>
 
       <div class="field" id="charm-field">
-        <label for="charm-select">ชาร์มตกแต่งปลายชื่อ</label>
+        <label for="charm-select">ตัวตกแต่งปลายชื่อ</label>
         <select id="charm-select" class="select">
-          <option value="heart" selected>หัวใจ (Heart)</option>
-          <option value="star">ดาว (Star)</option>
-          <option value="cat">หน้าแมว (Cat)</option>
-          <option value="flower">ดอกไม้ (Flower)</option>
+          <option value="none" selected>ไม่มีตัวตกแต่ง</option>
+          <option value="heart">หัวใจ</option>
+          <option value="star">ดาว</option>
+          <option value="flower">ดอกไม้</option>
         </select>
       </div>
 
@@ -196,14 +196,14 @@
       </div>
       <div class="feedback" id="feedback"></div>
       <div class="note">
-        หมายเหตุ: สำหรับ <strong>Charm script</strong> จะไม่มีแถบสี่เหลี่ยมใต้ชื่อ แต่ใช้ตัวอักษรเชื่อมกัน (หากใช้ฟอนต์ <code>.ttf/.otf</code> ที่อัปโหลดเอง ระบบจะแปลงเส้นเวกเตอร์ด้วย <code>opentype.js</code> เป็นเมช 3D จริง)
+        Charm script ใช้ฟอนต์สคริปต์จริง (Pacifico TTF) ผ่าน <code>opentype.js</code> ไม่มีแถบฐานสี่เหลี่ยม หากเน็ตบล็อกสามารถอัปโหลดไฟล์ <code>.ttf</code> / <code>.otf</code> เองได้ทันที
       </div>
     </section>
 
     <section class="viewer-card">
       <div class="viewer-top">
         <div>
-          <strong id="preview-title">Sandy — charm (heart)</strong>
+          <strong id="preview-title">Sandy — charm</strong>
           <div style="font-size:0.8rem;color:var(--muted);">ลากหมุน 360° • เลื่อนล้อซูม • คลิกขวาเลื่อน</div>
         </div>
         <button id="reset-view" class="btn btn-ghost" type="button" style="padding:6px 12px;font-size:0.82rem;">รีเซ็ตมุมมอง</button>
@@ -233,7 +233,6 @@
       { id: "mint-green", name: "เขียวมิ้นต์ (Mint Green)", hex: "#86efac" }
     ];
 
-    // ล็อกฟอนต์เฉพาะแต่ละดีไซน์
     const STYLE_FONT_LOCK = {
       charm: "preset-charm",
       tag: "preset-bold",
@@ -251,6 +250,7 @@
     let styleMode = "charm";
     let userOverrodeFont = false;
     let customOpentypeFont = null;
+    let charmOpentypeFont = null;
     const loadedFonts = {};
 
     const stage = document.getElementById("viewer-stage");
@@ -306,6 +306,18 @@
     const modelGroup = new THREE.Group();
     scene.add(modelGroup);
 
+    if (window.opentype) {
+      window.opentype.load(
+        "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/pacifico/Pacifico-Regular.ttf",
+        (err, font) => {
+          if (!err && font) {
+            charmOpentypeFont = font;
+            rebuildModel();
+          }
+        }
+      );
+    }
+
     const fontLoader = new FontLoader();
     Object.entries(FONT_URLS).forEach(([key, url]) => {
       fontLoader.load(url, (font) => {
@@ -330,7 +342,7 @@
       return s;
     }
 
-    function charmShape(type, size = 11) {
+    function charmShape(type, size = 10.5) {
       const s = new THREE.Shape();
       if (type === "star") {
         for (let i = 0; i < 10; i++) {
@@ -344,8 +356,16 @@
         s.moveTo(0, -size * 0.75);
         s.bezierCurveTo(size * 1.15, -size * 0.1, size * 0.95, size * 0.95, 0, size * 0.35);
         s.bezierCurveTo(-size * 0.95, size * 0.95, -size * 1.15, -size * 0.1, 0, -size * 0.75);
-      } else {
-        s.absarc(0, 0, size * 0.85, 0, Math.PI * 2, false);
+      } else if (type === "flower") {
+        const petals = 5;
+        const steps = 120;
+        for (let i = 0; i <= steps; i++) {
+          const a = (i / steps) * Math.PI * 2;
+          const r = size * (0.48 + 0.42 * Math.cos(petals * a));
+          const x = Math.cos(a) * r, y = Math.sin(a) * r;
+          if (i === 0) s.moveTo(x, y); else s.lineTo(x, y);
+        }
+        s.closePath();
       }
       return s;
     }
@@ -359,9 +379,9 @@
       return new THREE.ExtrudeGeometry(ringShape, { depth: thick, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.4, bevelThickness: 0.4 });
     }
 
-    function buildOpentypeShapes(text, fontSize) {
-      if (!customOpentypeFont || !window.opentype) return null;
-      const path = customOpentypeFont.getPath(text, 0, 0, fontSize);
+    function buildOpentypeShapesFromFont(otFont, text, fontSize) {
+      if (!otFont || !window.opentype) return null;
+      const path = otFont.getPath(text, 0, 0, fontSize);
       const shapes = [];
       let cur = null;
       path.commands.forEach((cmd) => {
@@ -382,51 +402,6 @@
       return shapes.length ? shapes : null;
     }
 
-    function buildConnectedScriptShapes(text, size) {
-      // สร้างเส้นตัวอักษรเขียนเชื่อมกันแบบต่อเนื่อง (ไม่มีแถบสี่เหลี่ยมใต้ตัวอักษร)
-      const shapes = [];
-      const step = size * 0.62;
-      let cursorX = 0;
-      const baseY = -size * 0.25;
-
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i];
-        const s = new THREE.Shape();
-        const x0 = cursorX;
-        const x1 = cursorX + step * 0.92;
-        const top = baseY + size * 0.85;
-        const mid = baseY + size * 0.42;
-
-        if (i === 0) {
-          s.moveTo(x0 - step * 0.35, baseY);
-          s.quadraticCurveTo(x0, top, x0 + step * 0.45, mid);
-        } else {
-          s.moveTo(x0 - step * 0.28, baseY + 1.2);
-          s.quadraticCurveTo(x0, mid, x0 + step * 0.35, top * 0.85);
-        }
-        s.bezierCurveTo(x1, top, x1, baseY + 2, x0 + step * 0.2, baseY);
-        s.lineTo(x1 + step * 0.25, baseY);
-        shapes.push(s);
-        cursorX += step;
-      }
-
-      const mainShape = new THREE.Shape();
-      const totalW = Math.max(24, text.length * step);
-      mainShape.moveTo(0, 0);
-      for (let i = 0; i < text.length; i++) {
-        const x = i * step;
-        mainShape.bezierCurveTo(x + step * 0.2, size * 0.95, x + step * 0.75, size * 0.95, x + step, size * 0.15);
-      }
-      mainShape.lineTo(totalW, -size * 0.18);
-      for (let i = text.length - 1; i >= 0; i--) {
-        const x = i * step;
-        mainShape.lineTo(x + step * 0.3, -size * 0.18);
-        mainShape.quadraticCurveTo(x + step * 0.55, size * 0.55, x, -size * 0.18);
-      }
-      mainShape.closePath();
-      return [mainShape];
-    }
-
     function rebuildModel() {
       const rawName = (nameInput.value || "Sandy").trim().slice(0, 14) || "Sandy";
       const thick = Number(thickRange.value) || 4;
@@ -439,7 +414,7 @@
       document.getElementById("thick-val").textContent = thick + " mm";
       document.getElementById("relief-val").textContent = relief + " mm";
       document.getElementById("preview-title").textContent =
-        styleMode === "charm" ? `${rawName} — charm (${charmType})` : `${rawName} — ${styleMode}`;
+        styleMode === "charm" && charmType !== "none" ? `${rawName} — charm (${charmType})` : `${rawName} — ${styleMode}`;
       lockStatus.textContent = userOverrodeFont
         ? "โหมด: เลือกฟอนต์เอง (ปลดล็อก)"
         : `โหมด: ล็อกฟอนต์ตามดีไซน์ (${activeFontKey})`;
@@ -474,7 +449,7 @@
 
       let tGeo = null;
       if (activeFontKey === "custom-file" && customOpentypeFont) {
-        const shapes = buildOpentypeShapes(rawName, styleMode === "charm" ? 18 : 14);
+        const shapes = buildOpentypeShapesFromFont(customOpentypeFont, rawName, styleMode === "charm" ? 18 : 14);
         if (shapes) {
           tGeo = new THREE.ExtrudeGeometry(shapes, {
             depth: styleMode === "charm" ? thick + relief * 0.4 : relief,
@@ -482,11 +457,21 @@
           });
         }
       } else if (activeFontKey === "preset-charm") {
-        const shapes = buildConnectedScriptShapes(rawName, 14);
-        tGeo = new THREE.ExtrudeGeometry(shapes, {
-          depth: thick + relief * 0.35,
-          bevelEnabled: true, bevelThickness: 0.45, bevelSize: 0.3, bevelSegments: 2
-        });
+        const shapes = charmOpentypeFont ? buildOpentypeShapesFromFont(charmOpentypeFont, rawName, 18) : null;
+        if (shapes) {
+          tGeo = new THREE.ExtrudeGeometry(shapes, {
+            depth: thick + relief * 0.35,
+            bevelEnabled: true, bevelThickness: 0.45, bevelSize: 0.3, bevelSegments: 2
+          });
+        } else {
+          const f = loadedFonts["preset-optimer"] || loadedFonts["preset-bold"];
+          if (f) {
+            tGeo = new TextGeometry(rawName, {
+              font: f, size: 14, depth: relief, curveSegments: 6,
+              bevelEnabled: true, bevelThickness: 0.45, bevelSize: 0.3, bevelSegments: 2
+            });
+          }
+        }
       } else {
         const f = loadedFonts[activeFontKey] || loadedFonts["preset-bold"];
         if (f) {
@@ -510,12 +495,14 @@
 
         if (styleMode === "charm") {
           const spanX = (bb.max.x - bb.min.x) / 2;
-          const cGeo = new THREE.ExtrudeGeometry(charmShape(charmType, 10.5), {
-            depth: thick, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.4, bevelThickness: 0.4
-          });
-          const cMesh = new THREE.Mesh(cGeo, textMat);
-          cMesh.position.set(spanX + 12, -1, 0);
-          modelGroup.add(cMesh);
+          if (charmType !== "none") {
+            const cGeo = new THREE.ExtrudeGeometry(charmShape(charmType, 10.5), {
+              depth: thick, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.4, bevelThickness: 0.4
+            });
+            const cMesh = new THREE.Mesh(cGeo, textMat);
+            cMesh.position.set(spanX + 12, -1, 0);
+            modelGroup.add(cMesh);
+          }
 
           if (ring !== "none") {
             const rm = new THREE.Mesh(makeRingGeo(thick), textMat);
