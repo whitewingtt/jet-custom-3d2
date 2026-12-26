@@ -86,6 +86,11 @@
       background: rgba(12,14,19,0.75); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
       pointer-events: none;
     }
+    .viewer-error {
+      position: absolute; inset: 16px; display: none; align-items: center; justify-content: center;
+      text-align: center; padding: 16px; border-radius: 12px;
+      background: rgba(127, 29, 29, 0.35); border: 1px solid rgba(248, 113, 113, 0.5); color: #fecaca; font-size: 0.88rem;
+    }
     .actions { display: grid; gap: 10px; margin-top: 14px; }
     .note { margin-top: 12px; font-size: 0.8rem; color: #fdba74; background: rgba(249,115,22,0.1); border: 1px solid rgba(249,115,22,0.35); padding: 10px 12px; border-radius: 12px; }
     .feedback { margin-top: 8px; font-size: 0.82rem; color: #86efac; min-height: 20px; white-space: pre-line; }
@@ -200,6 +205,7 @@
         <button id="reset-view" class="btn btn-ghost" type="button" style="padding:6px 12px;font-size:0.82rem;">รีเซ็ตมุมมอง</button>
       </div>
       <div class="viewer-stage" id="viewer-stage">
+        <div class="viewer-error" id="viewer-error"></div>
         <div class="viewer-hint">Drag to orbit • Scroll to zoom</div>
       </div>
     </section>
@@ -212,7 +218,13 @@
     import { FontLoader } from "three/addons/loaders/FontLoader.js";
     import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
     import { STLExporter } from "three/addons/exporters/STLExporter.js";
-    import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+
+    const viewerError = document.getElementById("viewer-error");
+    function showViewerError(msg) {
+      if (!viewerError) return;
+      viewerError.textContent = msg;
+      viewerError.style.display = "flex";
+    }
 
     const STOCK_COLORS = [
       { id: "obsidian", name: "ดำ (Obsidian Black)", hex: "#1f242d" },
@@ -261,6 +273,7 @@
 
     function renderSwatches(containerId, currentId, onPick) {
       const wrap = document.getElementById(containerId);
+      if (!wrap) return;
       wrap.innerHTML = "";
       STOCK_COLORS.forEach((c) => {
         const btn = document.createElement("button");
@@ -277,27 +290,32 @@
       renderSwatches("text-swatches", textStock.id, (c) => { textStock = c; refreshSwatches(); rebuildModel(); });
     }
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, Math.max(1, stage.clientWidth) / Math.max(1, stage.clientHeight), 0.1, 1000);
-    camera.position.set(0, -45, 145);
+    let scene, camera, renderer, controls;
+    try {
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(40, Math.max(1, stage.clientWidth) / Math.max(1, stage.clientHeight), 0.1, 1000);
+      camera.position.set(0, -45, 145);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(Math.max(1, stage.clientWidth), Math.max(1, stage.clientHeight));
-    stage.appendChild(renderer.domElement);
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(Math.max(1, stage.clientWidth), Math.max(1, stage.clientHeight));
+      stage.appendChild(renderer.domElement);
 
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.08;
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.08;
 
-    scene.add(new THREE.AmbientLight(0xffffff, 1.2));
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
-    keyLight.position.set(45, 70, 95);
-    scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0xf97316, 0.7);
-    rimLight.position.set(-60, -40, 40);
-    scene.add(rimLight);
-    scene.add(modelGroup);
+      scene.add(new THREE.AmbientLight(0xffffff, 1.2));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
+      keyLight.position.set(45, 70, 95);
+      scene.add(keyLight);
+      const rimLight = new THREE.DirectionalLight(0xf97316, 0.7);
+      rimLight.position.set(-60, -40, 40);
+      scene.add(rimLight);
+      scene.add(modelGroup);
+    } catch (err) {
+      showViewerError("ไม่สามารถเปิด WebGL ได้: " + (err && err.message ? err.message : err));
+    }
 
     const fontLoader = new FontLoader();
     Object.entries(FONT_URLS).forEach(([key, url]) => {
@@ -448,23 +466,38 @@
       modelGroup.position.sub(center);
     }
 
-    function collectNonIndexedPositions(group) {
+    function groupTo3mfMeshXml(group) {
       modelGroup.updateMatrixWorld(true);
-      const geoms = [];
+      const vLines = [];
+      const tLines = [];
+      let vOffset = 0;
+      const tmpVec = new THREE.Vector3();
+
       group.traverse((obj) => {
         if (!obj.isMesh || !obj.geometry) return;
-        const g = obj.geometry.clone();
-        g.applyMatrix4(obj.matrixWorld);
-        const nonIdx = g.index ? g.toNonIndexed() : g;
-        if (!nonIdx.attributes.normal) nonIdx.computeVertexNormals();
-        geoms.push(nonIdx);
+        const g = obj.geometry;
+        const pos = g.attributes.position;
+        if (!pos) return;
+        const idx = g.index;
+        const triCount = idx ? idx.count / 3 : pos.count / 3;
+        const localVerts = [];
+        for (let i = 0; i < pos.count; i++) {
+          tmpVec.fromBufferAttribute(pos, i).applyMatrix4(obj.matrixWorld);
+          localVerts.push(`<vertex x="${tmpVec.x.toFixed(4)}" y="${tmpVec.y.toFixed(4)}" z="${tmpVec.z.toFixed(4)}" />`);
+        }
+        vLines.push(localVerts.join(""));
+        for (let t = 0; t < triCount; t++) {
+          const a = idx ? idx.getX(t * 3) : t * 3;
+          const b = idx ? idx.getX(t * 3 + 1) : t * 3 + 1;
+          const c = idx ? idx.getX(t * 3 + 2) : t * 3 + 2;
+          tLines.push(`<triangle v1="${vOffset + a}" v2="${vOffset + b}" v3="${vOffset + c}" />`);
+        }
+        vOffset += pos.count;
       });
-      if (!geoms.length) return null;
-      const merged = mergeGeometries(geoms, false);
-      return merged;
+      if (!vOffset) return null;
+      return `<vertices>${vLines.join("")}</vertices><triangles>${tLines.join("")}</triangles>`;
     }
 
-    // Minimal CRC32 + ZIP builder (STORE mode, no external dependency) for valid .3mf archive
     const crcTable = (() => {
       const t = new Uint32Array(256);
       for (let n = 0; n < 256; n++) {
@@ -525,23 +558,10 @@
       return new Blob([...localParts, ...centralParts, eocd], { type: "model/3mf" });
     }
 
-    function geomTo3mfMeshXml(geom) {
-      const pos = geom.attributes.position;
-      const vLines = [];
-      for (let i = 0; i < pos.count; i++) {
-        vLines.push(`<vertex x="${pos.getX(i).toFixed(4)}" y="${pos.getY(i).toFixed(4)}" z="${pos.getZ(i).toFixed(4)}" />`);
-      }
-      const tLines = [];
-      for (let i = 0; i < pos.count; i += 3) {
-        tLines.push(`<triangle v1="${i}" v2="${i + 1}" v3="${i + 2}" />`);
-      }
-      return `<vertices>${vLines.join("")}</vertices><triangles>${tLines.join("")}</triangles>`;
-    }
-
     document.getElementById("export-3mf-btn").addEventListener("click", () => {
-      const baseGeom = collectNonIndexedPositions(baseGroup);
-      const textGeom = collectNonIndexedPositions(textGroup);
-      if (!baseGeom || !textGeom) {
+      const baseXml = groupTo3mfMeshXml(baseGroup);
+      const textXml = groupTo3mfMeshXml(textGroup);
+      if (!baseXml || !textXml) {
         feedback.textContent = "ยังไม่มีโมเดลสำหรับส่งออก 3MF";
         return;
       }
@@ -553,15 +573,15 @@
       <m:base name="${textStock.name}" displaycolor="${textStock.hex}FF" />
     </m:basematerials>
     <object id="2" name="Base_and_Ring" type="model">
-      <mesh>${geomTo3mfMeshXml(baseGeom)}</mesh>
+      <mesh>${baseXml}</mesh>
     </object>
     <object id="3" name="Text_Relief" type="model">
-      <mesh>${geomTo3mfMeshXml(textGeom)}</mesh>
+      <mesh>${textXml}</mesh>
     </object>
   </resources>
   <build>
-    <item objectid="2" p:path="" />
-    <item objectid="3" p:path="" />
+    <item objectid="2" />
+    <item objectid="3" />
   </build>
 </model>`;
       const contentTypesXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -652,6 +672,7 @@
     });
 
     document.getElementById("reset-view").addEventListener("click", () => {
+      if (!camera || !controls) return;
       camera.position.set(0, -45, 145);
       controls.target.set(0, 0, 0);
       controls.update();
@@ -668,8 +689,7 @@
         "ความนูน: " + reliefRange.value + " mm",
         "สีฐาน/ห่วง: " + baseStock.name,
         "สีตัวอักษร: " + textStock.name
-      ].join("
-");
+      ].join("\n");
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(summary).then(() => {
           feedback.textContent = "คัดลอกบรีฟเรียบร้อยแล้ว";
@@ -680,7 +700,7 @@
     });
 
     window.addEventListener("resize", () => {
-      if (!stage.clientWidth || !stage.clientHeight) return;
+      if (!renderer || !camera || !stage.clientWidth || !stage.clientHeight) return;
       camera.aspect = stage.clientWidth / stage.clientHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(stage.clientWidth, stage.clientHeight);
@@ -691,8 +711,10 @@
     rebuildModel();
     function animate() {
       requestAnimationFrame(animate);
-      controls.update();
-      renderer.render(scene, camera);
+      if (controls && renderer && scene && camera) {
+        controls.update();
+        renderer.render(scene, camera);
+      }
     }
     animate();
   </script>
