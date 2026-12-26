@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JET Custom 3D — 3D Name Keychain Builder (แท็บแยก)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0e13;
+      --surface: #141820;
+      --surface-2: #1b202b;
+      --ink: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #f97316;
+      --accent-dark: #ea580c;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Prompt', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(ellipse 75% 45% at 50% -10%, rgba(249, 115, 22, 0.16), transparent 65%), var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(12, 14, 19, 0.9);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; }
+    .badge { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: rgba(249,115,22,0.16); border: 1px solid rgba(249,115,22,0.45); color: #fb923c; font-weight: 800; font-size: 0.85rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: 11px; border: 1px solid var(--border);
+      font-family: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-ghost { background: var(--surface); color: var(--ink); }
+    .layout { display: grid; grid-template-columns: 380px 1fr; gap: 20px; padding: 26px 0 44px; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; }
+    .panel h1 { font-size: 1.45rem; line-height: 1.2; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 0.86rem; margin-bottom: 16px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    .input, .select {
+      width: 100%; padding: 10px 12px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
+      font-family: inherit; font-size: 0.95rem;
+    }
+    .pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .pill-btn {
+      padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 0.84rem; cursor: pointer;
+    }
+    .pill-btn.active { border-color: var(--accent); background: rgba(249,115,22,0.16); color: #fdba74; font-weight: 700; }
+    .range-row { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .color-row { display: flex; gap: 10px; align-items: center; }
+    .color-row input[type="color"] { width: 46px; height: 38px; border: none; background: transparent; cursor: pointer; }
+    .viewer-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+    .viewer-top { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .viewer-stage {
+      height: 460px;
+      background: radial-gradient(circle at 50% 35%, #232b3d, #0d1017 72%);
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+    }
+    .viewer-stage:active { cursor: grabbing; }
+    .viewer-hint { position: absolute; bottom: 12px; right: 14px; font-size: 0.78rem; color: var(--muted); background: rgba(12,14,19,0.72); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); }
+    .actions { display: grid; gap: 10px; margin-top: 14px; }
+    .note { margin-top: 12px; font-size: 0.8rem; color: #fca5a5; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.35); padding: 10px 12px; border-radius: 12px; }
+    .feedback { margin-top: 8px; font-size: 0.82rem; color: #86efac; min-height: 20px; white-space: pre-line; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .viewer-stage { height: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="badge">J3D</span>
+        <span>JET Custom 3D • Name Keychain Builder</span>
+      </a>
+      <a class="btn btn-ghost" href="index.html">กลับหน้าหลัก</a>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="panel">
+      <h1>พิมพ์ชื่อ สร้างพวงกุญแจ 3D</h1>
+      <p class="sub">แท็บแยกสำหรับพรีวิวป้ายชื่อ/พวงกุญแจ 3D ไม่กระทบหน้าหลัก</p>
+
+      <div class="field">
+        <label for="name-input">ชื่อที่ต้องการทำ (แนะนำภาษาอังกฤษ/ตัวเลข)</label>
+        <input id="name-input" class="input" type="text" maxlength="16" value="Ada" placeholder="เช่น JET, Ada, K9" />
+      </div>
+
+      <div class="field">
+        <label>สไตล์ฐาน</label>
+        <div class="pills" id="style-pills">
+          <button type="button" class="pill-btn active" data-style="tag">Name tag</button>
+          <button type="button" class="pill-btn" data-style="capsule">Capsule plate</button>
+          <button type="button" class="pill-btn" data-style="frame">Clicker frame</button>
+          <button type="button" class="pill-btn" data-style="block">Block letters</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="range-row"><span>ความหนาฐาน (mm)</span><strong id="thick-val">5 mm</strong></div>
+        <input id="thick-range" type="range" min="3" max="10" step="1" value="5" />
+      </div>
+
+      <div class="field">
+        <div class="range-row"><span>ความนูนตัวอักษร (mm)</span><strong id="relief-val">3 mm</strong></div>
+        <input id="relief-range" type="range" min="1" max="6" step="1" value="3" />
+      </div>
+
+      <div class="field">
+        <label>สีฐาน / สีตัวอักษร (พรีวิว)</label>
+        <div class="color-row">
+          <input id="base-color" type="color" value="#1f2937" />
+          <input id="text-color" type="color" value="#f59e0b" />
+          <span style="font-size:0.8rem;color:var(--muted);">ใช้ดูเฉดก่อนส่งบรีฟ</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="ring-select">ห่วงพวงกุญแจ</label>
+        <select id="ring-select" class="select">
+          <option value="left" selected>เจาะห่วงฝั่งซ้าย</option>
+          <option value="top">เจาะห่วงด้านบน</option>
+          <option value="none">ไม่เจาะห่วง (ป้ายตั้งโต๊ะ)</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button id="export-stl-btn" class="btn btn-primary" type="button">ดาวน์โหลด STL (ฐาน+ห่วงเบื้องต้น)</button>
+        <button id="copy-brief-btn" class="btn btn-ghost" type="button">คัดลอกบรีฟส่งเพจ JET Custom 3D</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+      <div class="note">
+        หมายเหตุ: ไฟล์ STL ที่ส่งออกในเบราว์เซอร์นี้เป็นฐานป้ายชื่อและห่วงเบื้องต้น (ส่วนฟอนต์ตัวอักษรซับซ้อนหรือสระไทย แนะนำให้เช็กใน slicer หรือให้ทางร้านเก็บงานก่อนพิมพ์)
+      </div>
+    </section>
+
+    <section class="viewer-card">
+      <div class="viewer-top">
+        <div>
+          <strong id="preview-title">Ada — Name tag</strong>
+          <div style="font-size:0.8rem;color:var(--muted);">ลากเมาส์หรือใช้นิ้วหมุนดูมุม 3D ได้</div>
+        </div>
+        <button id="reset-view" class="btn btn-ghost" type="button" style="padding:6px 12px;font-size:0.82rem;">รีเซ็ตมุมมอง</button>
+      </div>
+      <div class="viewer-stage" id="viewer-stage">
+        <svg id="scene-svg" viewBox="-260 -150 520 300" width="100%" height="100%" aria-label="3D Name Tag Preview">
+          <defs>
+            <filter id="dropShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.55" />
+            </filter>
+          </defs>
+          <g id="model-group" filter="url(#dropShadow)"></g>
+        </svg>
+        <div class="viewer-hint">Drag to turn</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var nameInput = document.getElementById("name-input");
+      var thickRange = document.getElementById("thick-range");
+      var reliefRange = document.getElementById("relief-range");
+      var baseColor = document.getElementById("base-color");
+      var textColor = document.getElementById("text-color");
+      var ringSelect = document.getElementById("ring-select");
+      var modelGroup = document.getElementById("model-group");
+      var stage = document.getElementById("viewer-stage");
+      var feedback = document.getElementById("feedback");
+      var styleMode = "tag";
+      var rotX = 14, rotY = -12, dragging = false, lastX = 0, lastY = 0;
+
+      document.querySelectorAll("#style-pills .pill-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("#style-pills .pill-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          styleMode = btn.getAttribute("data-style");
+          renderScene();
+        });
+      });
+
+      function svgEl(tag, attrs) {
+        var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+        return el;
+      }
+
+      function renderScene() {
+        var rawName = (nameInput.value || "JET").trim().slice(0, 16) || "JET";
+        var thick = Number(thickRange.value) || 5;
+        var relief = Number(reliefRange.value) || 3;
+        var ring = ringSelect.value;
+
+        document.getElementById("thick-val").textContent = thick + " mm";
+        document.getElementById("relief-val").textContent = relief + " mm";
+        document.getElementById("preview-title").textContent = rawName + " — " + styleMode;
+
+        while (modelGroup.firstChild) modelGroup.removeChild(modelGroup.firstChild);
+
+        var depth = Math.min(28, thick * 2 + relief * 2);
+        var width = Math.max(170, Math.min(340, rawName.length * 28 + 70));
+        var height = styleMode === "frame" ? 104 : 84;
+        var rx = styleMode === "capsule" ? 42 : styleMode === "block" ? 10 : 22;
+
+        var transform = "rotate(" + (rotY * 0.25) + ") skewX(" + (rotY * 0.45) + ") scale(" + (1 - Math.abs(rotX) * 0.004) + "," + (1 - Math.abs(rotX) * 0.008) + ")";
+        var plateGroup = svgEl("g", { transform: transform });
+
+        // Extruded side layers for 3D depth feel
+        for (var i = Math.max(2, Math.floor(depth / 3)); i >= 1; i--) {
+          var layer = svgEl("rect", {
+            x: -width / 2 + i * 1.4,
+            y: -height / 2 + i * 1.4,
+            width: width,
+            height: height,
+            rx: rx,
+            fill: "#0b0e14",
+            opacity: "0.7"
+          });
+          plateGroup.appendChild(layer);
+        }
+
+        // Main base plate
+        var baseRect = svgEl("rect", {
+          x: -width / 2,
+          y: -height / 2,
+          width: width,
+          height: height,
+          rx: rx,
+          fill: baseColor.value,
+          stroke: styleMode === "frame" ? textColor.value : "rgba(255,255,255,0.22)",
+          "stroke-width": styleMode === "frame" ? "6" : "2"
+        });
+        plateGroup.appendChild(baseRect);
+
+        // Keychain loop
+        if (ring === "left") {
+          var lx = -width / 2 - 22;
+          plateGroup.appendChild(svgEl("circle", { cx: lx, cy: 0, r: 22, fill: baseColor.value, stroke: "rgba(255,255,255,0.22)", "stroke-width": "2" }));
+          plateGroup.appendChild(svgEl("circle", { cx: lx, cy: 0, r: 9, fill: "#0c0e13" }));
+        } else if (ring === "top") {
+          var ty = -height / 2 - 20;
+          plateGroup.appendChild(svgEl("circle", { cx: 0, cy: ty, r: 20, fill: baseColor.value, stroke: "rgba(255,255,255,0.22)", "stroke-width": "2" }));
+          plateGroup.appendChild(svgEl("circle", { cx: 0, cy: ty, r: 8, fill: "#0c0e13" }));
+        }
+
+        // Raised text shadow + face
+        var fontSize = Math.max(28, Math.min(54, Math.floor(250 / Math.max(4, rawName.length))));
+        var shadowText = svgEl("text", {
+          x: relief * 0.7,
+          y: relief * 0.7 + fontSize * 0.34,
+          "text-anchor": "middle",
+          fill: "#000000",
+          opacity: "0.48",
+          "font-family": "Prompt, sans-serif",
+          "font-weight": "800",
+          "font-size": fontSize
+        });
+        shadowText.textContent = rawName;
+        plateGroup.appendChild(shadowText);
+
+        var mainText = svgEl("text", {
+          x: 0,
+          y: fontSize * 0.34,
+          "text-anchor": "middle",
+          fill: textColor.value,
+          "font-family": "Prompt, sans-serif",
+          "font-weight": "800",
+          "font-size": fontSize
+        });
+        mainText.textContent = rawName;
+        plateGroup.appendChild(mainText);
+
+        modelGroup.appendChild(plateGroup);
+      }
+
+      stage.addEventListener("pointerdown", function (e) { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+      window.addEventListener("pointerup", function () { dragging = false; });
+      window.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        rotY += (e.clientX - lastX) * 0.6;
+        rotX = Math.max(-35, Math.min(35, rotX + (e.clientY - lastY) * 0.4));
+        lastX = e.clientX;
+        lastY = e.clientY;
+        renderScene();
+      });
+
+      document.getElementById("reset-view").addEventListener("click", function () {
+        rotX = 14; rotY = -12; renderScene();
+      });
+
+      [nameInput, thickRange, reliefRange, baseColor, textColor, ringSelect].forEach(function (el) {
+        el.addEventListener("input", renderScene);
+        el.addEventListener("change", renderScene);
+      });
+
+      function buildBoxStl(name, w, h, d) {
+        var lines = ["solid " + name.replace(/[^a-zA-Z0-9_-]/g, "_")];
+        var x0 = -w / 2, x1 = w / 2, y0 = -h / 2, y1 = h / 2, z0 = 0, z1 = d;
+        var tris = [
+          [[0,0,1],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1]], [[0,0,1],[x0,y0,z1],[x1,y1,z1],[x0,y1,z1]],
+          [[0,0,-1],[x0,y0,z0],[x1,y1,z0],[x1,y0,z0]], [[0,0,-1],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0]],
+          [[0,-1,0],[x0,y0,z0],[x1,y0,z0],[x1,y0,z1]], [[0,-1,0],[x0,y0,z0],[x1,y0,z1],[x0,y0,z1]],
+          [[0,1,0],[x0,y1,z0],[x1,y1,z1],[x1,y1,z0]], [[0,1,0],[x0,y1,z0],[x0,y1,z1],[x1,y1,z1]],
+          [[-1,0,0],[x0,y0,z0],[x0,y0,z1],[x0,y1,z1]], [[-1,0,0],[x0,y0,z0],[x0,y1,z1],[x0,y1,z0]],
+          [[1,0,0],[x1,y0,z0],[x1,y1,z1],[x1,y0,z1]], [[1,0,0],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1]]
+        ];
+        tris.forEach(function (t) {
+          lines.push("  facet normal " + t[0].join(" "));
+          lines.push("    outer loop");
+          lines.push("      vertex " + t[1].join(" "));
+          lines.push("      vertex " + t[2].join(" "));
+          lines.push("      vertex " + t[3].join(" "));
+          lines.push("    endloop");
+          lines.push("  endfacet");
+        });
+        lines.push("endsolid " + name.replace(/[^a-zA-Z0-9_-]/g, "_"));
+        return lines.join("\n");
+      }
+
+      document.getElementById("export-stl-btn").addEventListener("click", function () {
+        var name = (nameInput.value || "JET").trim() || "JET";
+        var thick = Number(thickRange.value) || 5;
+        var relief = Number(reliefRange.value) || 3;
+        var stl = buildBoxStl(name, Math.max(45, name.length * 9 + 18), 26, thick + relief);
+        var blob = new Blob([stl], { type: "model/stl" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "jet-name-tag-" + name.toLowerCase().replace(/[^a-z0-9_-]+/g, "-") + ".stl";
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        feedback.textContent = "ดาวน์โหลดไฟล์ STL เบื้องต้นแล้ว";
+      });
+
+      document.getElementById("copy-brief-btn").addEventListener("click", function () {
+        var summary = [
+          "สั่งทำพวงกุญแจ/ป้ายชื่อ 3D — JET Custom 3D",
+          "ชื่อ: " + ((nameInput.value || "JET").trim() || "JET"),
+          "สไตล์: " + styleMode,
+          "ความหนาฐาน: " + thickRange.value + " mm",
+          "ความนูนตัวอักษร: " + reliefRange.value + " mm",
+          "ห่วง: " + ringSelect.value,
+          "สีฐาน / สีตัวอักษร: " + baseColor.value + " / " + textColor.value
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).then(function () {
+            feedback.textContent = "คัดลอกบรีฟเรียบร้อยแล้ว ส่งเข้าเพจได้เลย";
+          }).catch(function () {
+            feedback.textContent = summary;
+          });
+        } else {
+          feedback.textContent = summary;
+        }
+      });
+
+      renderScene();
+    })();
+  </script>
+</body>
+</html>
