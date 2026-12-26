@@ -229,8 +229,8 @@
       { id: "mint-green", name: "เขียวมิ้นต์ (Mint Green)", hex: "#86efac" }
     ];
 
-    let baseStock = STOCK_COLORS[1]; // Ivory bubble outline
-    let textStock = STOCK_COLORS[0]; // Lavender text
+    let baseStock = STOCK_COLORS[1];
+    let textStock = STOCK_COLORS[0];
     let styleMode = "bubble";
     let loadedFont = null;
 
@@ -248,6 +248,7 @@
       const reason = e && e.reason ? (e.reason.message || String(e.reason)) : "Promise rejected";
       showViewerError("โหลดทรัพยากรไม่สำเร็จ: " + reason);
     });
+
     const countRange = document.getElementById("count-range");
     const nameInputs = Array.from(document.querySelectorAll(".name-item"));
     const ringSelect = document.getElementById("ring-select");
@@ -555,7 +556,7 @@
     <part id="3" subtype="normal_part"><metadata key="name" value="Text_Relief" /><metadata key="extruder" value="2" /></part>
   </object>
 </config>`;
-      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml" /><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-model+xml" /></Types>`;
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.microsoft.com/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml" /><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-model+xml" /></Types>`;
       const relsXml = `<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel" /></Relationships>`;
       const blob = buildZip([
         { name: "[Content_Types].xml", content: contentTypesXml },
@@ -623,7 +624,6 @@
         "สีฐาน/ห่วง: " + baseStock.name,
         "สีตัวอักษร: " + textStock.name
       ].join("\n");
-");
       navigator.clipboard?.writeText(summary).then(() => { feedback.textContent = "คัดลอกบรีฟเรียบร้อยแล้ว"; }).catch(() => { feedback.textContent = summary; });
     });
 
