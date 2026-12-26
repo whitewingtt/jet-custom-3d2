@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JET Custom 3D — 3D Name Keychain Builder (แท็บแยก)</title>
+  <title>JET Custom 3D — 3D Name Keychain Builder (Real 3D)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -25,7 +25,7 @@
       color: var(--ink);
       min-height: 100vh;
     }
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
     header {
       border-bottom: 1px solid var(--border);
       background: rgba(12, 14, 19, 0.9);
@@ -45,12 +45,12 @@
     .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn-primary:hover { background: var(--accent-dark); }
     .btn-ghost { background: var(--surface); color: var(--ink); }
-    .layout { display: grid; grid-template-columns: 380px 1fr; gap: 20px; padding: 26px 0 44px; align-items: start; }
+    .layout { display: grid; grid-template-columns: 370px 1fr; gap: 20px; padding: 26px 0 44px; align-items: start; }
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; }
-    .panel h1 { font-size: 1.45rem; line-height: 1.2; margin-bottom: 6px; }
-    .sub { color: var(--muted); font-size: 0.86rem; margin-bottom: 16px; }
+    .panel h1 { font-size: 1.4rem; line-height: 1.2; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 16px; }
     .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; }
     .input, .select {
       width: 100%; padding: 10px 12px; border-radius: 11px;
       border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
@@ -59,7 +59,7 @@
     .pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .pill-btn {
       padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 0.84rem; cursor: pointer;
+      background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 0.83rem; cursor: pointer;
     }
     .pill-btn.active { border-color: var(--accent); background: rgba(249,115,22,0.16); color: #fdba74; font-weight: 700; }
     .range-row { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
@@ -69,32 +69,39 @@
     .viewer-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
     .viewer-top { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .viewer-stage {
-      height: 460px;
+      height: 500px;
       background: radial-gradient(circle at 50% 35%, #232b3d, #0d1017 72%);
       position: relative;
-      display: grid;
-      place-items: center;
       overflow: hidden;
-      cursor: grab;
-      user-select: none;
     }
-    .viewer-stage:active { cursor: grabbing; }
-    .viewer-hint { position: absolute; bottom: 12px; right: 14px; font-size: 0.78rem; color: var(--muted); background: rgba(12,14,19,0.72); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); }
+    .viewer-hint {
+      position: absolute; bottom: 12px; right: 14px; font-size: 0.78rem; color: var(--muted);
+      background: rgba(12,14,19,0.75); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+      pointer-events: none;
+    }
     .actions { display: grid; gap: 10px; margin-top: 14px; }
-    .note { margin-top: 12px; font-size: 0.8rem; color: #fca5a5; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.35); padding: 10px 12px; border-radius: 12px; }
+    .note { margin-top: 12px; font-size: 0.8rem; color: #fdba74; background: rgba(249,115,22,0.1); border: 1px solid rgba(249,115,22,0.35); padding: 10px 12px; border-radius: 12px; }
     .feedback { margin-top: 8px; font-size: 0.82rem; color: #86efac; min-height: 20px; white-space: pre-line; }
     @media (max-width: 900px) {
       .layout { grid-template-columns: 1fr; }
-      .viewer-stage { height: 340px; }
+      .viewer-stage { height: 360px; }
     }
   </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
   <header>
     <div class="container nav">
       <a class="brand" href="index.html">
         <span class="badge">J3D</span>
-        <span>JET Custom 3D • Name Keychain Builder</span>
+        <span>JET Custom 3D • Real 3D Keychain Builder</span>
       </a>
       <a class="btn btn-ghost" href="index.html">กลับหน้าหลัก</a>
     </div>
@@ -103,11 +110,11 @@
   <main class="container layout">
     <section class="panel">
       <h1>พิมพ์ชื่อ สร้างพวงกุญแจ 3D</h1>
-      <p class="sub">แท็บแยกสำหรับพรีวิวป้ายชื่อ/พวงกุญแจ 3D ไม่กระทบหน้าหลัก</p>
+      <p class="sub">เรนเดอร์ 3D แท้ด้วย WebGL (Three.js) หมุน 360° และซูมดูความหนาได้</p>
 
       <div class="field">
-        <label for="name-input">ชื่อที่ต้องการทำ (แนะนำภาษาอังกฤษ/ตัวเลข)</label>
-        <input id="name-input" class="input" type="text" maxlength="16" value="Ada" placeholder="เช่น JET, Ada, K9" />
+        <label for="name-input">ชื่อที่ต้องการทำ (สูงสุด 16 ตัวอักษร)</label>
+        <input id="name-input" class="input" type="text" maxlength="16" value="ADISAK" placeholder="เช่น JET, ADISAK" />
       </div>
 
       <div class="field">
@@ -122,20 +129,20 @@
 
       <div class="field">
         <div class="range-row"><span>ความหนาฐาน (mm)</span><strong id="thick-val">5 mm</strong></div>
-        <input id="thick-range" type="range" min="3" max="10" step="1" value="5" />
+        <input id="thick-range" type="range" min="3" max="12" step="1" value="5" />
       </div>
 
       <div class="field">
         <div class="range-row"><span>ความนูนตัวอักษร (mm)</span><strong id="relief-val">3 mm</strong></div>
-        <input id="relief-range" type="range" min="1" max="6" step="1" value="3" />
+        <input id="relief-range" type="range" min="1" max="8" step="1" value="3" />
       </div>
 
       <div class="field">
         <label>สีฐาน / สีตัวอักษร (พรีวิว)</label>
         <div class="color-row">
-          <input id="base-color" type="color" value="#1f2937" />
-          <input id="text-color" type="color" value="#f59e0b" />
-          <span style="font-size:0.8rem;color:var(--muted);">ใช้ดูเฉดก่อนส่งบรีฟ</span>
+          <input id="base-color" type="color" value="#1d4ed8" />
+          <input id="text-color" type="color" value="#f8fafc" />
+          <span style="font-size:0.8rem;color:var(--muted);">ดูเฉดก่อนส่งบรีฟ</span>
         </div>
       </div>
 
@@ -149,236 +156,265 @@
       </div>
 
       <div class="actions">
-        <button id="export-stl-btn" class="btn btn-primary" type="button">ดาวน์โหลด STL (ฐาน+ห่วงเบื้องต้น)</button>
+        <button id="export-stl-btn" class="btn btn-primary" type="button">ดาวน์โหลด STL 3D (ฐาน+ห่วง)</button>
         <button id="copy-brief-btn" class="btn btn-ghost" type="button">คัดลอกบรีฟส่งเพจ JET Custom 3D</button>
       </div>
       <div class="feedback" id="feedback"></div>
       <div class="note">
-        หมายเหตุ: ไฟล์ STL ที่ส่งออกในเบราว์เซอร์นี้เป็นฐานป้ายชื่อและห่วงเบื้องต้น (ส่วนฟอนต์ตัวอักษรซับซ้อนหรือสระไทย แนะนำให้เช็กใน slicer หรือให้ทางร้านเก็บงานก่อนพิมพ์)
+        หมายเหตุ: ตัวอักษรบนโมเดล 3D ในเบราว์เซอร์ใช้ Texture นูนเงาเพื่อรองรับทั้งภาษาอังกฤษและภาษาไทยได้ทันที ส่วนไฟล์ STL ที่ส่งออกเป็นฐานป้ายชื่อและห่วงเบื้องต้นสำหรับนำไปเช็กใน slicer
       </div>
     </section>
 
     <section class="viewer-card">
       <div class="viewer-top">
         <div>
-          <strong id="preview-title">Ada — Name tag</strong>
-          <div style="font-size:0.8rem;color:var(--muted);">ลากเมาส์หรือใช้นิ้วหมุนดูมุม 3D ได้</div>
+          <strong id="preview-title">ADISAK — frame</strong>
+          <div style="font-size:0.8rem;color:var(--muted);">ลากเมาส์หมุน 360° • เลื่อนล้อซูม • คลิกขวาเลื่อน</div>
         </div>
         <button id="reset-view" class="btn btn-ghost" type="button" style="padding:6px 12px;font-size:0.82rem;">รีเซ็ตมุมมอง</button>
       </div>
       <div class="viewer-stage" id="viewer-stage">
-        <svg id="scene-svg" viewBox="-260 -150 520 300" width="100%" height="100%" aria-label="3D Name Tag Preview">
-          <defs>
-            <filter id="dropShadow" x="-30%" y="-30%" width="160%" height="160%">
-              <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.55" />
-            </filter>
-          </defs>
-          <g id="model-group" filter="url(#dropShadow)"></g>
-        </svg>
-        <div class="viewer-hint">Drag to turn</div>
+        <div class="viewer-hint">Drag to orbit • Scroll to zoom</div>
       </div>
     </section>
   </main>
 
-  <script>
-    (function () {
-      var nameInput = document.getElementById("name-input");
-      var thickRange = document.getElementById("thick-range");
-      var reliefRange = document.getElementById("relief-range");
-      var baseColor = document.getElementById("base-color");
-      var textColor = document.getElementById("text-color");
-      var ringSelect = document.getElementById("ring-select");
-      var modelGroup = document.getElementById("model-group");
-      var stage = document.getElementById("viewer-stage");
-      var feedback = document.getElementById("feedback");
-      var styleMode = "tag";
-      var rotX = 14, rotY = -12, dragging = false, lastX = 0, lastY = 0;
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { STLExporter } from "three/addons/exporters/STLExporter.js";
 
-      document.querySelectorAll("#style-pills .pill-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.querySelectorAll("#style-pills .pill-btn").forEach(function (b) { b.classList.remove("active"); });
-          btn.classList.add("active");
-          styleMode = btn.getAttribute("data-style");
-          renderScene();
-        });
-      });
+    const stage = document.getElementById("viewer-stage");
+    const nameInput = document.getElementById("name-input");
+    const thickRange = document.getElementById("thick-range");
+    const reliefRange = document.getElementById("relief-range");
+    const baseColor = document.getElementById("base-color");
+    const textColor = document.getElementById("text-color");
+    const ringSelect = document.getElementById("ring-select");
+    const feedback = document.getElementById("feedback");
+    let styleMode = "tag";
 
-      function svgEl(tag, attrs) {
-        var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
-        Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
-        return el;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, stage.clientWidth / stage.clientHeight, 0.1, 1000);
+    camera.position.set(0, -45, 115);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(stage.clientWidth, stage.clientHeight);
+    renderer.shadowMap.enabled = true;
+    stage.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 1.1));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
+    keyLight.position.set(45, 70, 95);
+    keyLight.castShadow = true;
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xf97316, 0.75);
+    rimLight.position.set(-60, -40, 40);
+    scene.add(rimLight);
+
+    const modelGroup = new THREE.Group();
+    scene.add(modelGroup);
+
+    function roundedRectShape(w, h, r) {
+      const s = new THREE.Shape();
+      const x = -w / 2, y = -h / 2;
+      const rad = Math.min(r, w / 2, h / 2);
+      s.moveTo(x + rad, y);
+      s.lineTo(x + w - rad, y);
+      s.quadraticCurveTo(x + w, y, x + w, y + rad);
+      s.lineTo(x + w, y + h - rad);
+      s.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      s.lineTo(x + rad, y + h);
+      s.quadraticCurveTo(x, y + h, x, y + h - rad);
+      s.lineTo(x, y + rad);
+      s.quadraticCurveTo(x, y, x + rad, y);
+      return s;
+    }
+
+    function makeLabelTexture(text, bgHex, fgHex, style) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1024;
+      canvas.height = 384;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = bgHex;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (style === "frame") {
+        ctx.strokeStyle = fgHex;
+        ctx.lineWidth = 22;
+        ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
       }
 
-      function renderScene() {
-        var rawName = (nameInput.value || "JET").trim().slice(0, 16) || "JET";
-        var thick = Number(thickRange.value) || 5;
-        var relief = Number(reliefRange.value) || 3;
-        var ring = ringSelect.value;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      const fontSize = Math.max(84, Math.min(185, Math.floor(820 / Math.max(4, text.length))));
+      ctx.font = `800 ${fontSize}px Prompt, sans-serif`;
 
-        document.getElementById("thick-val").textContent = thick + " mm";
-        document.getElementById("relief-val").textContent = relief + " mm";
-        document.getElementById("preview-title").textContent = rawName + " — " + styleMode;
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
+      ctx.fillText(text, canvas.width / 2 + 6, canvas.height / 2 + 10);
 
-        while (modelGroup.firstChild) modelGroup.removeChild(modelGroup.firstChild);
+      ctx.fillStyle = fgHex;
+      ctx.fillText(text, canvas.width / 2, canvas.height / 2);
 
-        var depth = Math.min(28, thick * 2 + relief * 2);
-        var width = Math.max(170, Math.min(340, rawName.length * 28 + 70));
-        var height = styleMode === "frame" ? 104 : 84;
-        var rx = styleMode === "capsule" ? 42 : styleMode === "block" ? 10 : 22;
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      return tex;
+    }
 
-        var transform = "rotate(" + (rotY * 0.25) + ") skewX(" + (rotY * 0.45) + ") scale(" + (1 - Math.abs(rotX) * 0.004) + "," + (1 - Math.abs(rotX) * 0.008) + ")";
-        var plateGroup = svgEl("g", { transform: transform });
+    function rebuildModel() {
+      const rawName = (nameInput.value || "JET").trim().slice(0, 16) || "JET";
+      const thick = Number(thickRange.value) || 5;
+      const relief = Number(reliefRange.value) || 3;
+      const ring = ringSelect.value;
 
-        // Extruded side layers for 3D depth feel
-        for (var i = Math.max(2, Math.floor(depth / 3)); i >= 1; i--) {
-          var layer = svgEl("rect", {
-            x: -width / 2 + i * 1.4,
-            y: -height / 2 + i * 1.4,
-            width: width,
-            height: height,
-            rx: rx,
-            fill: "#0b0e14",
-            opacity: "0.7"
-          });
-          plateGroup.appendChild(layer);
+      document.getElementById("thick-val").textContent = thick + " mm";
+      document.getElementById("relief-val").textContent = relief + " mm";
+      document.getElementById("preview-title").textContent = `${rawName} — ${styleMode}`;
+
+      while (modelGroup.children.length) {
+        const child = modelGroup.children.pop();
+        if (child.geometry) child.geometry.dispose();
+        if (child.material) {
+          if (Array.isArray(child.material)) child.material.forEach(m => m.dispose());
+          else child.material.dispose();
         }
-
-        // Main base plate
-        var baseRect = svgEl("rect", {
-          x: -width / 2,
-          y: -height / 2,
-          width: width,
-          height: height,
-          rx: rx,
-          fill: baseColor.value,
-          stroke: styleMode === "frame" ? textColor.value : "rgba(255,255,255,0.22)",
-          "stroke-width": styleMode === "frame" ? "6" : "2"
-        });
-        plateGroup.appendChild(baseRect);
-
-        // Keychain loop
-        if (ring === "left") {
-          var lx = -width / 2 - 22;
-          plateGroup.appendChild(svgEl("circle", { cx: lx, cy: 0, r: 22, fill: baseColor.value, stroke: "rgba(255,255,255,0.22)", "stroke-width": "2" }));
-          plateGroup.appendChild(svgEl("circle", { cx: lx, cy: 0, r: 9, fill: "#0c0e13" }));
-        } else if (ring === "top") {
-          var ty = -height / 2 - 20;
-          plateGroup.appendChild(svgEl("circle", { cx: 0, cy: ty, r: 20, fill: baseColor.value, stroke: "rgba(255,255,255,0.22)", "stroke-width": "2" }));
-          plateGroup.appendChild(svgEl("circle", { cx: 0, cy: ty, r: 8, fill: "#0c0e13" }));
-        }
-
-        // Raised text shadow + face
-        var fontSize = Math.max(28, Math.min(54, Math.floor(250 / Math.max(4, rawName.length))));
-        var shadowText = svgEl("text", {
-          x: relief * 0.7,
-          y: relief * 0.7 + fontSize * 0.34,
-          "text-anchor": "middle",
-          fill: "#000000",
-          opacity: "0.48",
-          "font-family": "Prompt, sans-serif",
-          "font-weight": "800",
-          "font-size": fontSize
-        });
-        shadowText.textContent = rawName;
-        plateGroup.appendChild(shadowText);
-
-        var mainText = svgEl("text", {
-          x: 0,
-          y: fontSize * 0.34,
-          "text-anchor": "middle",
-          fill: textColor.value,
-          "font-family": "Prompt, sans-serif",
-          "font-weight": "800",
-          "font-size": fontSize
-        });
-        mainText.textContent = rawName;
-        plateGroup.appendChild(mainText);
-
-        modelGroup.appendChild(plateGroup);
       }
 
-      stage.addEventListener("pointerdown", function (e) { dragging = true; lastX = e.clientX; lastY = e.clientY; });
-      window.addEventListener("pointerup", function () { dragging = false; });
-      window.addEventListener("pointermove", function (e) {
-        if (!dragging) return;
-        rotY += (e.clientX - lastX) * 0.6;
-        rotX = Math.max(-35, Math.min(35, rotX + (e.clientY - lastY) * 0.4));
-        lastX = e.clientX;
-        lastY = e.clientY;
-        renderScene();
-      });
+      const width = Math.max(48, Math.min(115, rawName.length * 9.5 + 24));
+      const height = styleMode === "frame" ? 36 : 30;
+      const radius = styleMode === "capsule" ? height / 2 : styleMode === "block" ? 3 : 8;
 
-      document.getElementById("reset-view").addEventListener("click", function () {
-        rotX = 14; rotY = -12; renderScene();
-      });
+      const shape = roundedRectShape(width, height, radius);
+      const extrudeSettings = {
+        depth: thick,
+        bevelEnabled: true,
+        bevelSegments: 3,
+        steps: 1,
+        bevelSize: 0.9,
+        bevelThickness: 0.9
+      };
 
-      [nameInput, thickRange, reliefRange, baseColor, textColor, ringSelect].forEach(function (el) {
-        el.addEventListener("input", renderScene);
-        el.addEventListener("change", renderScene);
-      });
+      const baseGeo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+      const sideMat = new THREE.MeshStandardMaterial({ color: baseColor.value, roughness: 0.42, metalness: 0.12 });
+      const topTex = makeLabelTexture(rawName, baseColor.value, textColor.value, styleMode);
+      const faceMat = new THREE.MeshStandardMaterial({ map: topTex, roughness: 0.35, metalness: 0.08 });
 
-      function buildBoxStl(name, w, h, d) {
-        var lines = ["solid " + name.replace(/[^a-zA-Z0-9_-]/g, "_")];
-        var x0 = -w / 2, x1 = w / 2, y0 = -h / 2, y1 = h / 2, z0 = 0, z1 = d;
-        var tris = [
-          [[0,0,1],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1]], [[0,0,1],[x0,y0,z1],[x1,y1,z1],[x0,y1,z1]],
-          [[0,0,-1],[x0,y0,z0],[x1,y1,z0],[x1,y0,z0]], [[0,0,-1],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0]],
-          [[0,-1,0],[x0,y0,z0],[x1,y0,z0],[x1,y0,z1]], [[0,-1,0],[x0,y0,z0],[x1,y0,z1],[x0,y0,z1]],
-          [[0,1,0],[x0,y1,z0],[x1,y1,z1],[x1,y1,z0]], [[0,1,0],[x0,y1,z0],[x0,y1,z1],[x1,y1,z1]],
-          [[-1,0,0],[x0,y0,z0],[x0,y0,z1],[x0,y1,z1]], [[-1,0,0],[x0,y0,z0],[x0,y1,z1],[x0,y1,z0]],
-          [[1,0,0],[x1,y0,z0],[x1,y1,z1],[x1,y0,z1]], [[1,0,0],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1]]
-        ];
-        tris.forEach(function (t) {
-          lines.push("  facet normal " + t[0].join(" "));
-          lines.push("    outer loop");
-          lines.push("      vertex " + t[1].join(" "));
-          lines.push("      vertex " + t[2].join(" "));
-          lines.push("      vertex " + t[3].join(" "));
-          lines.push("    endloop");
-          lines.push("  endfacet");
+      const baseMesh = new THREE.Mesh(baseGeo, [sideMat, faceMat]);
+      baseMesh.castShadow = true;
+      baseMesh.receiveShadow = true;
+      modelGroup.add(baseMesh);
+
+      // Raised nameplate strip on top for physical relief look
+      const stripGeo = new THREE.BoxGeometry(width * 0.82, height * 0.56, relief * 0.55);
+      const stripMat = new THREE.MeshStandardMaterial({ map: topTex, roughness: 0.3, metalness: 0.1 });
+      const stripMesh = new THREE.Mesh(stripGeo, stripMat);
+      stripMesh.position.set(0, 0, thick + relief * 0.28);
+      stripMesh.castShadow = true;
+      modelGroup.add(stripMesh);
+
+      // Keychain ring
+      if (ring !== "none") {
+        const ringShape = new THREE.Shape();
+        const rOuter = 9.5, rInner = 4.2;
+        ringShape.absarc(0, 0, rOuter, 0, Math.PI * 2, false);
+        const hole = new THREE.Path();
+        hole.absarc(0, 0, rInner, 0, Math.PI * 2, true);
+        ringShape.holes.push(hole);
+
+        const ringGeo = new THREE.ExtrudeGeometry(ringShape, {
+          depth: thick,
+          bevelEnabled: true,
+          bevelSegments: 2,
+          bevelSize: 0.6,
+          bevelThickness: 0.6
         });
-        lines.push("endsolid " + name.replace(/[^a-zA-Z0-9_-]/g, "_"));
-        return lines.join("\n");
+        const ringMesh = new THREE.Mesh(ringGeo, sideMat);
+        if (ring === "left") ringMesh.position.set(-width / 2 - 7.5, 0, 0);
+        else ringMesh.position.set(0, height / 2 + 7.5, 0);
+        ringMesh.castShadow = true;
+        modelGroup.add(ringMesh);
       }
 
-      document.getElementById("export-stl-btn").addEventListener("click", function () {
-        var name = (nameInput.value || "JET").trim() || "JET";
-        var thick = Number(thickRange.value) || 5;
-        var relief = Number(reliefRange.value) || 3;
-        var stl = buildBoxStl(name, Math.max(45, name.length * 9 + 18), 26, thick + relief);
-        var blob = new Blob([stl], { type: "model/stl" });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href = url;
-        a.download = "jet-name-tag-" + name.toLowerCase().replace(/[^a-z0-9_-]+/g, "-") + ".stl";
-        a.click();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-        feedback.textContent = "ดาวน์โหลดไฟล์ STL เบื้องต้นแล้ว";
-      });
+      const box = new THREE.Box3().setFromObject(modelGroup);
+      const center = box.getCenter(new THREE.Vector3());
+      modelGroup.position.sub(center);
+    }
 
-      document.getElementById("copy-brief-btn").addEventListener("click", function () {
-        var summary = [
-          "สั่งทำพวงกุญแจ/ป้ายชื่อ 3D — JET Custom 3D",
-          "ชื่อ: " + ((nameInput.value || "JET").trim() || "JET"),
-          "สไตล์: " + styleMode,
-          "ความหนาฐาน: " + thickRange.value + " mm",
-          "ความนูนตัวอักษร: " + reliefRange.value + " mm",
-          "ห่วง: " + ringSelect.value,
-          "สีฐาน / สีตัวอักษร: " + baseColor.value + " / " + textColor.value
-        ].join("\n");
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(summary).then(function () {
-            feedback.textContent = "คัดลอกบรีฟเรียบร้อยแล้ว ส่งเข้าเพจได้เลย";
-          }).catch(function () {
-            feedback.textContent = summary;
-          });
-        } else {
-          feedback.textContent = summary;
-        }
+    document.querySelectorAll("#style-pills .pill-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#style-pills .pill-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        styleMode = btn.getAttribute("data-style");
+        rebuildModel();
       });
+    });
 
-      renderScene();
-    })();
+    [nameInput, thickRange, reliefRange, baseColor, textColor, ringSelect].forEach((el) => {
+      el.addEventListener("input", rebuildModel);
+      el.addEventListener("change", rebuildModel);
+    });
+
+    document.getElementById("reset-view").addEventListener("click", () => {
+      camera.position.set(0, -45, 115);
+      controls.target.set(0, 0, 0);
+      controls.update();
+    });
+
+    document.getElementById("export-stl-btn").addEventListener("click", () => {
+      const exporter = new STLExporter();
+      const stlString = exporter.parse(modelGroup, { binary: false });
+      const blob = new Blob([stlString], { type: "model/stl" });
+      const url = URL.createObjectURL(blob);
+      const name = (nameInput.value || "JET").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-") || "jet";
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `jet-3d-keychain-${name}.stl`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      feedback.textContent = "ดาวน์โหลดไฟล์ STL 3D เรียบร้อยแล้ว";
+    });
+
+    document.getElementById("copy-brief-btn").addEventListener("click", () => {
+      const summary = [
+        "สั่งทำพวงกุญแจ/ป้ายชื่อ 3D — JET Custom 3D",
+        "ชื่อ: " + ((nameInput.value || "JET").trim() || "JET"),
+        "สไตล์: " + styleMode,
+        "ความหนาฐาน: " + thickRange.value + " mm",
+        "ความนูนตัวอักษร: " + reliefRange.value + " mm",
+        "ห่วง: " + ringSelect.value,
+        "สีฐาน / สีตัวอักษร: " + baseColor.value + " / " + textColor.value
+      ].join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).then(() => {
+          feedback.textContent = "คัดลอกบรีฟเรียบร้อยแล้ว ส่งเข้าเพจได้เลย";
+        }).catch(() => { feedback.textContent = summary; });
+      } else {
+        feedback.textContent = summary;
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (!stage.clientWidth || !stage.clientHeight) return;
+      camera.aspect = stage.clientWidth / stage.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(stage.clientWidth, stage.clientHeight);
+    });
+
+    rebuildModel();
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
   </script>
 </body>
 </html>
